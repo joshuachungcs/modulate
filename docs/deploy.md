@@ -1,5 +1,7 @@
 # 部署步驟：GitHub Pages
 
+本專案的網站：https://joshuachungcs.github.io/modulate/（原始碼：https://github.com/joshuachungcs/modulate）
+
 這個 repository 本身就是網站：`index.html` 在最上層，GitHub Pages 直接從 main 分支發布，不需要伺服器或資料庫。
 
 ## 上傳到 GitHub 並開啟 Pages
@@ -18,9 +20,9 @@
 
 網站會依瀏覽器語言自動選擇繁體中文、简体中文或 English，右上角也能切換。要直接分享某個語言，在網址後面加上參數：
 
-- 繁體中文：https://你的帳號.github.io/modulate/?lang=tw
-- 简体中文：https://你的帳號.github.io/modulate/?lang=cn
-- English：https://你的帳號.github.io/modulate/?lang=en
+- 繁體中文：https://joshuachungcs.github.io/modulate/?lang=tw
+- 简体中文：https://joshuachungcs.github.io/modulate/?lang=cn
+- English：https://joshuachungcs.github.io/modulate/?lang=en
 
 ## 上線後的檢查清單
 

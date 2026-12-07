@@ -4,6 +4,8 @@ Modulate (調調助手) writes key changes for you. Choose the old key and the n
 
 This guide covers the basics. Advanced features (enharmonic and modal modulation, how scoring works, and more) are explained inside the app: tap any **i** button, or open the **Knowledge** tab.
 
+**Web address: https://joshuachungcs.github.io/modulate/?lang=en** (open it on any phone, tablet or computer)
+
 [中文版](manual.md)
 
 ## Get started in three steps

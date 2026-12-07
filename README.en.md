@@ -2,9 +2,9 @@
 
 Pick two keys and Modulate generates the key-change chords, four-part voicing, passing tones and staff notation — listen instantly and export in one tap. It runs in the browser on phones and tablets, in English, Traditional Chinese and Simplified Chinese.
 
-**Try it: https://your-name.github.io/modulate/?lang=en**
+**Try it: https://joshuachungcs.github.io/modulate/?lang=en**
 
-[中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md) | [Promo video storyboard](docs/video/script.md)
+[中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md) | [Promo video storyboard](docs/video/script.md) | [Worship-team video plan (Chinese)](docs/video/worship/plan.md)
 
 ![Modulate main screen](docs/images/en/01-overview.png)
 

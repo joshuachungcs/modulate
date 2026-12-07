@@ -2,9 +2,9 @@
 
 選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜，立刻試聽、一鍵匯出。打開網頁就能用，支援手機與平板，介面有繁體中文、简体中文與 English。
 
-**線上使用：https://你的帳號.github.io/modulate/**
+**線上使用：https://joshuachungcs.github.io/modulate/**
 
-[English README](README.en.md)｜[使用說明書](docs/manual.md)｜[轉調知識庫](docs/knowledge-base.md)｜[介紹影片分鏡](docs/video/script.md)
+[English README](README.en.md)｜[使用說明書](docs/manual.md)｜[轉調知識庫](docs/knowledge-base.md)｜[介紹影片分鏡](docs/video/script.md)｜[敬拜團影片企劃](docs/video/worship/plan.md)
 
 ![調調助手主畫面](docs/images/zh/01-overview.png)
 
@@ -31,7 +31,7 @@
 
 1. 建立一個 Public repository（例如 `modulate`），把本專案的所有檔案與資料夾上傳到 main 分支最上層。
 2. 到 **Settings → Pages**，Source 選 **Deploy from a branch**，Branch 選 **main**、資料夾選 **/ (root)**，按 **Save**。
-3. 等幾分鐘，打開 `https://你的帳號.github.io/modulate/`。
+3. 等幾分鐘，打開 `https://joshuachungcs.github.io/modulate/`。
 
 完整步驟與檢查清單在 [docs/deploy.md](docs/deploy.md)。
 

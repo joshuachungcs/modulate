@@ -1,5 +1,7 @@
 # 介紹影片：口白與分鏡
 
+網站：https://joshuachungcs.github.io/modulate/　｜　給敬拜團的 15 秒、30 秒版本請看 [worship/plan.md](worship/plan.md)
+
 30 秒直式短影音（Reels、Shorts、TikTok 格式），目標是讓人看完就會用。分鏡圖：[中文版](storyboard-zh.png)（[PDF](storyboard-zh.pdf)）、[English](storyboard-en.png)（[PDF](storyboard-en.pdf)）；每顆鏡頭的畫面在 `frames/zh/` 與 `frames/en/`。
 
 ## 規格與風格
@@ -54,7 +56,7 @@ Full read (about 75 words, upbeat and conversational):
 3. 錄英文版時，網址加上 `?lang=en` 再錄一次。
 4. 用剪輯軟體（CapCut、Premiere、Final Cut 等）把錄影放進手機外框，加上大字幕、點擊圓圈與音效，照分鏡圖的時間剪接。
 5. 口白可以先錄，再對齊畫面；或先剪畫面，再看畫面錄口白。
-6. 結尾卡換成你的實際網址，也可以加 QR code。
+6. 結尾卡的網址是 joshuachungcs.github.io/modulate，可以再加一個 QR code。
 
 ## 15 秒精簡版
 

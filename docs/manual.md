@@ -4,6 +4,8 @@
 
 這份說明書只介紹最基本的用法。進階功能（等音轉調、調式轉調、評分方式等）都寫在程式裡的 i 說明泡泡和「知識庫」分頁，看到 i 就點點看。
 
+**網址：https://joshuachungcs.github.io/modulate/**（手機、平板、電腦都能直接打開）
+
 [English version](manual.en.md)
 
 ## 三步驟快速上手

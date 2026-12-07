@@ -23,6 +23,7 @@ Pick two keys and Modulate generates the key-change chords, four-part voicing, p
 - **Playback** with 10 grooves (ballad, rock, soul, jazz, blues, bossa nova, funk, reggae, country, whole notes) and optional drums.
 - **Export** MIDI (separate piano, bass and drum channels), MusicXML, staff SVG and a text chord chart.
 - **Help where you need it**: an i bubble next to every option, a knowledge base of 18 methods, and 74 song examples with YouTube timestamps.
+- **Quick mode**: just a two-finger draggable circle of fifths and a few quick buttons — tap “+1 step” or drag, and the transition chords are there in two or three seconds, perfect for a mid-song key lift: https://joshuachungcs.github.io/modulate/quick.html?lang=en
 - **Mobile-ready**: responsive layout, Add to Home Screen, offline use and instant language switching.
 
 ## Three steps

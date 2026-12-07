@@ -257,7 +257,15 @@ function cofSVG(O, N) {
   const [x1, y1, i1] = pos(O), [x2, y2, i2] = pos(N);
   let s = L(`<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="五度圈：原調與目標調的位置"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`, `<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="Circle of fifths: positions of the old and new keys"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`);
   s += `<circle class="ring" cx="${c}" cy="${c}" r="${r1}"/><circle class="ring" cx="${c}" cy="${c}" r="${r2}"/>`;
-  if (!(x1 === x2 && y1 === y2)) s += `<path class="arc" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${c} ${c} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+  if (!(x1 === x2 && y1 === y2)) {
+    const straight = i1 === i2;
+    const B = t => straight ? [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t] : [(1 - t) * (1 - t) * x1 + 2 * t * (1 - t) * c + t * t * x2, (1 - t) * (1 - t) * y1 + 2 * t * (1 - t) * c + t * t * y2];
+    let tb = 1; while (tb > 0.02 && Math.hypot(B(tb)[0] - x2, B(tb)[1] - y2) < 9.4) tb -= 0.01;
+    const pts = []; for (let k = 0; k <= 30; k++) pts.push(B(tb * k / 30));
+    const [bx, by] = pts[30], [ax, ay] = pts[29], dl = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / dl, uy = (by - ay) / dl;
+    const tx = bx + ux * 5.2, ty = by + uy * 5.2;
+    s += `<path class="arc" d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}"/><path class="ahead" d="M${tx.toFixed(1)} ${ty.toFixed(1)} L${(bx - uy * 3.3).toFixed(1)} ${(by + ux * 3.3).toFixed(1)} L${(bx + uy * 3.3).toFixed(1)} ${(by - ux * 3.3).toFixed(1)} Z"/>`;
+  }
   const key = (lab, mode, x, y, hi) => {
     const nameTW = mode === 'major' ? `${lab} 大調` : `${lab[0].toUpperCase() + lab.slice(1)} 小調`;
     const nameEN = mode === 'major' ? `${lab} major` : `${lab[0].toUpperCase() + lab.slice(1)} minor`;
@@ -663,6 +671,7 @@ function render() {
     S.sel = r ? r.id : null; S.pinned = false; SELR = r || null;
     renderMethods();
     renderDetail(r, O, N, cx, intro);
+    updateQuickLink();
     if (POPT && !document.body.contains(POPT)) closePanels();
   } catch (e) {
     $('#detail').innerHTML = L(`<p class="na">產生時發生錯誤：${esc(e.message)}</p>`, `<p class="na">Generation error: ${esc(e.message)}</p>`);
@@ -753,6 +762,20 @@ function applyQuick(q) {
   syncKeySelects(); render();
 }
 const ATTRS = [['aria-label', 'AriaLabel'], ['title', 'Title'], ['placeholder', 'Placeholder']];
+function parseKeyParam(v) {
+  const m = /^([A-Ga-g])(s|b|#)?-(major|minor)$/.exec(v || ''); if (!m) return null;
+  return ['CDEFGAB'.indexOf(m[1].toUpperCase()), !m[2] ? 0 : m[2] === 'b' ? -1 : 1, m[3]];
+}
+function applyParams() {
+  let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  const f = parseKeyParam(q.get('from')), t = parseKeyParam(q.get('to')), m = q.get('m');
+  if (f) S.from = fitTonic(f);
+  if (t) S.to = fitTonic(t);
+  if (m && M.LEVEL[m]) { S.sel = m; S.pinned = true; if (M.LEVEL[m] === 'advanced') setAdv(true); }
+  if (f || t) syncKeySelects();
+}
+function kpOf(a) { const k = keyOf(a), t = k.tonic; return 'CDEFGAB'[t.L] + (t.acc > 0 ? 's' : t.acc < 0 ? 'b' : '') + '-' + k.mode; }
+function updateQuickLink() { const ql = $('#quickLink'); if (ql) ql.setAttribute('href', `quick.html?from=${kpOf(S.from)}&to=${kpOf(S.to)}&lang=${I.lang}`); }
 function manualHref() {
   const f = I.lang === 'en' ? 'manual.en.md' : 'manual.md';
   const h = location.hostname, parts = location.pathname.split('/').filter(Boolean);
@@ -911,6 +934,7 @@ function wire() {
 I.set(I.detect());
 applyStatic();
 wire();
+applyParams();
 renderKB();
 render();
 (function siteSetup() {

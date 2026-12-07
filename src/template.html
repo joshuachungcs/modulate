@@ -52,7 +52,7 @@ select { max-width: 100%; }
 /* top bar */
 .top { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "brand tabs sw lang"; align-items: center; gap: 8px 18px; padding-top: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
 .brand { grid-area: brand; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand svg { width: 40px; height: 24px; color: var(--ink); flex: none; }
+.brand svg { width: 30px; height: 30px; color: var(--ink); flex: none; }
 .brand h1 { font-family: var(--serif); font-size: 23px; line-height: 1.1; margin: 0; letter-spacing: .06em; white-space: nowrap; }
 .tabs { grid-area: tabs; justify-self: center; display: flex; gap: 2px; }
 .tabs button { border: 0; background: none; padding: 8px 14px; font-size: 15px; color: var(--ink2); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
@@ -73,6 +73,7 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 .cof .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
 .cof .arc { fill: none; stroke: url(#cofg); stroke-width: 2.4; stroke-linecap: round; }
 .cof .dot-o { fill: var(--old); } .cof .dot-n { fill: var(--new); }
+.cof .ahead { fill: var(--new); }
 .cof .ck { cursor: pointer; outline: none; }
 .cof .ck .hit { fill: transparent; transition: fill .12s; }
 .cof .ck:hover .hit, .cof .ck:focus-visible .hit { fill: var(--rule2); }
@@ -97,6 +98,7 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 .quick > span { font-size: 13px; color: var(--ink3); margin-right: 2px; }
 .quick button, .quick select { border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 3px 12px; font-size: 13.5px; cursor: pointer; }
 .quick button:hover { border-color: var(--ink2); }
+.quick .qlink { border: 1px solid var(--new); background: var(--new-soft); color: var(--new-ink); border-radius: 999px; padding: 3px 12px; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .relation { margin-top: 10px; display: flex; gap: 6px; align-items: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-bottom: 2px; }
 .relation::-webkit-scrollbar { display: none; }
 .pill { flex: none; font-size: 13px; padding: 1px 10px; border-radius: 999px; background: var(--rule2); color: var(--ink2); font-family: var(--latin), var(--sans); }
@@ -411,7 +413,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
 <body>
 <header class="top pad">
   <div class="brand">
-    <svg viewBox="0 0 46 28" aria-hidden="true"><defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><path d="M4 23 C 13 3, 33 3, 42 23" fill="none" stroke="url(#bm)" stroke-width="4" stroke-linecap="round"/><path d="M2 23 H44" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 23 V14 M23 23 V9.5 M32 23 V14" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="8.6" y1="15.8" x2="22.0" y2="12.6"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".85"/><path d="M8.63 15.85 L8.94 15.82 L9.26 15.79 L9.57 15.76 L9.89 15.72 L10.20 15.68 L10.51 15.64 L10.83 15.60 L11.14 15.56 L11.45 15.51 L11.76 15.46 L12.07 15.41 L12.38 15.35 L12.69 15.29 L13.00 15.24 L13.30 15.17 L13.61 15.11 L13.92 15.04 L14.22 14.98 L14.53 14.90 L14.83 14.83 L15.13 14.75 L15.44 14.68 L15.74 14.60 L16.04 14.51 L16.34 14.43 L16.64 14.34 L16.94 14.25 L17.24 14.16 L17.54 14.06 L17.84 13.96" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.02 12.60 L18.68 16.53 L17.00 11.40 Z" style="fill:var(--new)"/><circle cx="5.00" cy="16.00" r="2.7" style="fill:var(--old)"/><circle cx="25.53" cy="10.50" r="3.1" style="fill:var(--new)"/></svg>
     <h1 data-en="Modulate">調調助手</h1><button type="button" class="ib" data-info="app" aria-label="關於調調助手" data-en-aria-label="About Modulate" aria-expanded="false">i</button>
   </div>
   <nav class="tabs" role="tablist" aria-label="分頁" data-en-aria-label="Sections">
@@ -435,6 +437,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
     </div>
     <div class="quick" id="quick"><span data-en="Quick">快速</span>
       <button type="button" data-q="1" data-en="+½ step">升半音</button><button type="button" data-q="2" data-en="+1 step">升全音</button><button type="button" data-q="3" data-en="+m3">升小三度</button><button type="button" data-q="4" data-en="+M3">升大三度</button><button type="button" data-q="dom" data-en="Dominant">屬調</button><button type="button" data-q="sub" data-en="Subdominant">下屬調</button><button type="button" data-q="rel" data-en="Relative">關係調</button><button type="button" data-q="par" data-en="Parallel">平行調</button><button type="button" data-q="6" data-en="Tritone">三全音</button>
+      <a class="qlink" id="quickLink" href="quick.html" data-en="⚡ Quick mode">⚡ 極簡版</a>
       <select id="quickModeSel" aria-label="同主音換調式" data-en-aria-label="Same tonic, new mode" hidden><option value="" data-en="Same tonic, new mode…">同主音換調式…</option><option value="major" data-en="major">大調</option><option value="minor" data-en="minor">小調</option><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option></select>
     </div>
     <div class="relation" id="relation" aria-label="兩個調的關係" data-en-aria-label="Key relationship"></div>

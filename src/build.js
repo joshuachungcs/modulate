@@ -11,3 +11,11 @@ for (const [mark, file] of PARTS) {
 if (/\/\*__[A-Z]+__\*\//.test(html)) throw new Error('unreplaced placeholder left in template');
 fs.writeFileSync(path.join(__dirname, '..', 'index.html'), html);
 console.log('index.html written:', html.length, 'bytes');
+const MARK = (read('template.html').match(/<div class="brand">\s*(<svg[\s\S]*?<\/svg>)/) || [])[1] || '';
+let quick = read('quick.html').replace('/*__MARK__*/', () => MARK);
+for (const [mark, file] of [['/*__I18N__*/', 'i18n.js'], ['/*__ENGINE__*/', 'engine.js'], ['/*__STAFF__*/', 'staff.js'], ['/*__QUICK__*/', 'quick.js']]) {
+  if (!quick.includes(mark)) throw new Error('quick.html is missing ' + mark);
+  quick = quick.replace(mark, () => read(file));
+}
+fs.writeFileSync(path.join(__dirname, '..', 'quick.html'), quick);
+console.log('quick.html written:', quick.length, 'bytes');

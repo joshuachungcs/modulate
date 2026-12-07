@@ -25,5 +25,20 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "極簡版",
+      "short_name": "極簡版",
+      "description": "兩三秒找到轉調和弦",
+      "url": "quick.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

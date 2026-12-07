@@ -79,6 +79,20 @@ Separate chords with spaces or commas, e.g. C, Am, G7, Fmaj7, Bm7b5, D/F#.
 
 The layout adapts to small screens and info slides up from the bottom. In Safari choose **Share → Add to Home Screen**, or in Chrome **Install app**, to open it like an app — it works offline too. The page footer also offers an offline ZIP.
 
+## Quick mode: a key change on the spot
+
+![Quick mode](images/en/08-quick.png)
+
+When the leader calls a key change mid-song, quick mode gets you the chords in two or three seconds. Open https://joshuachungcs.github.io/modulate/quick.html?lang=en, or tap “⚡ Quick mode” at the end of the quick buttons in the full version.
+
+1. **Circle of fifths** (①): drag the blue dot for the old key and the gold dot for the new key — two fingers can drag both at once — or tap a key name to make it the target. Outer ring = major, inner ring = minor; a curved arrow joins the two keys and the center names the interval, such as “up 1 step”.
+2. **Old and new key** (②): tap the big key name to pick from a menu; the outer or inner ring decides major or minor.
+3. **Quick buttons** (③): +½ step, +1 step, +m3, −½ step and −1 step set the target relative to the old key.
+4. **Methods** (④): the top 4–5 methods by score in a row of cards, showing only the transition — from the old tonic to the new tonic. Swipe or use the side arrows; after the last card it loops back to the first. Phones show one card at a time, tablets and computers two. Tap ▶ to hear the whole transition, tap any chord on a card to hear it alone, and tap “Staff” (⑤) to open the notation.
+5. **Open the full version** (⑥): pinned to the bottom of the screen, it opens the full app with the same keys and method, ready for style, groove or your own progression.
+
+Every section title (“Choose keys”, “Quick buttons”, “Methods”) and every card title has an i — tap it for an explanation. After adding the site to your home screen, Android users can long-press the app icon and pick “Quick mode” directly.
+
 ## Explore the advanced features
 
 ![Advanced mode](images/en/06-advanced.png)

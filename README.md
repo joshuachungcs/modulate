@@ -4,9 +4,15 @@
 
 **線上使用：https://joshuachungcs.github.io/modulate/**
 
-[English README](README.en.md)｜[使用說明書](docs/manual.md)｜[轉調知識庫](docs/knowledge-base.md)｜[介紹影片分鏡](docs/video/script.md)｜[敬拜團影片企劃](docs/video/worship/plan.md)
+[English README](README.en.md)｜[使用說明書](docs/manual.md)｜[轉調知識庫](docs/knowledge-base.md)
 
 ![調調助手主畫面](docs/images/zh/01-overview.png)
+
+## 介紹影片
+
+<!-- 介紹影片完成後，在 GitHub 網頁上編輯這個檔案，直接把 MP4 拖進這裡就會自動上傳並顯示播放器；
+     或上傳到 YouTube 後改成：[![調調助手介紹影片](https://img.youtube.com/vi/影片ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=影片ID) -->
+（介紹影片準備中）
 
 ## 功能介紹
 
@@ -27,13 +33,10 @@
 
 圖解步驟請看 [使用說明書](docs/manual.md)；進階功能請點程式裡的 i 或看「知識庫」分頁。
 
-## 部署到 GitHub Pages
+## 示範影片
 
-1. 建立一個 Public repository（例如 `modulate`），把本專案的所有檔案與資料夾上傳到 main 分支最上層。
-2. 到 **Settings → Pages**，Source 選 **Deploy from a branch**，Branch 選 **main**、資料夾選 **/ (root)**，按 **Save**。
-3. 等幾分鐘，打開 `https://joshuachungcs.github.io/modulate/`。
-
-完整步驟與檢查清單在 [docs/deploy.md](docs/deploy.md)。
+<!-- 每支示範影片一行：標題＋影片（做法同上）。建議主題：兩首不同調的詩歌怎麼接、副歌臨時升 Key、匯出 MIDI 與 MusicXML。 -->
+（示範影片準備中）
 
 ## 修改與重新建置
 
@@ -51,7 +54,7 @@ node src/gen_guide.js # 由 docs/manual*.md 產生 guide.html、guide.en.html
 
 ```
 .
-├── index.html               網站（建置結果，GitHub Pages 直接使用）
+├── index.html               網站本體（由 src/ 建置）
 ├── guide.html               圖解使用說明網頁（guide.en.html 為英文版）
 ├── manifest.webmanifest     加入主畫面用的設定
 ├── sw.js                    離線快取
@@ -59,10 +62,8 @@ node src/gen_guide.js # 由 docs/manual*.md 產生 guide.html、guide.en.html
 ├── downloads/               離線版 ZIP
 ├── docs/
 │   ├── manual.md            使用說明書（manual.en.md 為英文版）
-│   ├── deploy.md            部署步驟
 │   ├── knowledge-base*.md   轉調知識庫（繁中、简中、英文）
-│   ├── images/              說明書截圖（zh、en）
-│   └── video/               介紹影片口白、分鏡圖與分鏡畫面
+│   └── images/              說明書截圖（zh、en）
 ├── src/
 │   ├── template.html        頁面與樣式
 │   ├── app.js               介面與互動

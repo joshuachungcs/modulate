@@ -4,9 +4,15 @@ Pick two keys and Modulate generates the key-change chords, four-part voicing, p
 
 **Try it: https://joshuachungcs.github.io/modulate/?lang=en**
 
-[中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md) | [Promo video storyboard](docs/video/script.md) | [Worship-team video plan (Chinese)](docs/video/worship/plan.md)
+[中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md)
 
 ![Modulate main screen](docs/images/en/01-overview.png)
+
+## Intro video
+
+<!-- When the intro video is ready, edit this file on GitHub and drag the MP4 in here; GitHub uploads it and shows a player.
+     Or, after uploading to YouTube: [![Modulate intro](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID) -->
+(Coming soon)
 
 ## Features
 
@@ -27,13 +33,10 @@ Pick two keys and Modulate generates the key-change chords, four-part voicing, p
 
 See the illustrated [user guide](docs/manual.en.md); for advanced features tap any i in the app or open the Knowledge tab.
 
-## Deploy on GitHub Pages
+## Demo videos
 
-1. Create a public repository (e.g. `modulate`) and upload every file and folder of this project to the top level of the main branch.
-2. Open **Settings → Pages**, set Source to **Deploy from a branch**, choose **main** and **/ (root)**, then **Save**.
-3. After a few minutes, open `https://your-name.github.io/modulate/`.
-
-Full steps and a checklist (in Chinese) are in [docs/deploy.md](docs/deploy.md).
+<!-- One line per demo: a title plus the video (same method as above). Suggested topics: joining two worship songs in different keys, a last-minute chorus key lift, exporting MIDI and MusicXML. -->
+(Coming soon)
 
 ## Build from source
 

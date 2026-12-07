@@ -1897,7 +1897,7 @@ function renderCards() {
     track.innerHTML = `<p class="na">${esc(same(FROM, TO) ? L('兩個調一樣，請換一個目標調。', 'Both keys are the same — pick another target.') : L('這兩個調找不到合適的方法，請到完整版調整。', 'No method fits these keys — try the full version.'))}</p>`;
     $('#prev').hidden = $('#next').hidden = true; dotsBox.innerHTML = ''; updateFull(); return;
   }
-  CARD_HTML = CARDS.map(cardHTML);
+  CARD_HTML = CARDS.map(cardHTML); STAFF_SVG.clear();
   buildCarousel(0);
   updateFull();
 }
@@ -1915,6 +1915,7 @@ function buildCarousel(real) {
   track.style.setProperty('--per', PER);
   track.innerHTML = (LOOP ? [...CARD_HTML.slice(-PER).map(cloneOf), ...CARD_HTML, ...CARD_HTML.slice(0, PER).map(cloneOf)] : CARD_HTML).join('');
   $('#prev').hidden = $('#next').hidden = !LOOP;
+  applyStaffState();
   dotsBox.innerHTML = LOOP ? CARD_HTML.map((_, k) => `<button type="button" data-go="${k}" aria-label="${esc(L(`第 ${k + 1} 個方法`, `Method ${k + 1}`))}"></button>`).join('') : '';
   CUR = real || 0; measure(); jumpTo((LOOP ? PER : 0) + CUR); updateDots();
 }
@@ -1937,25 +1938,33 @@ if (window.ResizeObserver) new ResizeObserver(() => {
 track.addEventListener('click', e => {
   const ch = e.target.closest('.seq .c'); if (ch) { playChordAt(+ch.closest('.card').dataset.k, +ch.dataset.ci); return; }
   const p = e.target.closest('.play'); if (p) { const k = +p.dataset.k; if (PLAY && PLAY.k === k) stop(); else play(k); return; }
-  const s = e.target.closest('.stfbtn'); if (s) toggleStaff(+s.dataset.k, s.getAttribute('aria-expanded') !== 'true');
+  const s = e.target.closest('.stfbtn'); if (s) { STAFF_OPEN = s.getAttribute('aria-expanded') !== 'true'; applyStaffState(); }
 });
 track.addEventListener('keydown', e => {
   const ch = e.target.closest && e.target.closest('.seq .c');
   if (ch && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playChordAt(+ch.closest('.card').dataset.k, +ch.dataset.ci); }
 });
 const copies = k => document.querySelectorAll(`.card[data-k="${k}"]`);
-function toggleStaff(k, open) {
-  const it = CARDS[k]; if (!it) return;
-  let svgHTML = null;
-  copies(k).forEach(card => {
-    const btn = card.querySelector('.stfbtn'), el = card.querySelector('.stf');
-    btn.setAttribute('aria-expanded', String(open)); el.hidden = !open;
-    if (!open || el.dataset.done) return;
-    try {
-      if (!svgHTML) { const chords = it.r.chords, V = M.voiceLead(chords), tl = M.buildTimeline(chords, V, it.cx, { beats: 4, ptMode: 'none', chromatic: false }); svgHTML = ST.fit({ chords, V, tl, O: it.O, N: it.N }, 4, Math.max(240, el.clientWidth - 2), 360).svg; }
-      el.innerHTML = svgHTML; el.dataset.done = '1';
-    } catch (err) { el.textContent = err.message; }
-  });
+/* one shared staff setting: open or close it on any card and every card (and its loop copies) follows */
+let STAFF_OPEN = false, STAFF_W = 0;
+const STAFF_SVG = new Map();
+function staffSVG(k, width) {
+  if (STAFF_SVG.has(k)) return STAFF_SVG.get(k);
+  const it = CARDS[k]; if (!it) return '';
+  let svgHTML;
+  try {
+    const chords = it.r.chords, V = it.V || (it.V = M.voiceLead(chords)), tl = M.buildTimeline(chords, V, it.cx, { beats: 4, ptMode: 'none', chromatic: false });
+    svgHTML = ST.fit({ chords, V, tl, O: it.O, N: it.N }, 4, width, 360).svg;
+  } catch (err) { svgHTML = `<p class="na">${esc(err.message)}</p>`; }
+  STAFF_SVG.set(k, svgHTML); return svgHTML;
+}
+function applyStaffState() {
+  const cards = document.querySelectorAll('#track .card');
+  cards.forEach(card => { card.querySelector('.stfbtn').setAttribute('aria-expanded', String(STAFF_OPEN)); card.querySelector('.stf').hidden = !STAFF_OPEN; });
+  if (!STAFF_OPEN || !cards.length) return;
+  const w = Math.max(240, Math.round(cards[0].querySelector('.stf').clientWidth) - 2);
+  if (Math.abs(w - STAFF_W) > 4) { STAFF_SVG.clear(); STAFF_W = w; document.querySelectorAll('#track .stf').forEach(el => { delete el.dataset.done; }); }
+  cards.forEach(card => { const el = card.querySelector('.stf'); if (!el.dataset.done) { el.innerHTML = staffSVG(+card.dataset.k, STAFF_W); el.dataset.done = '1'; } });
 }
 
 /* ---------- playback ---------- */
@@ -2022,8 +2031,8 @@ const INFO = key => {
     '<h4>Choose keys</h4><p>Drag the blue dot for the old key and the gold dot for the new key — two fingers can drag both at once. Outer ring = major, inner ring = minor; tap a key name to make it the target.</p><p>You can also use the menus below; ⇄ swaps the two keys.</p>');
   if (key === 'quick') return L('<h4>快速鍵</h4><p>以原調為準，一鍵設定目標調。唱到一半要升 Key，最常用的是「升全音」或「升半音」。</p>',
     '<h4>Quick buttons</h4><p>Each button sets the target relative to the old key. For a mid-song lift, “+1 step” and “+½ step” are the usual choices.</p>');
-  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，卡片標題旁的 i 說明這個方法怎麼運作。</p>',
-    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation and the i next to each title explains the method.</p>');
+  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，所有卡片會一起展開或合起來；卡片標題旁的 i 說明這個方法怎麼運作。</p>',
+    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation on every card at once (and closes it on all of them); the i next to each title explains the method.</p>');
   if (key.indexOf('m:') === 0) { const it = CARDS[+key.slice(2)]; if (!it) return ''; return `<h4>${esc(it.r.name)}</h4><p>${esc(it.r.why)}</p><p>${esc(L(`適用度 ${it.r.score} 分`, `Suitability: ${it.r.score}`))}</p>`; }
   return '';
 };
@@ -2084,7 +2093,7 @@ applyStatic(); drawStatic(); drawDyn(); syncSelects(); renderCards();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   }).catch(() => {});
 })();
-window.__QUICK = { get CHORD() { return CHORD && { k: CHORD.k, i: CHORD.i, midi: CHORD.midi }; }, get FROM() { return FROM; }, get TO() { return TO; }, get CARDS() { return CARDS; }, get CAR() { return { PER, N, LOOP, CUR, STEP }; } };
+window.__QUICK = { get STAFF_OPEN() { return STAFF_OPEN; }, get CHORD() { return CHORD && { k: CHORD.k, i: CHORD.i, midi: CHORD.midi }; }, get FROM() { return FROM; }, get TO() { return TO; }, get CARDS() { return CARDS; }, get CAR() { return { PER, N, LOOP, CUR, STEP }; } };
 })();
 
 </script>

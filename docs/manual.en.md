@@ -4,7 +4,7 @@ Modulate (調調助手) writes key changes for you. Choose the old key and the n
 
 This guide covers the basics. Advanced features (enharmonic and modal modulation, how scoring works, and more) are explained inside the app: tap any **i** button, or open the **Knowledge** tab.
 
-**Web address: https://joshuachungcs.github.io/modulate/?lang=en** (open it on any phone, tablet or computer)
+**Web address: https://joshuachungcs.github.io/modulate/?lang=en** (open it on any phone, tablet or computer; it opens in quick mode — tap “Open the full version” at the bottom for the full app this guide describes, or go straight to https://joshuachungcs.github.io/modulate/full.html?lang=en)
 
 [中文版](manual.md)
 
@@ -27,7 +27,7 @@ This guide covers the basics. Advanced features (enharmonic and modal modulation
 | ⑤ | Settings | Departure chord, style, cadence, passing tones, groove and “More settings” |
 | ⑥ | Methods | Sorted by suitability; tap one for details |
 | ⑦ | Play and export | Listen, download MIDI / MusicXML / SVG, copy the chord chart |
-| ⑧ | Basic / Advanced, language | Feature level and 繁中 / 简中 / EN |
+| ⑧ | Quick mode, language | Switch to quick mode, and 繁中 / 简中 / EN |
 
 ## Reading the result
 
@@ -83,7 +83,7 @@ The layout adapts to small screens and info slides up from the bottom. In Safari
 
 ![Quick mode](images/en/08-quick.png)
 
-When the leader calls a key change mid-song, quick mode gets you the chords in two or three seconds. Open https://joshuachungcs.github.io/modulate/quick.html?lang=en, or tap “⚡ Quick mode” at the end of the quick buttons in the full version.
+When the leader calls a key change mid-song, quick mode gets you the chords in two or three seconds. It is the page https://joshuachungcs.github.io/modulate/?lang=en opens; in the full version, tap “⚡ Quick mode” at the top right to switch.
 
 1. **Circle of fifths** (①): drag the blue dot for the old key and the gold dot for the new key — two fingers can drag both at once — or tap a key name to make it the target. Outer ring = major, inner ring = minor; a curved arrow joins the two keys and the center names the interval, such as “up 1 step”.
 2. **Old and new key** (②): tap the big key name to pick from a menu; the outer or inner ring decides major or minor.
@@ -93,14 +93,14 @@ When the leader calls a key change mid-song, quick mode gets you the chords in t
 
 Every section title (“Choose keys”, “Quick buttons”, “Methods”) and every card title has an i — tap it for an explanation. After adding the site to your home screen, Android users can long-press the app icon and pick “Quick mode” directly.
 
-## Explore the advanced features
+## Explore more methods and modes
 
-![Advanced mode](images/en/06-advanced.png)
+![More methods and modes](images/en/06-advanced.png)
 
-Switch the top-right toggle to **Advanced** (①) to get:
+The full version lists every method and mode:
 
-- **Modes**: Dorian, Phrygian, Lydian and Mixolydian targets (②) and a “Same tonic, new mode” menu (③).
-- **Advanced methods** (④, marked “Advanced”): chromatic pivot, enharmonic °7, German sixth, sequence, ♭VI–♭VII–I, the Coltrane cycle, modal modulation and more.
+- **Modes**: Dorian, Phrygian, Lydian and Mixolydian targets (①) and a “Same tonic, new mode” menu (②).
+- **Advanced methods** (③, marked “Advanced”): chromatic pivot, enharmonic °7, German sixth, sequence, ♭VI–♭VII–I, the Coltrane cycle, modal modulation and more, ranked together with the common ones.
 
 To learn how each one works, tap the i next to a method or open the **Knowledge** tab. The **Songs** tab has 74 examples, many with YouTube links that start a few seconds before the key change.
 

@@ -2,7 +2,7 @@
 
 Pick two keys and Modulate generates the key-change chords, four-part voicing, passing tones and staff notation — listen instantly and export in one tap. It runs in the browser on phones and tablets, in English, Traditional Chinese and Simplified Chinese.
 
-**Try it: https://joshuachungcs.github.io/modulate/?lang=en**
+**Try it: https://joshuachungcs.github.io/modulate/?lang=en** (opens in quick mode; full version: https://joshuachungcs.github.io/modulate/full.html?lang=en)
 
 [中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md)
 
@@ -17,13 +17,13 @@ Pick two keys and Modulate generates the key-change chords, four-part voicing, p
 ## Features
 
 - **Choose keys** with menus, a tappable circle of fifths, or quick buttons (up a half or whole step, dominant, relative, parallel).
-- **Methods**: Basic mode offers the three arranger favorites — pivot chord, dominant approach and direct modulation. Advanced mode adds eight more methods plus Dorian, Phrygian, Lydian and Mixolydian. Every method is scored on six criteria and sorted by stars.
+- **Methods**: the full version lists 11 methods — the arranger favorites (pivot chord, dominant approach, direct modulation) plus chromatic, enharmonic, sequence and Coltrane-style methods and Dorian and other modes. Every method is scored on six criteria and ranked by stars.
 - **Readable results**: chord cards, Roman numerals in both keys, the pivot chord, SATB voices, passing tones, a piano roll, and a staff that scales to one page.
 - **Your own progression**: enter what comes before and after the change; keys are detected automatically and the bridge goes in between.
 - **Playback** with 10 grooves (ballad, rock, soul, jazz, blues, bossa nova, funk, reggae, country, whole notes) and optional drums.
 - **Export** MIDI (separate piano, bass and drum channels), MusicXML, staff SVG and a text chord chart.
 - **Help where you need it**: an i bubble next to every option, a knowledge base of 18 methods, and 74 song examples with YouTube timestamps.
-- **Quick mode**: just a two-finger draggable circle of fifths and a few quick buttons — tap “+1 step” or drag, and the transition chords are there in two or three seconds, perfect for a mid-song key lift: https://joshuachungcs.github.io/modulate/quick.html?lang=en
+- **Quick mode**: just a two-finger draggable circle of fifths and a few quick buttons — tap “+1 step” or drag, and the transition chords are there in two or three seconds, perfect for a mid-song key lift. It is the page the web address opens; the button at the bottom takes you to the full version.
 - **Mobile-ready**: responsive layout, Add to Home Screen, offline use and instant language switching.
 
 ## Three steps
@@ -41,10 +41,10 @@ See the illustrated [user guide](docs/manual.en.md); for advanced features tap a
 
 ## Build from source
 
-`index.html` is a single file assembled from `src/`. After editing the sources run:
+`index.html` (the home page, quick mode) and `full.html` (the full version) are single files assembled from `src/`; `quick.html` only redirects old links to the home page. After editing the sources run:
 
 ```bash
-node src/build.js     # writes index.html
+node src/build.js     # writes index.html (quick mode) and full.html (full version)
 node src/gen_md.js    # writes docs/knowledge-base*.md
 node src/gen_guide.js # builds guide.html and guide.en.html from docs/manual*.md
 ```

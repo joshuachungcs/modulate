@@ -14,13 +14,13 @@ th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);verti
 td:first-child{font-weight:700;color:var(--new);white-space:nowrap}footer{max-width:880px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px;color:var(--ink3);font-size:13px}</style></head><body><header><a href="./?lang=tw">← 回到調調助手</a><a class="alt" href="guide.en.html">English</a></header><main><h1>調調助手 使用說明書</h1>
 <p>調調助手（Modulate）幫你寫轉調。選好原調和目標調，它會自動產生轉調要用的和弦、四聲部與經過音，讓你立刻試聽、看五線譜，並匯出到編曲軟體。打開網頁就能用，不用安裝，手機、平板也可以。</p>
 <p>這份說明書只介紹最基本的用法。進階功能（等音轉調、調式轉調、評分方式等）都寫在程式裡的 i 說明泡泡和「知識庫」分頁，看到 i 就點點看。</p>
-<p><strong>網址：https://joshuachungcs.github.io/modulate/</strong>（手機、平板、電腦都能直接打開）</p>
+<p><strong>網址：https://joshuachungcs.github.io/modulate/</strong>（手機、平板、電腦都能直接打開；打開會先看到極簡版，按最底下的「進入完整版」就是這份說明書介紹的完整版，也可以直接打開 https://joshuachungcs.github.io/modulate/full.html）</p>
 <p><a href="guide.en.html">English version</a></p>
 <h2>三步驟快速上手</h2>
 <figure><img src="docs/images/zh/01-overview.png" alt="調調助手主畫面與各區塊編號" loading="lazy"></figure>
 <ol><li><strong>選兩個調</strong>：在 ① 選「從 C 大調 轉到 D 大調」，或直接點 ② 五度圈上的調（外圈是大調、內圈是小調）。③ 的快速鍵可以一鍵選常見目標，例如「升全音」。</li><li><strong>挑一種轉調方法</strong>：⑥ 列出可用的方法，依星等排序，第一個標著「最推薦」。</li><li><strong>按播放</strong>：按 ⑦ 的「▶ 播放」試聽，「匯出」可以下載 MIDI、MusicXML 或五線譜。</li></ol>
 <h2>畫面導覽</h2>
-<div class="tw"><table><thead><tr><th>編號</th><th>名稱</th><th>用途</th></tr></thead><tbody><tr><td>①</td><td>選調</td><td>選原調與目標調；中間的 ⇄ 可以交換兩個調</td></tr><tr><td>②</td><td>五度圈</td><td>藍色是原調、金色是目標調；點任何一個調就設為目標調</td></tr><tr><td>③</td><td>快速選擇</td><td>升半音、升全音、屬調、關係調、平行調等常見目標</td></tr><tr><td>④</td><td>和弦進行</td><td>選填；貼上你自己的和弦，從最後一個和弦開始轉調</td></tr><tr><td>⑤</td><td>設定</td><td>出發和弦、風格、終止式、經過音、伴奏與「更多設定」</td></tr><tr><td>⑥</td><td>轉調方法</td><td>依適用度排序，點一個看細節</td></tr><tr><td>⑦</td><td>播放與匯出</td><td>試聽，或下載 MIDI、MusicXML、SVG，複製和弦譜</td></tr><tr><td>⑧</td><td>常用／進階、語言</td><td>切換功能範圍，以及 繁中／简中／EN</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>編號</th><th>名稱</th><th>用途</th></tr></thead><tbody><tr><td>①</td><td>選調</td><td>選原調與目標調；中間的 ⇄ 可以交換兩個調</td></tr><tr><td>②</td><td>五度圈</td><td>藍色是原調、金色是目標調；點任何一個調就設為目標調</td></tr><tr><td>③</td><td>快速選擇</td><td>升半音、升全音、屬調、關係調、平行調等常見目標</td></tr><tr><td>④</td><td>和弦進行</td><td>選填；貼上你自己的和弦，從最後一個和弦開始轉調</td></tr><tr><td>⑤</td><td>設定</td><td>出發和弦、風格、終止式、經過音、伴奏與「更多設定」</td></tr><tr><td>⑥</td><td>轉調方法</td><td>依適用度排序，點一個看細節</td></tr><tr><td>⑦</td><td>播放與匯出</td><td>試聽，或下載 MIDI、MusicXML、SVG，複製和弦譜</td></tr><tr><td>⑧</td><td>極簡版、語言</td><td>切換到極簡版，以及 繁中／简中／EN</td></tr></tbody></table></div>
 <h2>看懂轉調結果</h2>
 <figure><img src="docs/images/zh/02-detail.png" alt="轉調結果的各部分" loading="lazy"></figure>
 <ol><li><strong>方法名稱</strong>：旁邊的 i 是這個方法的說明，星星是評分細節。</li><li><strong>和弦卡片</strong>：藍色是原調、金色是新調；點一下就能單獨試聽。</li><li><strong>樞紐和弦</strong>：兩個調都能解釋的和弦，就是轉調的那座「橋」。</li><li><strong>級數分析</strong>：上排是原調的級數，下排是新調的級數。</li><li><strong>可展開的區塊</strong>：鋼琴捲簾、四聲部 SATB、五線譜、相關歌曲，預設是收合的。</li><li><strong>鍵盤</strong>：播放時會亮出正在發聲的音。</li></ol>
@@ -42,13 +42,13 @@ td:first-child{font-weight:700;color:var(--new);white-space:nowrap}footer{max-wi
 <p>手機版會自動調整版面，說明會從底部彈出。用 Safari 選「分享 → 加入主畫面」，或用 Chrome 選「安裝應用程式」，就能像 App 一樣從主畫面打開，沒有網路也能用。網頁頁尾也可以下載離線版 ZIP。</p>
 <h2>極簡版：臨時要升 Key 的時候</h2>
 <figure><img src="docs/images/zh/08-quick.png" alt="極簡版畫面" loading="lazy"></figure>
-<p>唱到一半主領說要升 Key，用極簡版兩三秒就能找到和弦。網址是 https://joshuachungcs.github.io/modulate/quick.html，或在完整版的快速鍵最後按「⚡ 極簡版」。</p>
+<p>唱到一半主領說要升 Key，用極簡版兩三秒就能找到和弦。打開網址 https://joshuachungcs.github.io/modulate/ 就是極簡版；在完整版按右上角的「⚡ 極簡版」也能切換過來。</p>
 <ol><li><strong>五度圈</strong>（①）：拖藍點設定原調、拖金點設定目標調，兩根手指可以同時拖；點一下調名就設為目標調。外圈是大調、內圈是小調，兩個調之間用帶箭頭的曲線連起來，中間寫出「升全音」這類音程。</li><li><strong>原調與目標調</strong>（②）：點大字就能從選單換調；大調或小調由五度圈的外圈或內圈決定。</li><li><strong>快速鍵</strong>（③）：升半音、升全音、升小三度、降半音、降全音，以原調為準一鍵設好目標調。</li><li><strong>轉調方法</strong>（④）：評分最高的 4 到 5 種方法排成一排卡片，只顯示轉調段，也就是從原調主和弦到新調主和弦。左右滑動或按兩側箭頭切換，最後一張會接回第一張；手機一次一張，平板和電腦一次兩張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽，按「五線譜」（⑤）展開樂譜。</li><li><strong>進入完整版</strong>（⑥）：固定在畫面最底下，會帶著同樣的調和方法打開完整版，再調整風格、伴奏或輸入和弦進行。</li></ol>
 <p>「選調」「快速鍵」「轉調方法」和每張卡片的標題旁都有 i，點一下就有說明。把網站加入主畫面後，Android 手機長按 App 圖示可以直接選「極簡版」。</p>
-<h2>進階功能，自己探索</h2>
-<figure><img src="docs/images/zh/06-advanced.png" alt="進階模式" loading="lazy"></figure>
-<p>把右上角切到「進階」（①）之後會多出：</p>
-<ul><li><strong>調式</strong>：目標調可以選 Dorian、Phrygian、Lydian、Mixolydian（②），還有「同主音換調式」的選單（③）。</li><li><strong>進階轉調方法</strong>（④，標著「進階」）：半音化共同和弦、減七和弦等音、德國增六等音、序進、♭VI–♭VII–I、Coltrane 大三度循環、調式轉調等。</li></ul>
+<h2>更多方法與調式，自己探索</h2>
+<figure><img src="docs/images/zh/06-advanced.png" alt="更多方法與調式" loading="lazy"></figure>
+<p>完整版會列出所有方法與調式：</p>
+<ul><li><strong>調式</strong>：目標調可以選 Dorian、Phrygian、Lydian、Mixolydian（①），還有「同主音換調式」的選單（②）。</li><li><strong>進階轉調方法</strong>（③，標著「進階」）：半音化共同和弦、減七和弦等音、德國增六等音、序進、♭VI–♭VII–I、Coltrane 大三度循環、調式轉調等，和常用方法一起依評分排序。</li></ul>
 <p>想知道每個方法的原理，就點方法旁的 i，或打開上方的「知識庫」分頁；「歌曲範例」分頁有 74 首曲例，很多都附上從轉調前幾秒開始播放的 YouTube 連結。</p>
 <h2>常見問題</h2>
 <ul><li><strong>沒有聲音？</strong> 第一次要按「▶ 播放」才會開始出聲；手機請確認媒體音量。</li><li><strong>方法顯示「不適用」？</strong> 代表這個方法不適合這兩個調，換一個方法，或點 i 看原因。</li><li><strong>MusicXML 要用什麼開？</strong> MuseScore（免費）、Finale、Sibelius、Dorico 都可以。</li><li><strong>怎麼換語言？</strong> 右上角的語言選單；也可以在網址後加上 <code>?lang=en</code>（English）、<code>?lang=cn</code>（简体中文）或 <code>?lang=tw</code>（繁體中文）。</li></ul></main><footer>調調助手 Modulate，原始碼公開在 GitHub。</footer></body></html>

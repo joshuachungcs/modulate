@@ -44,7 +44,7 @@ const KBM = {}; KB.methods.forEach(k => { KBM[k.id] = k; });
 
 const S = {
   from: [0, 0, 'major'], to: [1, 0, 'major'], dep: 'I', prog: null, style: 'pop', cad: 'V7', pt: 'outer',
-  chrom: true, intro: true, confirm: true, lead: true, tail: true, beats: 4, bpm: 96, timbre: 'ep', sel: null, pinned: false, adv: false, openRoll: false, openSatb: false, openStaff: false, openSongs: false,
+  chrom: true, intro: true, confirm: true, lead: true, tail: true, beats: 4, bpm: 96, timbre: 'ep', sel: null, pinned: false, adv: true, openRoll: false, openSatb: false, openStaff: false, openSongs: false,
   groove: 'whole', drums: true, prog2: null, prog2On: false
 };
 const MODE_OPTS = [['major', '大調', 'major'], ['minor', '小調', 'minor'], ['dorian', 'Dorian', 'Dorian'], ['phrygian', 'Phrygian', 'Phrygian'], ['lydian', 'Lydian', 'Lydian'], ['mixolydian', 'Mixolydian', 'Mixolydian']];
@@ -475,7 +475,7 @@ function ib(key, label) { return `<button type="button" class="ib" data-info="${
 const GUIDE_LINK = () => (window.__GUIDE ? L('<p><a href="guide.html" target="_blank" rel="noopener">完整使用說明（附截圖）</a></p>', '<p><a href="guide.en.html" target="_blank" rel="noopener">Illustrated user guide</a></p>') : '');
 const CAD_INFO = () => [['V7 → I', L('最基本的正格終止。', 'The most basic authentic cadence.')], ['ii – V7 – I', L('爵士與流行最常用，先放新調的 ii 再到 V7。', 'The most common in jazz and pop: the new ii first, then V7.')], ['ii – ♭II7 – I', L('三全音代理：用 ♭II7 取代 V7，低音半音下行。', 'Tritone substitution: ♭II7 replaces V7 and the bass falls by half step.')], ['I⁶₄ – V7 – I', L('古典的終止六四，收尾感最強。', 'The classical cadential six-four — the strongest sense of closure.')], ['V7sus4 – V7 – I', L('先懸掛再解決，流行歌常用來製造期待。', 'Suspend, then resolve — a favorite way to build anticipation in pop.')], ['iv – V7 – I', L('借用小調 iv，教會司琴與抒情歌常用。', 'Borrowed minor iv, common in worship music and ballads.')]];
 const INFO = {
-  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><ol><li>在上方選原調與目標調（也可以直接點五度圈上的調名），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
+  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><p>臨時要升 Key？按右上角的「⚡ 極簡版」，兩三秒就有轉調和弦。</p><ol><li>在上方選原調與目標調（也可以直接點五度圈上的調名），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><p>Need a key change right now? Tap “⚡ Quick mode” at the top right for the chords in seconds.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
   rel: () => { const O = keyOf(S.from), N = keyOf(S.to); return sameKey(O, N) ? L('<p>兩個調相同，請換一個目標調。</p>', '<p>The two keys are the same — choose another target key.</p>') : relFactsHTML(O, N); },
   prog: () => L('<h4>和弦進行</h4><p>用空白、逗號或 | 分隔，例如 C G Am F、Dm7 G7 Cmaj7、Bm7b5 E7、D/F#。</p><p><b>轉調前</b>：最後一個和弦就是轉調起點；「偵測」會判斷原調。</p><p><b>轉調後</b>：勾選後輸入新調的進行，它會接在轉調段後面；「偵測」會把它設為目標調。第一個和弦若是新調主和弦，就由它當抵達點。</p>', '<h4>Chord progression</h4><p>Separate chords with spaces, commas or |, e.g. C G Am F, Dm7 G7 Cmaj7, Bm7b5 E7, D/F#.</p><p><b>Before</b>: the last chord is where the modulation starts; “Detect” works out the old key.</p><p><b>After</b>: check the box and enter the new-key progression; it follows the bridge, and “Detect” makes its key the target. If it starts on the new tonic, that chord becomes the arrival.</p>'),
   dep: () => L('<h4>出發和弦</h4><p>沒有輸入和弦進行時，用原調的這個和弦當轉調起點；輸入和弦進行後，改用你的最後一個和弦。</p>', '<h4>Departure chord</h4><p>Without a progression, the modulation starts from this chord of the old key; once you enter a progression, its last chord is used instead.</p>'),
@@ -651,7 +651,7 @@ function downloadXML() { if (!CUR) return; saveBlob(window.STAFF.musicXML(CUR, S
 function downloadSVG() { if (!CUR) return; saveBlob(window.STAFF.fit(CUR, S.beats, 1000, 1414, { export: true }).svg, 'image/svg+xml', fileBase() + '.svg'); }
 function demodal(a) { const m = a[2]; return (m === 'major' || m === 'minor') ? a : fitTonic([a[0], a[1], M.MODES[m].fam]); }
 function setAdv(on) {
-  S.adv = on; $('#adv').setAttribute('aria-checked', String(on)); document.body.classList.toggle('is-adv', on); $('#quickModeSel').hidden = !on;
+  S.adv = on; const sw = $('#adv'); if (sw) sw.setAttribute('aria-checked', String(on)); document.body.classList.toggle('is-adv', on); $('#quickModeSel').hidden = !on;
   if (!on) {
     S.from = demodal(S.from); S.to = demodal(S.to);
     if (sameKey(keyOf(S.from), keyOf(S.to))) S.to = fitTonic(fromDefault(M.defaultKey(M.pc(M.note(S.from[0], S.from[1])) + 2, S.from[2])));
@@ -775,7 +775,7 @@ function applyParams() {
   if (f || t) syncKeySelects();
 }
 function kpOf(a) { const k = keyOf(a), t = k.tonic; return 'CDEFGAB'[t.L] + (t.acc > 0 ? 's' : t.acc < 0 ? 'b' : '') + '-' + k.mode; }
-function updateQuickLink() { const ql = $('#quickLink'); if (ql) ql.setAttribute('href', `quick.html?from=${kpOf(S.from)}&to=${kpOf(S.to)}&lang=${I.lang}`); }
+function updateQuickLink() { const ql = $('#quickLink'); if (ql) ql.setAttribute('href', `index.html?from=${kpOf(S.from)}&to=${kpOf(S.to)}&lang=${I.lang}`); }
 function manualHref() {
   const f = I.lang === 'en' ? 'manual.en.md' : 'manual.md';
   const h = location.hostname, parts = location.pathname.split('/').filter(Boolean);
@@ -786,7 +786,7 @@ function applyStatic() {
   document.querySelectorAll('[data-en]').forEach(el => { if (el.dataset.tw == null) el.dataset.tw = el.textContent; el.textContent = L(el.dataset.tw, el.dataset.en); });
   ATTRS.forEach(([a, k]) => document.querySelectorAll(`[data-en-${a}]`).forEach(el => { if (el.dataset['tw' + k] == null) el.dataset['tw' + k] = el.getAttribute(a) || ''; el.setAttribute(a, L(el.dataset['tw' + k], el.dataset['en' + k])); }));
   document.documentElement.lang = I.HTML_LANG[I.lang];
-  document.title = L('調調助手｜轉調和弦與經過音產生器', 'Modulate — chords and passing tones for key changes');
+  document.title = L('調調助手｜完整版', 'Modulate — full version');
   const kb = $('#dlKb'); if (kb) kb.setAttribute('href', { tw: 'docs/knowledge-base.md', cn: 'docs/knowledge-base.zh-CN.md', en: 'docs/knowledge-base.en.md' }[I.lang]);
   const ls = $('#lang'); if (ls) ls.value = I.lang;
   const gd = $('#dlGuide'); if (gd) gd.setAttribute('href', I.lang === 'en' ? 'guide.en.html' : 'guide.html');
@@ -815,9 +815,6 @@ function wire() {
   $('#swap').addEventListener('click', () => { const t = S.from; S.from = S.to; S.to = t; syncKeySelects(); render(); });
   $('#quick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) applyQuick(b.dataset.q); });
   $('#quickModeSel').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (v) applyQuick('m:' + v); });
-  $('#adv').addEventListener('click', () => { setAdv(!S.adv); render(); });
-  $('#swCommon').addEventListener('click', () => { if (S.adv) { setAdv(false); render(); } });
-  $('#swAdv').addEventListener('click', () => { if (!S.adv) { setAdv(true); render(); } });
   $('#dep').addEventListener('change', e => { S.dep = e.target.value; render(); });
   $('#style').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.style = b.dataset.v; setSeg('style', S.style); render(); });
   $('#pt').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.pt = b.dataset.v; setSeg('pt', S.pt); render(); });
@@ -934,6 +931,7 @@ function wire() {
 I.set(I.detect());
 applyStatic();
 wire();
+setAdv(true);
 applyParams();
 renderKB();
 render();

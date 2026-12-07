@@ -92,7 +92,7 @@ Sources: [Open Music Theory: Church modes (white keys from D, E, F, G, A)](https
 
 ### Common methods
 
-The three methods arrangers use most (pivot chord, dominant approach, direct modulation) and their variants; the web app’s default Basic mode shows only these three.
+The three methods arrangers use most (pivot chord, dominant approach, direct modulation) and their variants.
 
 #### 1. Pivot-chord modulation
 
@@ -220,7 +220,7 @@ Sources: [Berklee Online Take Note: Modulation 101](https://online.berklee.edu/t
 
 ### Advanced methods
 
-Methods that need chromatic, enharmonic, jazz or modal ideas; the web app shows them after switching to Advanced.
+Methods that need chromatic, enharmonic, jazz or modal ideas; the full version of the web app lists them together with the common ones.
 
 #### 7. Chromatic pivot
 

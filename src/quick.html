@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3949A8">
+<meta name="theme-color" content="#F1F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151A23" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="調調助手">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="調調助手極簡版：拖動五度圈，兩三秒找到轉調和弦。">
 <title>調調助手｜極簡版</title>
 <style>
@@ -31,7 +37,7 @@ html[lang="zh-Hans-CN"] { --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti
 html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans TC", sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
 button, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--old); outline-offset: 2px; }
@@ -40,13 +46,13 @@ button, select { font: inherit; color: inherit; }
 .ib::after { content: ""; position: absolute; inset: -11px; }
 .ib[aria-expanded="true"] { border-color: var(--old); color: var(--old-ink); background: var(--old-soft); }
 
-.qtop { display: flex; align-items: center; gap: 9px; max-width: 1180px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 16px 2px; }
+.qtop { display: flex; align-items: center; gap: 9px; max-width: 1180px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 2px max(16px, env(safe-area-inset-left)); }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .04em; }
 .brand svg { width: 28px; height: 28px; flex: none; }
 .qtag { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; background: var(--new-soft); color: var(--new-ink); white-space: nowrap; }
 #lang { margin-left: auto; padding: 5px 6px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); font-size: 14px; }
 
-.qmain { max-width: 1180px; margin: 0 auto; padding: 0 14px calc(96px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "cof" "ctl" "met"; column-gap: 32px; }
+.qmain { max-width: 1180px; margin: 0 auto; padding: 0 max(14px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "cof" "ctl" "met"; column-gap: 32px; }
 .a-cof, .a-ctl { width: 100%; max-width: 560px; justify-self: center; }
 .a-cof { grid-area: cof; } .a-ctl { grid-area: ctl; } .a-met { grid-area: met; min-width: 0; }
 .sect { display: flex; align-items: center; gap: 7px; margin: 9px 0 5px; }

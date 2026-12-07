@@ -22,7 +22,7 @@ function build(en) {
   let lv = '';
   MS.forEach((k, i) => {
     const level = k.level === 'advanced' ? 'adv' : 'com';
-    if (level !== lv) { lv = level; L.push(level === 'com' ? T('### 常用方法', '### Common methods') : T('### 進階方法', '### Advanced methods'), '', level === 'com' ? T('編曲最常用的三種方法（共同和弦、屬和弦導入、直接轉調）與它們的變化；web app 預設的「常用」模式只顯示這三種。', 'The three methods arrangers use most (pivot chord, dominant approach, direct modulation) and their variants; the web app’s default Basic mode shows only these three.') : T('需要半音、等音、爵士或調式觀念的方法；web app 切換到「進階」後才顯示。', 'Methods that need chromatic, enharmonic, jazz or modal ideas; the web app shows them after switching to Advanced.'), ''); }
+    if (level !== lv) { lv = level; L.push(level === 'com' ? T('### 常用方法', '### Common methods') : T('### 進階方法', '### Advanced methods'), '', level === 'com' ? T('編曲最常用的三種方法（共同和弦、屬和弦導入、直接轉調）與它們的變化。', 'The three methods arrangers use most (pivot chord, dominant approach, direct modulation) and their variants.') : T('需要半音、等音、爵士或調式觀念的方法；web app 的完整版會和常用方法一起列出。', 'Methods that need chromatic, enharmonic, jazz or modal ideas; the full version of the web app lists them together with the common ones.'), ''); }
     L.push(`#### ${i + 1}. ${KV(k, 'name')}${en ? '' : '（' + k.en + '）'}`, '');
     L.push(T(`類別：${k.family}；分級：${level === 'adv' ? '進階' : '常用'}。${k.summary}`, `Family: ${KV(k, 'family')}; level: ${level === 'adv' ? 'advanced' : 'common'}. ${KV(k, 'summary')}`), '');
     L.push(`**${T('原理', 'How it works')}**${T('：', ': ')}${KV(k, 'how')}`, '', `**${T('寫法', 'How to write it')}**`, '');

@@ -1,6 +1,7 @@
 /* 調調助手 Modulate — quick mode (極簡版) */
 (function () {
 'use strict';
+try { if (new URLSearchParams(location.search).get('m')) { location.replace('full.html' + location.search + location.hash); return; } } catch (err) { /* no URL */ }
 const M = window.ME, I = window.I18N, ST = window.STAFF;
 const L = (tw, en) => I.tr(tw, en);
 const $ = s => document.querySelector(s);
@@ -308,7 +309,7 @@ window.addEventListener('resize', () => { if (POPT) closePop(); });
 /* ---------- links, language, update loop ---------- */
 function updateFull() {
   const top = CARDS[0] && CARDS[0].r.id;
-  $('#full').href = `index.html?from=${kp(FROM)}&to=${kp(TO)}${top ? '&m=' + top : ''}&lang=${I.lang}`;
+  $('#full').href = `full.html?from=${kp(FROM)}&to=${kp(TO)}${top ? '&m=' + top : ''}&lang=${I.lang}`;
   $('#brandLink').href = `index.html?lang=${I.lang}`;
   try { const u = new URL(location.href); u.searchParams.set('from', kp(FROM)); u.searchParams.set('to', kp(TO)); u.searchParams.set('lang', I.lang); history.replaceState(null, '', u.toString()); } catch (err) { /* sandboxed */ }
 }

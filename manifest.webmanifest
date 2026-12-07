@@ -1,13 +1,19 @@
 {
+  "id": "./",
   "name": "調調助手 Modulate",
   "short_name": "調調助手",
+  "description": "選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜 · Chords, voicings and passing tones for any key change.",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
   "background_color": "#F1F3EF",
-  "theme_color": "#3949A8",
-  "description": "選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜 · Chords, voicings and passing tones for any key change.",
+  "theme_color": "#F1F3EF",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -28,10 +34,10 @@
   ],
   "shortcuts": [
     {
-      "name": "極簡版",
-      "short_name": "極簡版",
-      "description": "兩三秒找到轉調和弦",
-      "url": "quick.html",
+      "name": "完整版",
+      "short_name": "完整版",
+      "description": "風格、伴奏、和弦進行與全部轉調方法",
+      "url": "full.html",
       "icons": [
         {
           "src": "icons/icon-192.png",

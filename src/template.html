@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="調調助手 Modulate：選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜，可試聽並匯出 MIDI、MusicXML。">
-<meta name="theme-color" content="#3949A8">
+<meta name="theme-color" content="#F1F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151A23" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="調調助手">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>調調助手｜轉調和弦與經過音產生器</title>
 <style>
 :root {
@@ -35,14 +41,14 @@ html[lang="zh-Hans-CN"] { --serif: "Noto Serif SC", "Noto Serif CJK SC", "Source
 html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; }
 .langsel { grid-area: lang; justify-self: end; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 7px; background: var(--surface); font-size: 13.5px; cursor: pointer; }
 html[lang="en"] .brand h1 { letter-spacing: .01em; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
 a { color: var(--old-ink); text-underline-offset: 2px; }
 button, select, input { font: inherit; color: inherit; }
 select { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .s-old { stop-color: var(--old); } .s-new { stop-color: var(--new); }
-.pad { padding-left: var(--gut); padding-right: var(--gut); }
+.pad { padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right)); }
 
 /* info button */
 .ib { position: relative; flex: none; width: 20px; height: 20px; margin-left: 6px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink3); background: transparent; color: var(--ink2); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; vertical-align: middle; }
@@ -50,7 +56,7 @@ select { max-width: 100%; }
 .ib:hover, .ib[aria-expanded="true"] { border-color: var(--old); color: var(--old-ink); background: var(--old-soft); }
 
 /* top bar */
-.top { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "brand tabs sw lang"; align-items: center; gap: 8px 18px; padding-top: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.top { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "brand tabs sw lang"; align-items: center; gap: 8px 18px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
 .brand { grid-area: brand; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand svg { width: 30px; height: 30px; color: var(--ink); flex: none; }
 .brand h1 { font-family: var(--serif); font-size: 23px; line-height: 1.1; margin: 0; letter-spacing: .06em; white-space: nowrap; }
@@ -58,6 +64,8 @@ select { max-width: 100%; }
 .tabs button { border: 0; background: none; padding: 8px 14px; font-size: 15px; color: var(--ink2); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
 .modesw { grid-area: sw; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
+.modesw .qmode { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--new); background: var(--new-soft); color: var(--new-ink); font-weight: 600; text-decoration: none; line-height: 1.3; }
+.modesw .qmode:hover { background: var(--new); color: #1b1f3a; }
 .modesw .sw-l, .modesw .sw-r { color: var(--ink3); cursor: pointer; user-select: none; }
 body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); font-weight: 600; }
 #adv { position: relative; width: 46px; height: 26px; border-radius: 999px; border: 1px solid var(--rule); background: var(--rule2); cursor: pointer; padding: 0; transition: background .18s, border-color .18s; }
@@ -135,7 +143,7 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 
 /* workspace */
 .work { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 60vh; }
-.methods { border-right: 1px solid var(--rule); padding: 16px 14px 24px var(--gut); min-width: 0; }
+.methods { border-right: 1px solid var(--rule); padding: 16px 14px 24px max(var(--gut), env(safe-area-inset-left)); min-width: 0; }
 .mh2 { display: flex; align-items: center; margin-bottom: 8px; }
 .mh2 h2 { font-family: var(--serif); font-size: 18px; margin: 0; }
 #methodList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -154,7 +162,7 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 .badge.rec { background: var(--new-soft); color: var(--new-ink); }
 .badge.lvl { background: var(--old-soft); color: var(--old-ink); }
 .advnote { font-size: 12.5px; color: var(--ink3); padding: 8px 11px; }
-.detail { padding: 16px var(--gut) 40px 24px; min-width: 0; }
+.detail { padding: 16px max(var(--gut), env(safe-area-inset-right)) 40px 24px; min-width: 0; }
 .dhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; }
 .dtitle { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 .dtitle h2 { font-family: var(--serif); font-size: 25px; line-height: 1.25; margin: 0; }
@@ -375,9 +383,9 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
 }
 @media (max-width: 1000px) {
   .work { grid-template-columns: minmax(0, 1fr); }
-  .methods { border-right: 0; border-bottom: 1px solid var(--rule); padding: 12px var(--gut) 10px; }
+  .methods { border-right: 0; border-bottom: 1px solid var(--rule); padding: 12px max(var(--gut), env(safe-area-inset-right)) 10px max(var(--gut), env(safe-area-inset-left)); }
   #methodList { grid-auto-flow: column; grid-auto-columns: minmax(210px, 46vw); overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-  .detail { padding: 14px var(--gut) 36px; }
+  .detail { padding: 14px max(var(--gut), env(safe-area-inset-right)) 36px max(var(--gut), env(safe-area-inset-left)); }
   .method { grid-template-columns: 1fr; }
   dl.connect { grid-template-columns: 1fr; gap: 2px 0; } dl.connect dd { margin-bottom: 10px; }
 }
@@ -421,7 +429,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
     <button role="tab" aria-selected="false" aria-controls="kb" data-tab="kb" data-en="Knowledge">知識庫</button>
     <button role="tab" aria-selected="false" aria-controls="songs" data-tab="songs" data-en="Songs">歌曲範例</button>
   </nav>
-  <div class="modesw" role="group" aria-label="功能範圍" data-en-aria-label="Feature level"><span class="sw-l" id="swCommon" data-en="Basic">常用</span><button type="button" role="switch" id="adv" aria-checked="false" aria-label="進階功能" data-en-aria-label="Advanced features" title="常用：只用編曲最常見的三種轉調；進階：全部方法與調式" data-en-title="Basic: the three most common key changes; Advanced: every method and mode"><span class="knob"></span></button><span class="sw-r" id="swAdv" data-en="Advanced">進階</span></div>
+  <div class="modesw"><a class="qmode" id="quickLink" href="index.html" aria-label="切換到極簡版" data-en-aria-label="Switch to quick mode" data-en="⚡ Quick mode">⚡ 極簡版</a></div>
   <select id="lang" class="langsel" aria-label="語言 Language"><option value="tw">繁中</option><option value="cn">简中</option><option value="en">EN</option></select>
 </header>
 
@@ -437,7 +445,6 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
     </div>
     <div class="quick" id="quick"><span data-en="Quick">快速</span>
       <button type="button" data-q="1" data-en="+½ step">升半音</button><button type="button" data-q="2" data-en="+1 step">升全音</button><button type="button" data-q="3" data-en="+m3">升小三度</button><button type="button" data-q="4" data-en="+M3">升大三度</button><button type="button" data-q="dom" data-en="Dominant">屬調</button><button type="button" data-q="sub" data-en="Subdominant">下屬調</button><button type="button" data-q="rel" data-en="Relative">關係調</button><button type="button" data-q="par" data-en="Parallel">平行調</button><button type="button" data-q="6" data-en="Tritone">三全音</button>
-      <a class="qlink" id="quickLink" href="quick.html" data-en="⚡ Quick mode">⚡ 極簡版</a>
       <select id="quickModeSel" aria-label="同主音換調式" data-en-aria-label="Same tonic, new mode" hidden><option value="" data-en="Same tonic, new mode…">同主音換調式…</option><option value="major" data-en="major">大調</option><option value="minor" data-en="minor">小調</option><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option></select>
     </div>
     <div class="relation" id="relation" aria-label="兩個調的關係" data-en-aria-label="Key relationship"></div>

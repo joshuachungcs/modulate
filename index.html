@@ -66,7 +66,23 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 #adv[aria-checked="true"] .knob { transform: translateX(20px); }
 
 /* hero */
-.hero { padding-top: 18px; padding-bottom: 12px; }
+.hero { padding-top: 16px; padding-bottom: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "cof sentence" "cof quick" "cof relation"; column-gap: clamp(14px, 3vw, 34px); align-items: center; }
+.hero .sentence { grid-area: sentence; } .hero .quick { grid-area: quick; } .hero .relation { grid-area: relation; min-width: 0; }
+.cofbox { grid-area: cof; width: clamp(104px, 18vw, 178px); aspect-ratio: 1 / 1; }
+.cofbox svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cof .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.cof .arc { fill: none; stroke: url(#cofg); stroke-width: 2.4; stroke-linecap: round; }
+.cof .dot-o { fill: var(--old); } .cof .dot-n { fill: var(--new); }
+.cof .ck { cursor: pointer; outline: none; }
+.cof .ck .hit { fill: transparent; transition: fill .12s; }
+.cof .ck:hover .hit, .cof .ck:focus-visible .hit { fill: var(--rule2); }
+.cof .ck:focus-visible .hit { stroke: var(--focus); stroke-width: 1; }
+.cof .ck text { font-family: var(--latin); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.cof .mj text { font-size: 9.6px; fill: var(--ink2); }
+.cof .mn text { font-size: 7.4px; fill: var(--ink3); }
+.cof .hi-o text { fill: var(--old-ink); font-weight: 700; }
+.cof .hi-n text { fill: var(--new-ink); font-weight: 700; }
+.cof .hi-o .hit { fill: var(--old-soft); } .cof .hi-n .hit { fill: var(--new-soft); }
 .sentence { display: grid; grid-template-columns: auto auto auto auto auto 1fr; align-items: center; gap: 6px 12px; font-family: var(--serif); }
 .sentence .w { font-size: 20px; color: var(--ink2); white-space: nowrap; }
 .keyp { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
@@ -263,7 +279,7 @@ body:not(.is-adv) .modesw .sw-l, body.is-adv .modesw .sw-r { color: var(--ink); 
 .pop li { margin-bottom: 3px; }
 .pop .ex { font-family: var(--latin), var(--sans); color: var(--ink); background: var(--paper); border-left: 3px solid var(--new); padding: 6px 10px; border-radius: 0 6px 6px 0; }
 .pop .muted { color: var(--ink3); font-size: 13px; }
-.pop .cof { width: 132px; height: 132px; float: right; margin: 0 0 6px 10px; }
+
 .pop .facts { margin: 0; display: grid; gap: 4px; }
 .pop .fact { display: grid; grid-template-columns: 84px 1fr; gap: 8px; font-size: 13.5px; }
 .pop .fact dt { color: var(--ink3); } .pop .fact dd { margin: 0; font-family: var(--latin), var(--sans); }
@@ -368,6 +384,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
   .top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand sw" "tabs lang"; }
   .tabs { justify-self: stretch; }
   .tabs button { flex: 1; padding: 7px 6px; }
+  .hero { grid-template-areas: "cof sentence" "quick quick" "relation relation"; }
   .sentence { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; }
   .sentence .w { font-size: 17px; }
   .sentence .w.to { grid-column: 1; grid-row: 2; }
@@ -408,6 +425,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
 
 <main id="studio" class="view">
   <section class="hero pad" aria-label="選擇調性" data-en-aria-label="Choose keys">
+    <div class="cofbox" id="cofbox"></div>
     <div class="sentence">
       <span class="w" data-en="From">從</span>
       <span class="keyp old"><select class="t" id="fromT" aria-label="原調主音" data-en-aria-label="Old key tonic"></select><select class="md" id="fromM" aria-label="原調的調式" data-en-aria-label="Old key mode"></select></span>
@@ -451,7 +469,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
 <main id="songs" class="view" hidden><div class="page pad" id="songPage"></div></main>
 
 <footer class="pad">
-  <p id="dl" hidden><a href="downloads/modulate-offline.zip" download data-en="Download offline version (ZIP)">下載離線版（ZIP）</a><a id="dlKb" href="knowledge-base.md" download data-en="Download the knowledge base">下載轉調知識庫</a><span class="ok" data-en="✓ Site is online">✓ 網站連線正常</span></p>
+  <p id="dl" hidden><a id="dlGuide" href="guide.html" target="_blank" rel="noopener" data-en="User guide" hidden>使用說明</a><a href="downloads/modulate-offline.zip" download data-en="Download offline version (ZIP)">下載離線版（ZIP）</a><a id="dlKb" href="knowledge-base.md" download data-en="Download the knowledge base">下載轉調知識庫</a><span class="ok" data-en="✓ Site is online">✓ 網站連線正常</span></p>
   <p data-en="Chords, voicings and passing tones are generated live from music-theory rules; sources are listed in the Knowledge tab.">和弦、聲部與經過音由程式依樂理規則即時產生；理論與曲例出處見「知識庫」。</p>
 </footer>
 
@@ -2906,6 +2924,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
 const I = window.I18N;
 const L = (tw, en) => I.tr(tw, en);
 const isEN = () => I.lang === 'en';
+const LETTERS_IDX = lab => 'CDEFGAB'.indexOf(lab[0].toUpperCase());
 const KV = (o, f) => { const v = o[f]; if (I.lang === 'en') { const e = o.i18nEn && o.i18nEn[f]; return e != null ? e : v; } return I.lang === 'cn' && typeof v === 'string' ? I.toSC(v) : v; };
 const KA = (o, f) => { const v = o[f]; if (I.lang === 'en') { const e = o.i18nEn && o.i18nEn[f]; return e != null ? e : v; } return I.lang === 'cn' && Array.isArray(v) ? v.map(x => I.toSC(x)) : v; };
 const QNAME_EN = { maj: 'major triad', min: 'minor triad', dim: 'diminished triad', aug: 'augmented triad', sus4: 'sus4 chord', sus2: 'sus2 chord', add9: 'add9 chord', maj6: 'major sixth', min6: 'minor sixth', dom7: 'dominant seventh', maj7: 'major seventh', min7: 'minor seventh', m7b5: 'half-diminished seventh', dim7: 'diminished seventh', sus47: 'dominant 7sus4', dom9: 'dominant ninth', dom7b9: 'dominant 7♭9', dom13: 'dominant thirteenth', maj9: 'major ninth', min9: 'minor ninth', ger6: 'German sixth' };
@@ -3153,29 +3172,36 @@ const COF = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5];
 const COF_MJ = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
 const COF_MN = ['a', 'e', 'b', 'f♯', 'c♯', 'g♯', 'e♭', 'b♭', 'f', 'c', 'g', 'd'];
 function cofSVG(O, N) {
-  const c = 64, r1 = 52, r2 = 33;
-  const pos = (k) => { const rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const a = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? r1 : r2; return [c + r * Math.cos(a), c + r * Math.sin(a), i]; };
+  const c = 64, r1 = 47, r2 = 29;
+  const pos = (k) => { const rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const ang = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? r1 : r2; return [c + r * Math.cos(ang), c + r * Math.sin(ang), i]; };
   const [x1, y1, i1] = pos(O), [x2, y2, i2] = pos(N);
   let s = L(`<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="五度圈：原調與目標調的位置"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`, `<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="Circle of fifths: positions of the old and new keys"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`);
   s += `<circle class="ring" cx="${c}" cy="${c}" r="${r1}"/><circle class="ring" cx="${c}" cy="${c}" r="${r2}"/>`;
+  if (!(x1 === x2 && y1 === y2)) s += `<path class="arc" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${c} ${c} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+  const key = (lab, mode, x, y, hi) => {
+    const nameTW = mode === 'major' ? `${lab} 大調` : `${lab[0].toUpperCase() + lab.slice(1)} 小調`;
+    const nameEN = mode === 'major' ? `${lab} major` : `${lab[0].toUpperCase() + lab.slice(1)} minor`;
+    return `<g class="ck ${mode === 'major' ? 'mj' : 'mn'}${hi}" data-k="${lab}|${mode}" role="button" tabindex="0" aria-label="${esc(L('設為目標調：' + nameTW, 'Set target key: ' + nameEN))}"><title>${esc(L(nameTW + '（點一下設為目標調）', nameEN + ' (click to set as target)'))}</title><circle class="hit" cx="${x}" cy="${y}" r="${mode === 'major' ? 7.6 : 6.2}"/><text x="${x}" y="${y}">${lab}</text></g>`;
+  };
   for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+    const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
     const hm = (M.isMaj(O) && i === i1) ? ' hi-o' : (M.isMaj(N) && i === i2) ? ' hi-n' : '';
     const hn = (!M.isMaj(O) && i === i1) ? ' hi-o' : (!M.isMaj(N) && i === i2) ? ' hi-n' : '';
-    s += `<text class="mj${hm}" x="${(c + (r1 + 9) * Math.cos(a)).toFixed(1)}" y="${(c + (r1 + 9) * Math.sin(a)).toFixed(1)}">${COF_MJ[i]}</text>`;
-    s += `<text class="mn${hn}" x="${(c + (r2 - 9) * Math.cos(a)).toFixed(1)}" y="${(c + (r2 - 9) * Math.sin(a)).toFixed(1)}">${COF_MN[i]}</text>`;
+    s += key(COF_MJ[i], 'major', (c + (r1 + 9.5) * Math.cos(ang)).toFixed(1), (c + (r1 + 9.5) * Math.sin(ang)).toFixed(1), hm);
+    s += key(COF_MN[i], 'minor', (c + (r2 - 8.5) * Math.cos(ang)).toFixed(1), (c + (r2 - 8.5) * Math.sin(ang)).toFixed(1), hn);
   }
-  if (!(x1 === x2 && y1 === y2)) s += `<path class="arc" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${c} ${c} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
-  s += `<circle class="dot-o" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5"/><circle class="dot-n" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${x1 === x2 && y1 === y2 ? 3 : 5}"/>`;
+  s += `<circle class="dot-o" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.6"/><circle class="dot-n" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${x1 === x2 && y1 === y2 ? 2.2 : 3.6}"/>`;
   return s + '</svg>';
 }
+
 function relFactsHTML(O, N) {
   const rel = M.relation(O, N);
   const facts = [[L('關係', 'Relation'), rel.tags.join(L('、', ', '))], [L('音程', 'Interval'), rel.up === 0 ? L('同主音', 'same tonic') : L(`上行${rel.upName}（＝下行${rel.downName}）`, `up a ${rel.upName} (= down a ${rel.downName})`)], [L('調號', 'Key signature'), `${M.sigStr(rel.sigO)} → ${M.sigStr(rel.sigN)}`], [L('五度圈距離', 'Circle-of-fifths distance'), L(`${Math.abs(rel.fifthsDist)} 步`, `${Math.abs(rel.fifthsDist)} steps`)], [L('新調特徵音', 'New-key notes'), rel.added.length ? rel.added.join(' ') : L('無', 'none')], [L('相同音', 'Shared notes'), `${rel.common}／7`]];
   if (rel.color) facts.splice(4, 0, [L('調式色彩音', 'Modal color note'), `${rel.color.note}（${rel.color.name}）`]);
-  return `<h4>${esc(M.keyName(O))} → ${esc(M.keyName(N))}</h4>${cofSVG(O, N)}<dl class="facts">${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  return `<h4>${esc(M.keyName(O))} → ${esc(M.keyName(N))}</h4><dl class="facts">${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 }
 function renderRelation(O, N) {
+  const cb = $('#cofbox'); if (cb) cb.innerHTML = cofSVG(O, N);
   const el = $('#relation');
   if (sameKey(O, N)) { el.innerHTML = L('<span class="pill warn">兩個調相同，請換一個目標調</span>', '<span class="pill warn">The keys are the same — choose another target</span>'); return; }
   const rel = M.relation(O, N);
@@ -3358,9 +3384,10 @@ function scoreInfoHTML() {
   return L(`<h4>適用度 ${r.score} 分　${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</h4>`, `<h4>Suitability ${r.score}　${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</h4>`) + r.parts.map(p => `<div class="sc"><div class="sc-h"><span>${esc(p.name)}</span><span>${p.pts} / ${p.max}</span></div><div class="sc-bar"><i style="width:${Math.round(p.s * 100)}%"></i></div><p class="sc-raw">${esc(p.raw)}</p></div>`).join('') + L(`<p class="muted">十種方法都用同一組量尺。${esc(KB.scoring.stars)}</p>`, `<p class="muted">All methods are measured with the same yardstick. ${esc(starsEN())}</p>`);
 }
 function ib(key, label) { return `<button type="button" class="ib" data-info="${key}" aria-label="${esc(label || L('說明', 'Info'))}" aria-expanded="false">i</button>`; }
+const GUIDE_LINK = () => (window.__GUIDE ? L('<p><a href="guide.html" target="_blank" rel="noopener">完整使用說明（附截圖）</a></p>', '<p><a href="guide.html" target="_blank" rel="noopener">Illustrated user guide (Traditional Chinese)</a></p>') : '');
 const CAD_INFO = () => [['V7 → I', L('最基本的正格終止。', 'The most basic authentic cadence.')], ['ii – V7 – I', L('爵士與流行最常用，先放新調的 ii 再到 V7。', 'The most common in jazz and pop: the new ii first, then V7.')], ['ii – ♭II7 – I', L('三全音代理：用 ♭II7 取代 V7，低音半音下行。', 'Tritone substitution: ♭II7 replaces V7 and the bass falls by half step.')], ['I⁶₄ – V7 – I', L('古典的終止六四，收尾感最強。', 'The classical cadential six-four — the strongest sense of closure.')], ['V7sus4 – V7 – I', L('先懸掛再解決，流行歌常用來製造期待。', 'Suspend, then resolve — a favorite way to build anticipation in pop.')], ['iv – V7 – I', L('借用小調 iv，教會司琴與抒情歌常用。', 'Borrowed minor iv, common in worship music and ballads.')]];
 const INFO = {
-  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><ol><li>在上方選原調與目標調，或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><ol><li>Choose the old and new keys above, or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p>'),
+  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><ol><li>在上方選原調與目標調（也可以直接點五度圈上的調名），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p>') + GUIDE_LINK(),
   rel: () => { const O = keyOf(S.from), N = keyOf(S.to); return sameKey(O, N) ? L('<p>兩個調相同，請換一個目標調。</p>', '<p>The two keys are the same — choose another target key.</p>') : relFactsHTML(O, N); },
   prog: () => L('<h4>和弦進行</h4><p>用空白、逗號或 | 分隔，例如 C G Am F、Dm7 G7 Cmaj7、Bm7b5 E7、D/F#。</p><p><b>轉調前</b>：最後一個和弦就是轉調起點；「偵測」會判斷原調。</p><p><b>轉調後</b>：勾選後輸入新調的進行，它會接在轉調段後面；「偵測」會把它設為目標調。第一個和弦若是新調主和弦，就由它當抵達點。</p>', '<h4>Chord progression</h4><p>Separate chords with spaces, commas or |, e.g. C G Am F, Dm7 G7 Cmaj7, Bm7b5 E7, D/F#.</p><p><b>Before</b>: the last chord is where the modulation starts; “Detect” works out the old key.</p><p><b>After</b>: check the box and enter the new-key progression; it follows the bridge, and “Detect” makes its key the target. If it starts on the new tonic, that chord becomes the arrival.</p>'),
   dep: () => L('<h4>出發和弦</h4><p>沒有輸入和弦進行時，用原調的這個和弦當轉調起點；輸入和弦進行後，改用你的最後一個和弦。</p>', '<h4>Departure chord</h4><p>Without a progression, the modulation starts from this chord of the old key; once you enter a progression, its last chord is used instead.</p>'),
@@ -3761,6 +3788,15 @@ function wire() {
   $('#dlgCopy').addEventListener('click', copyChart);
   $('#dlgClose').addEventListener('click', () => { const d = $('#dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
   $('#lang').addEventListener('change', e => setLang(e.target.value, true));
+  const cofPick = g => {
+    const [lab, mode] = g.dataset.k.split('|');
+    const nk = [LETTERS_IDX(lab), lab.indexOf('♯') >= 0 ? 1 : lab.indexOf('♭') >= 0 ? -1 : 0, mode];
+    if (sameKey(keyOf(nk), keyOf(S.from))) { toast(L('這就是原調，請點另一個調。', 'That is the old key — pick another one.')); return; }
+    S.to = fitTonic(nk); syncKeySelects(); render();
+    const again = $(`#cofbox .ck[data-k="${g.dataset.k}"]`); if (again && document.activeElement && document.activeElement.closest && document.activeElement.closest('#cofbox')) again.focus();
+  };
+  $('#cofbox').addEventListener('click', e => { const g = e.target.closest('.ck'); if (g) cofPick(g); });
+  $('#cofbox').addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.ck'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); cofPick(g); } });
   $('#copy').addEventListener('click', () => { closePanels(); openChart(); });
   $('#midi').addEventListener('click', () => { closePanels(); downloadMidi(); toast(L('已下載 MIDI', 'MIDI downloaded')); });
   $('#xmlBtn').addEventListener('click', () => { closePanels(); downloadXML(); toast(L('已下載 MusicXML', 'MusicXML downloaded')); });
@@ -3799,6 +3835,7 @@ render();
     add('manifest', 'manifest.webmanifest'); add('apple-touch-icon', 'icons/apple-touch-icon.png'); add('icon', 'icons/favicon-32.png', 'image/png');
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   }).catch(() => {});
+  fetch('guide.html', { method: 'HEAD', cache: 'no-store' }).then(res => { if (res.ok) { window.__GUIDE = true; const g = $('#dlGuide'); if (g) g.hidden = false; } }).catch(() => {});
   fetch('downloads/modulate-offline.zip', { method: 'HEAD', cache: 'no-store' }).then(res => { if (res.ok) $('#dl').hidden = false; }).catch(() => {});
 })();
 window.__ME_APP = { S, render, get CUR() { return CUR; }, get R() { return R; } };

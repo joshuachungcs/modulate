@@ -9,6 +9,7 @@
 | index.html | 調調助手主程式（整個 web app 就在這一個檔案裡，內建繁體中文、简体中文、English） |
 | manifest.webmanifest、sw.js、icons/ | 讓手機可以加入主畫面並離線使用 |
 | knowledge-base.md、knowledge-base.zh-CN.md、knowledge-base.en.md | 轉調知識庫（繁中、简中、英文 Markdown） |
+| guide.html、downloads/modulate-guide.pdf | 附截圖的使用說明（網頁版與 PDF 版） |
 | downloads/modulate-offline.zip | 給訪客下載的離線版 |
 | .nojekyll | 讓 GitHub Pages 原樣發布檔案（看不到這個檔案也沒關係） |
 
@@ -42,7 +43,7 @@
 ## 上線後的檢查清單
 
 1. 用電腦的無痕視窗打開網址：畫面正常、可以選調，按「▶ 播放」有聲音。
-2. 捲到頁尾，應該看到「✓ 網站連線正常」與兩個下載連結。點「下載離線版（ZIP）」，確認檔案下載成功；解壓後雙擊「調調助手.html」也能離線使用。
+2. 捲到頁尾，應該看到「✓ 網站連線正常」、「使用說明」與兩個下載連結；點「使用說明」確認說明頁能打開。點「下載離線版（ZIP）」，確認檔案下載成功；解壓後雙擊「調調助手.html」也能離線使用。
 3. 手機關掉 Wi‑Fi、改用行動網路打開網址：版面不會超出螢幕，i 說明會從畫面底部彈出，播放有聲音。
 4. 加入主畫面：iPhone 用 Safari「分享」→「加入主畫面」；Android 用 Chrome 選單的「安裝應用程式」或「加到主畫面」。
 5. 在右上角切換 繁中／简中／EN，確認文字都會跟著改變；也試試加上 ?lang=en 的網址。

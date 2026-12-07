@@ -1,0 +1,10 @@
+{
+  "name": "modulate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "調調助手 Modulate — key-change chords, voice leading, passing tones and staff notation in the browser",
+  "scripts": {
+    "build": "node src/build.js && node src/gen_md.js && node src/gen_guide.js"
+  },
+  "license": "MIT"
+}

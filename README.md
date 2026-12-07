@@ -1,62 +1,83 @@
-# 調調助手（Modulate）：上傳到網路的步驟
+# 調調助手 Modulate
 
-這個資料夾就是完整的網站，不需要伺服器或資料庫。上傳後，任何人都能用瀏覽器打開、在手機上加入主畫面，也能從網頁頁尾下載離線版。
+選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜，立刻試聽、一鍵匯出。打開網頁就能用，支援手機與平板，介面有繁體中文、简体中文與 English。
 
-## 資料夾內容
+**線上使用：https://你的帳號.github.io/modulate/**
 
-| 檔案 | 用途 |
-|---|---|
-| index.html | 調調助手主程式（整個 web app 就在這一個檔案裡，內建繁體中文、简体中文、English） |
-| manifest.webmanifest、sw.js、icons/ | 讓手機可以加入主畫面並離線使用 |
-| knowledge-base.md、knowledge-base.zh-CN.md、knowledge-base.en.md | 轉調知識庫（繁中、简中、英文 Markdown） |
-| guide.html、downloads/modulate-guide.pdf | 附截圖的使用說明（網頁版與 PDF 版） |
-| downloads/modulate-offline.zip | 給訪客下載的離線版 |
-| .nojekyll | 讓 GitHub Pages 原樣發布檔案（看不到這個檔案也沒關係） |
+[English README](README.en.md)｜[使用說明書](docs/manual.md)｜[轉調知識庫](docs/knowledge-base.md)｜[介紹影片分鏡](docs/video/script.md)
 
-## 方案 A：GitHub Pages（推薦：免費、網址長期有效）
+![調調助手主畫面](docs/images/zh/01-overview.png)
 
-1. 解壓縮「調調助手-網站上傳包.zip」，會得到 modulate-site 資料夾。
-2. 到 github.com 註冊並登入。
-3. 按右上角「＋」→「New repository」。Repository name 填 modulate（只能用英文、數字和 -），選 Public，按「Create repository」。
-4. 在新 repository 的頁面點「uploading an existing file」（或「Add file」→「Upload files」）。
-5. 打開 modulate-site 資料夾，選取裡面全部的檔案和資料夾（index.html、icons、downloads 等），一起拖進上傳區。要上傳的是資料夾「裡面」的東西：不要上傳 zip，也不要上傳外層資料夾；index.html 必須在最上層。建議用 Chrome 或 Edge，它們可以直接拖曳資料夾。
-6. 按下方綠色的「Commit changes」。
-7. 點上方「Settings」→ 左側「Code and automation」裡的「Pages」。
-8. 在「Build and deployment」把 Source 設為「Deploy from a branch」，Branch 選「main」、資料夾選「/ (root)」，按「Save」。
-9. 等 1～10 分鐘後重新整理 Pages 頁面，上方會出現網址：https://你的帳號.github.io/modulate/
+## 功能介紹
 
-## 方案 B：Netlify Drop（最快，幾秒鐘上線）
+- **選調**：下拉選單、可點選的五度圈，或快速鍵（升半音、升全音、屬調、關係調、平行調）。
+- **轉調方法**：「常用」模式提供編曲最常用的共同和弦轉調、屬和弦導入、直接轉調；切到「進階」再加上 8 種進階方法與 Dorian 等調式。每個方法用六項指標評分、依星等排序。
+- **看懂結果**：和弦卡片、原調與新調的級數分析、樞紐和弦、四聲部 SATB、經過音、鋼琴捲簾、自動縮放到一頁的五線譜。
+- **你的和弦進行**：輸入轉調前與轉調後的進行，自動偵測調性，轉調段會接在中間。
+- **試聽**：10 種伴奏節奏（抒情、搖滾、靈魂、爵士、藍調、Bossa Nova、放克、雷鬼、鄉村、全音符），可開關鼓組。
+- **匯出**：MIDI（鋼琴、貝斯、鼓分軌）、MusicXML、五線譜 SVG、文字和弦譜。
+- **說明就在旁邊**：每個選項都有 i 說明泡泡；知識庫整理 18 種轉調方法，另有 74 首曲例與 YouTube 時間點。
+- **手機也能用**：響應式版面，可加入主畫面、離線使用，三種語言隨時切換。
 
-1. 先到 netlify.com 註冊並登入。沒登入就拖曳的網站會加上臨時密碼，要認領才會保留。
-2. 打開 https://app.netlify.com/drop
-3. 把 modulate-site 資料夾（或整個 zip）拖進頁面。
-4. 幾秒後會得到一個 .netlify.app 結尾的網址；可在專案設定裡改名字。
+## 三步驟快速上手
 
-## 語言
+1. 選原調與目標調，或點五度圈上的調。
+2. 挑一種轉調方法，星星越多接得越順。
+3. 按「▶ 播放」試聽，需要時按「匯出」。
 
-網站會依瀏覽器語言自動選擇繁體中文、简体中文或 English，右上角也能切換。要直接分享某個語言，在網址後面加上參數：
+圖解步驟請看 [使用說明書](docs/manual.md)；進階功能請點程式裡的 i 或看「知識庫」分頁。
 
-- 繁體中文：https://你的帳號.github.io/modulate/?lang=tw
-- 简体中文：https://你的帳號.github.io/modulate/?lang=cn
-- English：https://你的帳號.github.io/modulate/?lang=en
+## 部署到 GitHub Pages
 
-## 上線後的檢查清單
+1. 建立一個 Public repository（例如 `modulate`），把本專案的所有檔案與資料夾上傳到 main 分支最上層。
+2. 到 **Settings → Pages**，Source 選 **Deploy from a branch**，Branch 選 **main**、資料夾選 **/ (root)**，按 **Save**。
+3. 等幾分鐘，打開 `https://你的帳號.github.io/modulate/`。
 
-1. 用電腦的無痕視窗打開網址：畫面正常、可以選調，按「▶ 播放」有聲音。
-2. 捲到頁尾，應該看到「✓ 網站連線正常」、「使用說明」與兩個下載連結；點「使用說明」確認說明頁能打開。點「下載離線版（ZIP）」，確認檔案下載成功；解壓後雙擊「調調助手.html」也能離線使用。
-3. 手機關掉 Wi‑Fi、改用行動網路打開網址：版面不會超出螢幕，i 說明會從畫面底部彈出，播放有聲音。
-4. 加入主畫面：iPhone 用 Safari「分享」→「加入主畫面」；Android 用 Chrome 選單的「安裝應用程式」或「加到主畫面」。
-5. 在右上角切換 繁中／简中／EN，確認文字都會跟著改變；也試試加上 ?lang=en 的網址。
-6. 把網址傳給朋友，請對方也打開並下載一次。
+完整步驟與檢查清單在 [docs/deploy.md](docs/deploy.md)。
 
-## 之後要更新網站
+## 修改與重新建置
 
-- GitHub：在 repository 頁面「Add file」→「Upload files」，拖進新的檔案覆蓋同名檔案，按「Commit changes」，等幾分鐘。
-- Netlify：在專案的「Deploys」頁面，把新的資料夾拖進上傳區。
-- 網站有離線快取：更新後如果還看到舊版，重新整理一次即可。
+`index.html` 是由 `src/` 裡的原始碼組合成的單一檔案。改完原始碼後執行：
 
-## 常見問題
+```bash
+node src/build.js     # 產生 index.html
+node src/gen_md.js    # 產生 docs/knowledge-base*.md
+node src/gen_guide.js # 由 docs/manual*.md 產生 guide.html、guide.en.html
+```
 
-- 打開出現 404：確認 index.html 在 repository 最上層、Pages 設定為 main 與 / (root)，再多等幾分鐘。
-- 只看到檔案列表或空白頁：多半是上傳了 zip 或外層資料夾，請改上傳資料夾裡面的檔案。
-- 頁尾沒有出現下載連結：downloads 資料夾沒有上傳成功，請再上傳一次。
+或直接 `npm run build`。不需要安裝任何套件，只要 Node.js 16 以上。
+
+## 專案結構
+
+```
+.
+├── index.html               網站（建置結果，GitHub Pages 直接使用）
+├── guide.html               圖解使用說明網頁（guide.en.html 為英文版）
+├── manifest.webmanifest     加入主畫面用的設定
+├── sw.js                    離線快取
+├── icons/                   App 圖示
+├── downloads/               離線版 ZIP
+├── docs/
+│   ├── manual.md            使用說明書（manual.en.md 為英文版）
+│   ├── deploy.md            部署步驟
+│   ├── knowledge-base*.md   轉調知識庫（繁中、简中、英文）
+│   ├── images/              說明書截圖（zh、en）
+│   └── video/               介紹影片口白、分鏡圖與分鏡畫面
+├── src/
+│   ├── template.html        頁面與樣式
+│   ├── app.js               介面與互動
+│   ├── engine.js            轉調引擎（和弦、聲部、經過音、評分）
+│   ├── staff.js             五線譜與 MusicXML
+│   ├── groove.js            伴奏節奏與 MIDI
+│   ├── i18n.js              語言切換與繁簡轉換
+│   ├── kb.js、kb_en.js      知識庫內容（中文、英文）
+│   ├── build.js             建置 index.html
+│   ├── gen_md.js            產生知識庫 Markdown
+│   └── gen_guide.js         產生使用說明網頁
+├── package.json
+└── LICENSE
+```
+
+## 授權
+
+程式碼以 MIT 授權釋出（見 [LICENSE](LICENSE)）。知識庫引用的資料來源列在 [知識庫的參考來源](docs/knowledge-base.md)；連結的 YouTube 影片版權屬於原權利人。

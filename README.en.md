@@ -1,0 +1,52 @@
+# Modulate (調調助手)
+
+Pick two keys and Modulate generates the key-change chords, four-part voicing, passing tones and staff notation — listen instantly and export in one tap. It runs in the browser on phones and tablets, in English, Traditional Chinese and Simplified Chinese.
+
+**Try it: https://your-name.github.io/modulate/?lang=en**
+
+[中文 README](README.md) | [User guide](docs/manual.en.md) | [Knowledge base](docs/knowledge-base.en.md) | [Promo video storyboard](docs/video/script.md)
+
+![Modulate main screen](docs/images/en/01-overview.png)
+
+## Features
+
+- **Choose keys** with menus, a tappable circle of fifths, or quick buttons (up a half or whole step, dominant, relative, parallel).
+- **Methods**: Basic mode offers the three arranger favorites — pivot chord, dominant approach and direct modulation. Advanced mode adds eight more methods plus Dorian, Phrygian, Lydian and Mixolydian. Every method is scored on six criteria and sorted by stars.
+- **Readable results**: chord cards, Roman numerals in both keys, the pivot chord, SATB voices, passing tones, a piano roll, and a staff that scales to one page.
+- **Your own progression**: enter what comes before and after the change; keys are detected automatically and the bridge goes in between.
+- **Playback** with 10 grooves (ballad, rock, soul, jazz, blues, bossa nova, funk, reggae, country, whole notes) and optional drums.
+- **Export** MIDI (separate piano, bass and drum channels), MusicXML, staff SVG and a text chord chart.
+- **Help where you need it**: an i bubble next to every option, a knowledge base of 18 methods, and 74 song examples with YouTube timestamps.
+- **Mobile-ready**: responsive layout, Add to Home Screen, offline use and instant language switching.
+
+## Three steps
+
+1. Choose the old and new keys, or tap the circle of fifths.
+2. Pick a method — more stars, smoother change.
+3. Press “▶ Play”, then “Export” when you need it.
+
+See the illustrated [user guide](docs/manual.en.md); for advanced features tap any i in the app or open the Knowledge tab.
+
+## Deploy on GitHub Pages
+
+1. Create a public repository (e.g. `modulate`) and upload every file and folder of this project to the top level of the main branch.
+2. Open **Settings → Pages**, set Source to **Deploy from a branch**, choose **main** and **/ (root)**, then **Save**.
+3. After a few minutes, open `https://your-name.github.io/modulate/`.
+
+Full steps and a checklist (in Chinese) are in [docs/deploy.md](docs/deploy.md).
+
+## Build from source
+
+`index.html` is a single file assembled from `src/`. After editing the sources run:
+
+```bash
+node src/build.js     # writes index.html
+node src/gen_md.js    # writes docs/knowledge-base*.md
+node src/gen_guide.js # builds guide.html and guide.en.html from docs/manual*.md
+```
+
+or `npm run build`. No dependencies — just Node.js 16 or later.
+
+## License
+
+Code is released under the MIT license (see [LICENSE](LICENSE)). Sources used by the knowledge base are listed in its references; linked YouTube videos belong to their owners.

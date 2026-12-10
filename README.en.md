@@ -23,6 +23,7 @@ Pick two keys and Modulate generates the key-change chords, four-part voicing, p
 - **Playback** with 10 grooves (ballad, rock, soul, jazz, blues, bossa nova, funk, reggae, country, whole notes) and optional drums.
 - **Export** MIDI (separate piano, bass and drum channels), MusicXML, staff SVG and a text chord chart.
 - **Help where you need it**: an i bubble next to every option, a knowledge base of 18 methods, and 74 song examples with YouTube timestamps.
+- **Material Design 3 and chord colors**: the circles of fifths and the method cards use the chordcolors.com circle-of-fifths palette; on each card every chord’s root color sits at its own spot — left to right by chord order, bottom to top by root pitch. Light and dark themes.
 - **Quick mode**: just a two-finger draggable circle of fifths and a few quick buttons — tap “+1 step” or drag, and the transition chords are there in two or three seconds, perfect for a mid-song key lift. It is the page the web address opens; the button at the bottom takes you to the full version.
 - **Mobile-ready**: responsive layout, Add to Home Screen, offline use and instant language switching.
 

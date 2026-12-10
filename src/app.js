@@ -251,11 +251,15 @@ function compute() {
 const COF = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5];
 const COF_MJ = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
 const COF_MN = ['a', 'e', 'b', 'f♯', 'c♯', 'g♯', 'e♭', 'b♭', 'f', 'c', 'g', 'd'];
+const COFDRAG = new Map(); let cofMoved = false, cofRaf = 0;
+function updateBreath() { const bpm = S.bpm || 96; document.documentElement.style.setProperty('--breath', (60 / bpm).toFixed(3) + 's'); }
+function cofPos(k) { const c = 64, rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const ang = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? 47 : 29; return [c + r * Math.cos(ang), c + r * Math.sin(ang), i]; }
 function cofSVG(O, N) {
   const c = 64, r1 = 47, r2 = 29;
-  const pos = (k) => { const rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const ang = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? r1 : r2; return [c + r * Math.cos(ang), c + r * Math.sin(ang), i]; };
+  const pos = cofPos;
   const [x1, y1, i1] = pos(O), [x2, y2, i2] = pos(N);
   let s = L(`<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="五度圈：原調與目標調的位置"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`, `<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="Circle of fifths: positions of the old and new keys"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`);
+  if (window.CC) s += window.CC.ring(c, c, 49.8, 63.6, 0, 4) + window.CC.ring(c, c, 13.4, 27.4, 90, 4);
   s += `<circle class="ring" cx="${c}" cy="${c}" r="${r1}"/><circle class="ring" cx="${c}" cy="${c}" r="${r2}"/>`;
   if (!(x1 === x2 && y1 === y2)) {
     const straight = i1 === i2;
@@ -313,7 +317,8 @@ function renderMethods() {
   list.innerHTML = vis.map(r => {
     const prev = r.ok ? r.chords.map(M.sym).join(' – ') : L('這兩個調不適用', 'Not applicable to these keys');
     const badge = (r === firstOk ? L('<span class="badge rec">最推薦</span>', '<span class="badge rec">Top pick</span>') : '') + (r.level === 'advanced' ? L('<span class="badge lvl">進階</span>', '<span class="badge lvl">Advanced</span>') : '');
-    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span>${badge}</button></li>`;
+    const grad = r.ok && window.CC ? ` style="${window.CC.style(r.chords, M.voiceLead(r.chords))}"` : '';
+    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"${grad}><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span>${badge}</button></li>`;
   }).join('') + (hidden ? L(`<li class="advnote">另有 ${hidden} 種進階方法</li>`, `<li class="advnote">${hidden} more advanced methods</li>`) : '');
 }
 
@@ -475,7 +480,7 @@ function ib(key, label) { return `<button type="button" class="ib" data-info="${
 const GUIDE_LINK = () => (window.__GUIDE ? L('<p><a href="guide.html" target="_blank" rel="noopener">完整使用說明（附截圖）</a></p>', '<p><a href="guide.en.html" target="_blank" rel="noopener">Illustrated user guide</a></p>') : '');
 const CAD_INFO = () => [['V7 → I', L('最基本的正格終止。', 'The most basic authentic cadence.')], ['ii – V7 – I', L('爵士與流行最常用，先放新調的 ii 再到 V7。', 'The most common in jazz and pop: the new ii first, then V7.')], ['ii – ♭II7 – I', L('三全音代理：用 ♭II7 取代 V7，低音半音下行。', 'Tritone substitution: ♭II7 replaces V7 and the bass falls by half step.')], ['I⁶₄ – V7 – I', L('古典的終止六四，收尾感最強。', 'The classical cadential six-four — the strongest sense of closure.')], ['V7sus4 – V7 – I', L('先懸掛再解決，流行歌常用來製造期待。', 'Suspend, then resolve — a favorite way to build anticipation in pop.')], ['iv – V7 – I', L('借用小調 iv，教會司琴與抒情歌常用。', 'Borrowed minor iv, common in worship music and ballads.')]];
 const INFO = {
-  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><p>臨時要升 Key？按右上角的「⚡ 極簡版」，兩三秒就有轉調和弦。</p><ol><li>在上方選原調與目標調（也可以直接點五度圈上的調名），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><p>Need a key change right now? Tap “⚡ Quick mode” at the top right for the chords in seconds.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
+  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><p>臨時要升 Key？按右上角的「⚡ 極簡版」，兩三秒就有轉調和弦。</p><ol><li>在上方選原調與目標調（也可以點五度圈上的調名，或直接拖動藍點、金點），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><p>Need a key change right now? Tap “⚡ Quick mode” at the top right for the chords in seconds.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths, or drag its blue and gold dots), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
   rel: () => { const O = keyOf(S.from), N = keyOf(S.to); return sameKey(O, N) ? L('<p>兩個調相同，請換一個目標調。</p>', '<p>The two keys are the same — choose another target key.</p>') : relFactsHTML(O, N); },
   prog: () => L('<h4>和弦進行</h4><p>用空白、逗號或 | 分隔，例如 C G Am F、Dm7 G7 Cmaj7、Bm7b5 E7、D/F#。</p><p><b>轉調前</b>：最後一個和弦就是轉調起點；「偵測」會判斷原調。</p><p><b>轉調後</b>：勾選後輸入新調的進行，它會接在轉調段後面；「偵測」會把它設為目標調。第一個和弦若是新調主和弦，就由它當抵達點。</p>', '<h4>Chord progression</h4><p>Separate chords with spaces, commas or |, e.g. C G Am F, Dm7 G7 Cmaj7, Bm7b5 E7, D/F#.</p><p><b>Before</b>: the last chord is where the modulation starts; “Detect” works out the old key.</p><p><b>After</b>: check the box and enter the new-key progression; it follows the bridge, and “Detect” makes its key the target. If it starts on the new tonic, that chord becomes the arrival.</p>'),
   dep: () => L('<h4>出發和弦</h4><p>沒有輸入和弦進行時，用原調的這個和弦當轉調起點；輸入和弦進行後，改用你的最後一個和弦。</p>', '<h4>Departure chord</h4><p>Without a progression, the modulation starts from this chord of the old key; once you enter a progression, its last chord is used instead.</p>'),
@@ -483,7 +488,7 @@ const INFO = {
   cad: () => L(`<h4>終止式</h4>${CAD_INFO().map(([a, b]) => `<p><b>${a}</b>：${b}</p>`).join('')}<p class="muted">決定抵達新調時用哪一種終止。</p>`, `<h4>Cadence</h4>${CAD_INFO().map(([a, b]) => `<p><b>${a}</b>: ${b}</p>`).join('')}<p class="muted">Sets which cadence arrives in the new key.</p>`),
   pt: () => L('<h4>經過音</h4><p>在兩個和弦之間用音階填空的音，可以只加在低音、外聲部（低音與最高音），或全部聲部。</p><p class="muted">半音經過音與旋律引句的開關在「更多設定」。</p>', '<h4>Passing tones</h4><p>Scale notes that fill the space between two chords. Add them to the bass only, the outer voices (bass and soprano) or all voices.</p><p class="muted">Chromatic passing tones and melodic lead-ins are switched in “More settings”.</p>'),
   groove: () => { const st = window.GROOVE.BYID[S.groove]; return L(`<h4>伴奏：${esc(st.name)}</h4><p>${esc(st.desc)}</p>${st.bpm ? `<p class="muted">選擇時會把速度設為 ${st.bpm}，可在「更多設定」調整。</p>` : ''}<p class="muted">伴奏只影響播放與 MIDI；五線譜與 MusicXML 仍是四聲部和聲。「鼓」可關閉鼓組。</p>`, `<h4>Groove: ${esc(st.nameEn)}</h4><p>${esc(st.descEn)}</p>${st.bpm ? `<p class="muted">Choosing it sets the tempo to ${st.bpm}; adjust it in “More settings”.</p>` : ''}<p class="muted">The groove affects playback and MIDI only; the staff and MusicXML stay in four-part harmony. Uncheck “Drums” to mute the kit.</p>`); },
-  methods: () => L(`<h4>轉調方法</h4><p>依這兩個調的適用度排序，點一個看細節；標題旁的 i 是方法說明，星星是評分細節。</p><p class="muted">${esc(KB.scoring.stars)}</p>${S.adv ? '' : '<p class="muted">目前是「常用」：只顯示共同和弦、屬和弦導入與直接轉調；切換到「進階」可看全部方法與調式。</p>'}`, `<h4>Methods</h4><p>Sorted by suitability for these two keys; tap one for details. The i next to its title explains the method, and the stars open the score breakdown.</p><p class="muted">${esc(starsEN())}</p>${S.adv ? '' : '<p class="muted">Basic mode shows only Pivot chord, Dominant approach and Direct modulation; switch to Advanced for every method and mode.</p>'}`),
+  methods: () => L(`<h4>轉調方法</h4><p>依這兩個調的適用度排序，點一個看細節；標題旁的 i 是方法說明，星星是評分細節。</p><p>卡片的底色是用到的和弦顏色（依 chordcolors.com 的五度圈配色，取根音的顏色）：每個和弦的顏色放在卡片上的一個位置，左到右依和弦的順序，高低依根音的音高，最低的根音在最下面、最高的在最上面。</p><p class="muted">${esc(KB.scoring.stars)}</p>${S.adv ? '' : '<p class="muted">目前是「常用」：只顯示共同和弦、屬和弦導入與直接轉調；切換到「進階」可看全部方法與調式。</p>'}`, `<h4>Methods</h4><p>Sorted by suitability for these two keys; tap one for details. The i next to its title explains the method, and the stars open the score breakdown.</p><p>Each card’s background places every chord’s root color (the chordcolors.com circle-of-fifths palette) at its own spot: left to right in chord order, and bottom to top by the root’s pitch, from the lowest root to the highest.</p><p class="muted">${esc(starsEN())}</p>${S.adv ? '' : '<p class="muted">Basic mode shows only Pivot chord, Dominant approach and Direct modulation; switch to Advanced for every method and mode.</p>'}`),
   method: () => methodInfoHTML(),
   score: () => scoreInfoHTML(),
   na: () => (SELR ? `<p>${esc(SELR.why)}</p>` : ''),
@@ -661,6 +666,7 @@ function setAdv(on) {
 
 /* ---------- main render ---------- */
 function render() {
+  updateBreath();
   try {
     const { O, N, cx, intro } = compute();
     renderRelation(O, N);
@@ -821,7 +827,7 @@ function wire() {
   $('#cad').addEventListener('change', e => { S.cad = e.target.value; render(); });
   [['chrom', 'chrom'], ['intro', 'intro'], ['confirm', 'confirm'], ['lead', 'lead'], ['tail', 'tail']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S[k] = e.target.checked; render(); }));
   $('#beats').addEventListener('change', e => { S.beats = Number(e.target.value); render(); });
-  $('#bpm').addEventListener('input', e => { S.bpm = Number(e.target.value); $('#bpmOut').textContent = S.bpm; if (PLAY) stop(); });
+  $('#bpm').addEventListener('input', e => { S.bpm = Number(e.target.value); $('#bpmOut').textContent = S.bpm; updateBreath(); if (PLAY) stop(); });
   $('#timbre').addEventListener('change', e => { S.timbre = e.target.value; });
   const msg = (t, err) => toast(t, err);
   const parse = (sel) => {
@@ -871,7 +877,7 @@ function wire() {
   $('#prog2Clear').addEventListener('click', () => { S.prog2 = null; $('#prog2').value = ''; $('#prog2Clear').disabled = true; msg(''); render(); });
   $('#groove').addEventListener('change', e => {
     S.groove = e.target.value; const st = window.GROOVE.BYID[S.groove];
-    if (st.bpm) { S.bpm = st.bpm; $('#bpm').value = st.bpm; $('#bpmOut').textContent = st.bpm; }
+    if (st.bpm) { S.bpm = st.bpm; $('#bpm').value = st.bpm; $('#bpmOut').textContent = st.bpm; } updateBreath();
     if (st.bpm) toast(L(`${st.name}：速度設為 ${st.bpm}`, `${st.nameEn}: tempo set to ${st.bpm}`));
     if (PLAY) stop();
   });
@@ -902,7 +908,37 @@ function wire() {
     S.to = fitTonic(nk); syncKeySelects(); render();
     const again = $(`#cofbox .ck[data-k="${g.dataset.k}"]`); if (again && document.activeElement && document.activeElement.closest && document.activeElement.closest('#cofbox')) again.focus();
   };
-  $('#cofbox').addEventListener('click', e => { const g = e.target.closest('.ck'); if (g) cofPick(g); });
+  $('#cofbox').addEventListener('click', e => { if (cofMoved) { cofMoved = false; return; } const g = e.target.closest('.ck'); if (g) cofPick(g); });
+  /* drag the blue (old) and gold (new) dots like quick mode — each finger moves its own dot */
+  const box = $('#cofbox');
+  const geom = () => { const sv = box.querySelector('svg.cof'); if (!sv) return null; const q = sv.getBoundingClientRect(); return { q, k: 128 / (q.width || 128) }; };
+  const ptOf = (e, g) => [(e.clientX - g.q.left) * g.k, (e.clientY - g.q.top) * g.k];
+  const keyAt = (x, y, cur) => {
+    const dx = x - 64, dy = y - 64, rr = Math.hypot(dx, dy); if (rr < 10 || rr > 68) return null;
+    const i = mod(Math.round((Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI / 6))), major = rr > 38;
+    const mode = M.isMaj(keyOf(cur)) === major ? cur[2] : (major ? 'major' : 'minor');
+    const pc = major ? COF[i] : mod(COF[i] - 3);
+    let k; try { k = M.defaultKey(pc, mode); } catch (err) { k = M.defaultKey(pc, major ? 'major' : 'minor'); }
+    return fitTonic([k.tonic.L, k.tonic.acc, mode]);
+  };
+  box.addEventListener('pointerdown', e => {
+    const g = geom(); if (!g) return; const [x, y] = ptOf(e, g), taken = new Set(COFDRAG.values()), cand = [];
+    const po = cofPos(keyOf(S.from)), pn = cofPos(keyOf(S.to)), thr = Math.max(9, 24 * g.k);
+    if (!taken.has('n')) cand.push(['n', Math.hypot(pn[0] - x, pn[1] - y)]);
+    if (!taken.has('o')) cand.push(['o', Math.hypot(po[0] - x, po[1] - y)]);
+    cand.sort((p, q) => p[1] - q[1]); if (!cand.length || cand[0][1] > thr) return;
+    COFDRAG.set(e.pointerId, cand[0][0]); try { box.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ }
+    e.preventDefault(); cofMoved = false; box.classList.add('dragging');
+  });
+  box.addEventListener('pointermove', e => {
+    const h = COFDRAG.get(e.pointerId); if (!h) return; e.preventDefault();
+    const g = geom(); if (!g) return; const [x, y] = ptOf(e, g), cur = h === 'o' ? S.from : S.to, k = keyAt(x, y, cur);
+    if (!k || sameKey(keyOf(k), keyOf(cur))) return;
+    if (h === 'o') S.from = k; else S.to = k; cofMoved = true;
+    if (!cofRaf) cofRaf = requestAnimationFrame(() => { cofRaf = 0; box.innerHTML = cofSVG(keyOf(S.from), keyOf(S.to)); syncKeySelects(); });
+  });
+  const cofEnd = e => { if (!COFDRAG.has(e.pointerId)) return; COFDRAG.delete(e.pointerId); if (!COFDRAG.size) box.classList.remove('dragging'); if (cofMoved) { S.pinned = false; render(); setTimeout(() => { cofMoved = false; }, 0); } };
+  box.addEventListener('pointerup', cofEnd); box.addEventListener('pointercancel', cofEnd);
   $('#cofbox').addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.ck'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); cofPick(g); } });
   $('#copy').addEventListener('click', () => { closePanels(); openChart(); });
   $('#midi').addEventListener('click', () => { closePanels(); downloadMidi(); toast(L('已下載 MIDI', 'MIDI downloaded')); });

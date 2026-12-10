@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="調調助手 Modulate：選兩個調，自動產生轉調和弦、四聲部、經過音與五線譜，可試聽並匯出 MIDI、MusicXML。">
-<meta name="theme-color" content="#F1F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151A23" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF8FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131318" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,31 +14,44 @@
 <title>調調助手｜轉調和弦與經過音產生器</title>
 <style>
 :root {
-  --paper: #F1F3EF; --surface: #FBFCFA; --ink: #1D2633; --ink2: #4F5A6B; --ink3: #6E7888;
-  --rule: #D3D9D1; --rule2: #E3E7E1;
-  --old: #3949A8; --old-soft: #E2E6F6; --old-ink: #2F3D93;
-  --new: #C08A1E; --new-soft: #F6ECD4; --new-ink: #835A00;
-  --wk: #FFFFFF; --bk: #2A303B; --focus: #3949A8;
-  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
-  --latin: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Segoe UI Symbol", "Apple Symbols", "Noto Music", "DejaVu Serif", "Noto Serif TC", "Noto Serif CJK TC", serif;
-  --sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-primary: #5847E6; --md-on-primary: #FFFFFF; --md-primary-container: #E5DEFF; --md-on-primary-container: #1A0063;
+  --md-secondary-container: #E0E1F9; --md-on-secondary-container: #181A2C;
+  --md-tertiary: #8A4D00; --md-on-tertiary: #FFFFFF; --md-tertiary-container: #FFDCC0; --md-on-tertiary-container: #2E1500;
+  --md-error: #BA1A1A; --md-error-container: #FFDAD6; --md-on-error-container: #410002;
+  --md-surface: #FBF8FF; --md-surface-lowest: #FFFFFF; --md-surface-low: #F5F2FA; --md-surface-container: #EFEDF4; --md-surface-high: #EAE7EF; --md-surface-highest: #E4E1E9;
+  --md-on-surface: #1B1B21; --md-on-surface-variant: #46464F; --md-outline: #767680; --md-outline-variant: #C7C5D0;
+  --md-inverse-surface: #303036; --md-inverse-on-surface: #F2EFF7; --md-scrim: rgba(0, 0, 0, .32);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px 2px rgba(0, 0, 0, .15);
+  --elev-3: 0 1px 3px rgba(0, 0, 0, .3), 0 4px 8px 3px rgba(0, 0, 0, .15);
+  --paper: var(--md-surface); --surface: var(--md-surface-lowest); --ink: var(--md-on-surface); --ink2: var(--md-on-surface-variant); --ink3: var(--md-outline);
+  --rule: var(--md-outline-variant); --rule2: var(--md-surface-high);
+  --old: var(--md-primary); --old-soft: var(--md-primary-container); --old-ink: var(--md-primary);
+  --new: #F59A0B; --new-soft: var(--md-tertiary-container); --new-ink: var(--md-tertiary);
+  --wk: #FFFFFF; --bk: #2A2A33; --focus: var(--md-primary); --chip: rgba(255, 255, 255, .74);
+  --sans: Roboto, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans);
+  --latin: Roboto, "Noto Sans", "Segoe UI", "Segoe UI Symbol", "Apple Symbols", "Noto Music", "DejaVu Sans", system-ui, sans-serif;
   --gut: clamp(14px, 4vw, 40px);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #151A23; --surface: #1C2230; --ink: #E8EBE5; --ink2: #B2BAC6; --ink3: #8F98A6;
-    --rule: #333C4B; --rule2: #262E3C;
-    --old: #8C9DF0; --old-soft: #252C4E; --old-ink: #AAB7F6;
-    --new: #E1B553; --new-soft: #3A311F; --new-ink: #EDC673;
-    --wk: #D9DCE2; --bk: #10141B; --focus: #AAB7F6;
+    --md-primary: #C8BFFF; --md-on-primary: #2B0DA3; --md-primary-container: #4630D6; --md-on-primary-container: #E5DEFF;
+    --md-secondary-container: #43465A; --md-on-secondary-container: #E0E1F9;
+    --md-tertiary: #FFB86B; --md-on-tertiary: #4C2700; --md-tertiary-container: #6B3900; --md-on-tertiary-container: #FFDCC0;
+    --md-error: #FFB4AB; --md-error-container: #93000A; --md-on-error-container: #FFDAD6;
+    --md-surface: #131318; --md-surface-lowest: #0E0E13; --md-surface-low: #1B1B21; --md-surface-container: #1F1F25; --md-surface-high: #2A292F; --md-surface-highest: #35343A;
+    --md-on-surface: #E4E1E9; --md-on-surface-variant: #C7C5D0; --md-outline: #90909A; --md-outline-variant: #46464F;
+    --md-inverse-surface: #E4E1E9; --md-inverse-on-surface: #303036;
+    --new: #FFB547; --wk: #E4E1E9; --bk: #0E0E13; --chip: rgba(19, 19, 24, .55);
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html[lang="zh-Hans-CN"] { --serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif; --sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", system-ui, -apple-system, "Segoe UI", sans-serif; }
-html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; }
+html[lang="zh-Hans-CN"] { --sans: Roboto, "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; --serif: var(--sans); }
+html[lang="en"] { --sans: Roboto, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans TC", sans-serif; --serif: var(--sans); }
 .langsel { grid-area: lang; justify-self: end; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 7px; background: var(--surface); font-size: 13.5px; cursor: pointer; }
 html[lang="en"] .brand h1 { letter-spacing: .01em; }
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
@@ -416,12 +429,135 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
   .modesw { gap: 5px; font-size: 13px; }
   .seg button { font-size: 13px; }
 }
+
+/* ===== Material Design 3 layer ===== */
+body { font-family: var(--sans); letter-spacing: .25px; background: var(--md-surface); color: var(--md-on-surface); }
+.top { background: var(--md-surface); border-bottom: 1px solid var(--md-outline-variant); }
+.brand h1, html[lang="en"] .brand h1 { font-family: var(--sans); font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+.tabs button { position: relative; min-height: 48px; border: 0; border-radius: 0; background: transparent; color: var(--md-on-surface-variant); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .1px; box-shadow: none; }
+.tabs button:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.tabs button[aria-selected="true"] { color: var(--md-primary); background: transparent; border: 0; box-shadow: none; }
+.tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--md-primary); }
+.modesw .qmode { gap: 6px; min-height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 20px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 14px; font-weight: 500; letter-spacing: .1px; }
+.modesw .qmode::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v11h3v9l7-12h-4l4-8z'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.modesw .qmode:hover { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); box-shadow: var(--elev-1); }
+.langsel, #lang { border: 1px solid var(--md-outline); border-radius: 8px; background: transparent; color: var(--md-on-surface); font-weight: 500; }
+.ib { border: 0; background: transparent; color: var(--md-on-surface-variant); font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+.ib::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E") center / 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.ib:hover { background: color-mix(in srgb, currentColor 8%, transparent); border-color: transparent; }
+.ib[aria-expanded="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: 0; }
+.keyp select { font-family: var(--sans); font-weight: 500; background-color: var(--md-surface-high); border: 0; border-bottom: 2px solid var(--md-outline); border-radius: 4px 4px 0 0; }
+.keyp.old select { color: var(--md-primary); border-bottom-color: var(--md-primary); }
+.keyp.new select { color: var(--md-tertiary); border-bottom-color: var(--md-tertiary); }
+.sentence .w { font-family: var(--sans); color: var(--md-on-surface-variant); }
+.swap { font-size: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--md-outline); background: transparent; color: var(--md-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.swap::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'/%3E%3C/svg%3E") center / 24px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.swap:hover { background: color-mix(in srgb, var(--md-on-surface-variant) 8%, transparent); }
+.quick > span { font-size: 12px; font-weight: 500; letter-spacing: .5px; color: var(--md-on-surface-variant); }
+.quick button, .quick select, .pill, .chip { min-height: 32px; border-radius: 8px; border: 1px solid var(--md-outline); background: transparent; color: var(--md-on-surface); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .1px; }
+.quick button:hover, .pill:hover, .chip:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); border-color: var(--md-outline); }
+.pill { border-color: var(--md-outline-variant); color: var(--md-on-surface-variant); }
+.pill.warn { border: 0; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+.chip[aria-pressed="true"] { display: inline-flex; align-items: center; gap: 6px; border-color: transparent; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.chip[aria-pressed="true"]::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.prow input[type=text], .inl input, .filters input, dialog textarea { border: 1px solid var(--md-outline); border-radius: 4px; background: transparent; color: var(--md-on-surface); font-family: var(--sans); }
+.prow input[type=text]:focus, .inl input:focus, .filters input:focus, dialog textarea:focus { outline: 0; border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary) inset; }
+.slot select, .gr select, .filters select, .moregrid select { min-height: 40px; border: 1px solid var(--md-outline); border-radius: 4px; background-color: transparent; color: var(--md-on-surface); font-family: var(--sans); }
+.slot select:focus, .gr select:focus, .filters select:focus { outline: 0; border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary) inset; }
+.sl, .slot > span, .gr > span { color: var(--md-on-surface-variant); font-weight: 500; letter-spacing: .4px; }
+.btn { min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid var(--md-outline); background: transparent; color: var(--md-primary); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .1px; box-shadow: none; }
+.btn:hover:not(:disabled) { background: color-mix(in srgb, var(--md-primary) 8%, transparent); border-color: var(--md-outline); }
+.btn.primary { border: 0; background: var(--md-primary); color: var(--md-on-primary); }
+.btn.primary:hover:not(:disabled) { background: var(--md-primary); box-shadow: var(--elev-1); }
+.btn.ghost { border: 0; }
+.btn:disabled { color: color-mix(in srgb, var(--md-on-surface) 38%, transparent); border-color: color-mix(in srgb, var(--md-on-surface) 12%, transparent); }
+.seg { border: 1px solid var(--md-outline); border-radius: 20px; overflow: hidden; background: transparent; padding: 0; gap: 0; }
+.seg button { min-height: 38px; border: 0; border-right: 1px solid var(--md-outline); border-radius: 0; background: transparent; color: var(--md-on-surface); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .1px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.seg button[aria-pressed="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.seg button[aria-pressed="true"]::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center / 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center / 16px no-repeat; }
+input[type=checkbox], input[type=range] { accent-color: var(--md-primary); }
+.tagl { border-radius: 8px; font-weight: 500; }
+.methods { background: var(--md-surface); }
+.mh2 h2, .sechead, .lbl { font-family: var(--sans); }
+.mh2 h2 { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; }
+.m { border: 0; border-radius: 12px; background: var(--g-l, var(--md-surface-low)); box-shadow: var(--elev-1); color: var(--md-on-surface); transition: box-shadow .15s; }
+@media (prefers-color-scheme: dark) { .m { background: var(--g-d, var(--md-surface-low)); } }
+.m:hover { box-shadow: var(--elev-2); border: 0; }
+.m.on { border: 0; box-shadow: var(--elev-2), 0 0 0 2px var(--md-primary) inset; }
+.m.off { background: var(--md-surface-low); box-shadow: none; border: 1px solid var(--md-outline-variant); }
+.mname { font-family: var(--sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; color: var(--md-on-surface); }
+.men { color: var(--md-on-surface-variant); }
+.mprev { font-family: var(--latin); font-weight: 500; color: var(--md-on-surface); }
+.stars { color: var(--md-tertiary); }
+.stars .e { color: color-mix(in srgb, var(--md-on-surface) 22%, transparent); }
+.pts { font-family: var(--sans); font-weight: 500; color: var(--md-on-surface); }
+.m .badge { border-radius: 8px; font-family: var(--sans); font-weight: 500; letter-spacing: .5px; }
+.badge.rec { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border: 0; }
+.badge.lvl { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: 0; }
+.dtitle h2 { font-family: var(--sans); font-size: 24px; line-height: 32px; font-weight: 400; }
+.dtitle .en { font-family: var(--sans); color: var(--md-on-surface-variant); }
+.scorepill { border-radius: 8px; border: 1px solid var(--md-outline); background: transparent; font-family: var(--sans); font-weight: 500; }
+.scorepill[aria-expanded="true"] { background: var(--md-secondary-container); border-color: transparent; color: var(--md-on-secondary-container); }
+.score .card { border-radius: 12px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-lowest); box-shadow: none; font-family: var(--sans); }
+.score .card:hover { box-shadow: var(--elev-1); }
+.score .card.now { background: var(--md-primary-container); border-color: var(--md-primary); }
+.sym { font-family: var(--latin); font-weight: 500; }
+.disc { font-family: var(--sans); font-weight: 500; letter-spacing: .1px; color: var(--md-on-surface); border-radius: 20px; }
+.disc::before { border: 0 !important; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / 20px no-repeat; transform: rotate(-90deg); }
+.disc[aria-expanded="true"]::before { transform: rotate(0deg); }
+.disc:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.pop { background: var(--md-surface-container); color: var(--md-on-surface); border: 0; border-radius: 12px; box-shadow: var(--elev-2); }
+.pop.sheet { background: var(--md-surface-low); border-radius: 28px 28px 0 0; padding-top: 22px; box-shadow: var(--elev-1); }
+.pop.sheet::before { content: ""; display: block; width: 32px; height: 4px; border-radius: 2px; background: var(--md-on-surface-variant); opacity: .4; margin: -8px auto 14px; }
+#popbg { background: var(--md-scrim); }
+.popx { font-size: 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--md-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; }
+.popx::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E") center / 24px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.popx:hover { background: color-mix(in srgb, var(--md-on-surface-variant) 8%, transparent); }
+.pop h4 { font-family: var(--sans); font-size: 22px; line-height: 28px; font-weight: 400; }
+.pop p, .pop li { color: var(--md-on-surface-variant); }
+.pop.menu { border-radius: 4px; padding: 8px 0; }
+.pop.menu button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 0; background: transparent; color: var(--md-on-surface); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: .1px; text-align: left; }
+.pop.menu button:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+#toast { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: 4px; box-shadow: var(--elev-3); font-family: var(--sans); letter-spacing: .25px; }
+dialog { border: 0; border-radius: 28px; background: var(--md-surface-high); color: var(--md-on-surface); box-shadow: var(--elev-3); padding: 24px; }
+dialog::backdrop { background: var(--md-scrim); }
+dialog h3 { font-family: var(--sans); font-size: 24px; line-height: 32px; font-weight: 400; }
+.page h1, .page h2, .concept h3, .method h3, .song h3 { font-family: var(--sans); font-weight: 500; letter-spacing: 0; }
+.page h1 { font-size: 28px; line-height: 36px; font-weight: 400; }
+.concept, .method, .song { border-radius: 12px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-lowest); box-shadow: none; }
+.method .en { font-family: var(--sans); }
+.tag, .mtag { border-radius: 8px; font-family: var(--sans); font-weight: 500; }
+.tablewrap { border-radius: 12px; border: 1px solid var(--md-outline-variant); }
+table.cheat th { font-family: var(--sans); font-weight: 500; letter-spacing: .1px; color: var(--md-on-surface-variant); background: var(--md-surface-low); }
+table.cheat td { border-color: var(--md-outline-variant); }
+footer { color: var(--md-on-surface-variant); border-top-color: var(--md-outline-variant); }
+@media (max-width: 520px) { .seg button[aria-pressed="true"]::before { display: none; } .seg button { padding-left: 4px; padding-right: 4px; } }
+.seg:has(> button:nth-child(4)) button[aria-pressed="true"]::before { display: none; }
+@media (max-width: 400px) { .setgrid { grid-auto-flow: row dense; } .setgrid > :has(.seg > button:nth-child(4)) { grid-column: 1 / -1; } }
+
+/* chordcolors wheel, draggable dots, breathing selection */
+.cof .wedge { stroke: var(--md-surface); stroke-width: .9; }
+.cof .ck text { fill: var(--md-on-surface); }
+#cofbox svg.cof { touch-action: none; }
+.cof .dot-o, .cof .dot-n { stroke: var(--md-surface); stroke-width: 1.4; cursor: grab; }
+#cofbox.dragging, #cofbox.dragging .cof .dot-o, #cofbox.dragging .cof .dot-n { cursor: grabbing; }
+@keyframes m3breathe {
+  0%, 100% { box-shadow: var(--elev-1), 0 0 0 2px var(--md-primary) inset, 0 0 2px 0 color-mix(in srgb, var(--md-primary) 25%, transparent); }
+  50% { box-shadow: var(--elev-2), 0 0 0 2px var(--md-primary) inset, 0 0 14px 4px color-mix(in srgb, var(--md-primary) 60%, transparent); }
+}
+.m:hover, .m.on { background: var(--g-l, var(--md-surface-low)); color: var(--md-on-surface); border: 0; animation: m3breathe var(--breath, 1s) ease-in-out infinite; }
+@media (prefers-color-scheme: dark) { .m:hover, .m.on { background: var(--g-d, var(--md-surface-low)); } }
+.m.off:hover { background: var(--md-surface-low); animation: none; }
+#methodList { padding: 8px 6px 10px; }
+@media (prefers-reduced-motion: reduce) { .m:hover, .m.on { animation: none; box-shadow: var(--elev-2), 0 0 0 2px var(--md-primary) inset, 0 0 10px 2px color-mix(in srgb, var(--md-primary) 45%, transparent); } }
 </style>
 </head>
 <body>
 <header class="top pad">
   <div class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="8.6" y1="15.8" x2="22.0" y2="12.6"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".85"/><path d="M8.63 15.85 L8.94 15.82 L9.26 15.79 L9.57 15.76 L9.89 15.72 L10.20 15.68 L10.51 15.64 L10.83 15.60 L11.14 15.56 L11.45 15.51 L11.76 15.46 L12.07 15.41 L12.38 15.35 L12.69 15.29 L13.00 15.24 L13.30 15.17 L13.61 15.11 L13.92 15.04 L14.22 14.98 L14.53 14.90 L14.83 14.83 L15.13 14.75 L15.44 14.68 L15.74 14.60 L16.04 14.51 L16.34 14.43 L16.64 14.34 L16.94 14.25 L17.24 14.16 L17.54 14.06 L17.84 13.96" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.02 12.60 L18.68 16.53 L17.00 11.40 Z" style="fill:var(--new)"/><circle cx="5.00" cy="16.00" r="2.7" style="fill:var(--old)"/><circle cx="25.53" cy="10.50" r="3.1" style="fill:var(--new)"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="8.6" y1="15.8" x2="22.0" y2="12.6"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><path d="M15.94 3.80 A12.2 12.2 0 0 1 17.34 3.87 L17.08 6.26 A9.8 9.8 0 0 0 15.95 6.20 Z" fill="#FE8069"/><path d="M17.21 3.86 A12.2 12.2 0 0 1 18.60 4.08 L18.09 6.42 A9.8 9.8 0 0 0 16.97 6.25 Z" fill="#FD835D"/><path d="M18.47 4.05 A12.2 12.2 0 0 1 19.83 4.42 L19.08 6.70 A9.8 9.8 0 0 0 17.99 6.40 Z" fill="#FE844B"/><path d="M19.71 4.38 A12.2 12.2 0 0 1 21.02 4.88 L20.03 7.07 A9.8 9.8 0 0 0 18.98 6.66 Z" fill="#FB873D"/><path d="M20.90 4.83 A12.2 12.2 0 0 1 22.16 5.47 L20.94 7.54 A9.8 9.8 0 0 0 19.94 7.03 Z" fill="#F78B2C"/><path d="M22.04 5.40 A12.2 12.2 0 0 1 23.22 6.17 L21.80 8.10 A9.8 9.8 0 0 0 20.86 7.49 Z" fill="#F38F17"/><path d="M23.12 6.09 A12.2 12.2 0 0 1 24.21 6.98 L22.60 8.75 A9.8 9.8 0 0 0 21.72 8.04 Z" fill="#EB9514"/><path d="M24.12 6.89 A12.2 12.2 0 0 1 25.11 7.88 L23.32 9.48 A9.8 9.8 0 0 0 22.52 8.68 Z" fill="#E39A17"/><path d="M25.02 7.79 A12.2 12.2 0 0 1 25.91 8.88 L23.96 10.28 A9.8 9.8 0 0 0 23.25 9.40 Z" fill="#DC9E07"/><path d="M25.83 8.78 A12.2 12.2 0 0 1 26.60 9.96 L24.51 11.14 A9.8 9.8 0 0 0 23.90 10.20 Z" fill="#D4A31A"/><path d="M26.53 9.84 A12.2 12.2 0 0 1 27.17 11.10 L24.97 12.06 A9.8 9.8 0 0 0 24.46 11.06 Z" fill="#CCA71A"/><path d="M27.12 10.98 A12.2 12.2 0 0 1 27.62 12.29 L25.34 13.02 A9.8 9.8 0 0 0 24.93 11.97 Z" fill="#C5AA05"/><path d="M27.58 12.17 A12.2 12.2 0 0 1 27.95 13.53 L25.60 14.01 A9.8 9.8 0 0 0 25.30 12.92 Z" fill="#BBAE16"/><path d="M27.92 13.40 A12.2 12.2 0 0 1 28.14 14.79 L25.75 15.03 A9.8 9.8 0 0 0 25.58 13.91 Z" fill="#B2B211"/><path d="M28.13 14.66 A12.2 12.2 0 0 1 28.20 16.06 L25.80 16.05 A9.8 9.8 0 0 0 25.74 14.92 Z" fill="#A6B614"/><path d="M28.20 15.94 A12.2 12.2 0 0 1 28.13 17.34 L25.74 17.08 A9.8 9.8 0 0 0 25.80 15.95 Z" fill="#9ABA2B"/><path d="M28.14 17.21 A12.2 12.2 0 0 1 27.92 18.60 L25.58 18.09 A9.8 9.8 0 0 0 25.75 16.97 Z" fill="#8CBE3C"/><path d="M27.95 18.47 A12.2 12.2 0 0 1 27.58 19.83 L25.30 19.08 A9.8 9.8 0 0 0 25.60 17.99 Z" fill="#7EC14C"/><path d="M27.62 19.71 A12.2 12.2 0 0 1 27.12 21.02 L24.93 20.03 A9.8 9.8 0 0 0 25.34 18.98 Z" fill="#6DC35A"/><path d="M27.17 20.90 A12.2 12.2 0 0 1 26.53 22.16 L24.46 20.94 A9.8 9.8 0 0 0 24.97 19.94 Z" fill="#5BC667"/><path d="M26.60 22.04 A12.2 12.2 0 0 1 25.83 23.22 L23.90 21.80 A9.8 9.8 0 0 0 24.51 20.86 Z" fill="#44C875"/><path d="M25.91 23.12 A12.2 12.2 0 0 1 25.02 24.21 L23.25 22.60 A9.8 9.8 0 0 0 23.96 21.72 Z" fill="#24C982"/><path d="M25.11 24.12 A12.2 12.2 0 0 1 24.12 25.11 L22.52 23.32 A9.8 9.8 0 0 0 23.32 22.52 Z" fill="#1FC891"/><path d="M24.21 25.02 A12.2 12.2 0 0 1 23.12 25.91 L21.72 23.96 A9.8 9.8 0 0 0 22.60 23.25 Z" fill="#04C89D"/><path d="M23.22 25.83 A12.2 12.2 0 0 1 22.04 26.60 L20.86 24.51 A9.8 9.8 0 0 0 21.80 23.90 Z" fill="#1AC6A8"/><path d="M22.16 26.53 A12.2 12.2 0 0 1 20.90 27.17 L19.94 24.97 A9.8 9.8 0 0 0 20.94 24.46 Z" fill="#19C5B1"/><path d="M21.02 27.12 A12.2 12.2 0 0 1 19.71 27.62 L18.98 25.34 A9.8 9.8 0 0 0 20.03 24.93 Z" fill="#1FC3B9"/><path d="M19.83 27.58 A12.2 12.2 0 0 1 18.47 27.95 L17.99 25.60 A9.8 9.8 0 0 0 19.08 25.30 Z" fill="#15C3C2"/><path d="M18.60 27.92 A12.2 12.2 0 0 1 17.21 28.14 L16.97 25.75 A9.8 9.8 0 0 0 18.09 25.58 Z" fill="#11C2CA"/><path d="M17.34 28.13 A12.2 12.2 0 0 1 15.94 28.20 L15.95 25.80 A9.8 9.8 0 0 0 17.08 25.74 Z" fill="#16C0D1"/><path d="M16.06 28.20 A12.2 12.2 0 0 1 14.66 28.13 L14.92 25.74 A9.8 9.8 0 0 0 16.05 25.80 Z" fill="#20BFD8"/><path d="M14.79 28.14 A12.2 12.2 0 0 1 13.40 27.92 L13.91 25.58 A9.8 9.8 0 0 0 15.03 25.75 Z" fill="#1ABEE1"/><path d="M13.53 27.95 A12.2 12.2 0 0 1 12.17 27.58 L12.92 25.30 A9.8 9.8 0 0 0 14.01 25.60 Z" fill="#1CBCE9"/><path d="M12.29 27.62 A12.2 12.2 0 0 1 10.98 27.12 L11.97 24.93 A9.8 9.8 0 0 0 13.02 25.34 Z" fill="#0CBAF4"/><path d="M11.10 27.17 A12.2 12.2 0 0 1 9.84 26.53 L11.06 24.46 A9.8 9.8 0 0 0 12.06 24.97 Z" fill="#22B8FD"/><path d="M9.96 26.60 A12.2 12.2 0 0 1 8.78 25.83 L10.20 23.90 A9.8 9.8 0 0 0 11.14 24.51 Z" fill="#45B4FE"/><path d="M8.88 25.91 A12.2 12.2 0 0 1 7.79 25.02 L9.40 23.25 A9.8 9.8 0 0 0 10.28 23.96 Z" fill="#5BB1FE"/><path d="M7.88 25.11 A12.2 12.2 0 0 1 6.89 24.12 L8.68 22.52 A9.8 9.8 0 0 0 9.48 23.32 Z" fill="#6CAEFE"/><path d="M6.98 24.21 A12.2 12.2 0 0 1 6.09 23.12 L8.04 21.72 A9.8 9.8 0 0 0 8.75 22.60 Z" fill="#7AABFC"/><path d="M6.17 23.22 A12.2 12.2 0 0 1 5.40 22.04 L7.49 20.86 A9.8 9.8 0 0 0 8.10 21.80 Z" fill="#84A8FC"/><path d="M5.47 22.16 A12.2 12.2 0 0 1 4.83 20.90 L7.03 19.94 A9.8 9.8 0 0 0 7.54 20.94 Z" fill="#8EA5FC"/><path d="M4.88 21.02 A12.2 12.2 0 0 1 4.38 19.71 L6.66 18.98 A9.8 9.8 0 0 0 7.07 20.03 Z" fill="#97A1FE"/><path d="M4.42 19.83 A12.2 12.2 0 0 1 4.05 18.47 L6.40 17.99 A9.8 9.8 0 0 0 6.70 19.08 Z" fill="#A19EFC"/><path d="M4.08 18.60 A12.2 12.2 0 0 1 3.86 17.21 L6.25 16.97 A9.8 9.8 0 0 0 6.42 18.09 Z" fill="#AA9AFD"/><path d="M3.87 17.34 A12.2 12.2 0 0 1 3.80 15.94 L6.20 15.95 A9.8 9.8 0 0 0 6.26 17.08 Z" fill="#B396FC"/><path d="M3.80 16.06 A12.2 12.2 0 0 1 3.87 14.66 L6.26 14.92 A9.8 9.8 0 0 0 6.20 16.05 Z" fill="#BE90FD"/><path d="M3.86 14.79 A12.2 12.2 0 0 1 4.08 13.40 L6.42 13.91 A9.8 9.8 0 0 0 6.25 15.03 Z" fill="#C88BFA"/><path d="M4.05 13.53 A12.2 12.2 0 0 1 4.42 12.17 L6.70 12.92 A9.8 9.8 0 0 0 6.40 14.01 Z" fill="#D088F3"/><path d="M4.38 12.29 A12.2 12.2 0 0 1 4.88 10.98 L7.07 11.97 A9.8 9.8 0 0 0 6.66 13.02 Z" fill="#D885EB"/><path d="M4.83 11.10 A12.2 12.2 0 0 1 5.47 9.84 L7.54 11.06 A9.8 9.8 0 0 0 7.03 12.06 Z" fill="#DF83E2"/><path d="M5.40 9.96 A12.2 12.2 0 0 1 6.17 8.78 L8.10 10.20 A9.8 9.8 0 0 0 7.49 11.14 Z" fill="#E680D9"/><path d="M6.09 8.88 A12.2 12.2 0 0 1 6.98 7.79 L8.75 9.40 A9.8 9.8 0 0 0 8.04 10.28 Z" fill="#EC7ECF"/><path d="M6.89 7.88 A12.2 12.2 0 0 1 7.88 6.89 L9.48 8.68 A9.8 9.8 0 0 0 8.68 9.48 Z" fill="#F17CC4"/><path d="M7.79 6.98 A12.2 12.2 0 0 1 8.88 6.09 L10.28 8.04 A9.8 9.8 0 0 0 9.40 8.75 Z" fill="#F57BB9"/><path d="M8.78 6.17 A12.2 12.2 0 0 1 9.96 5.40 L11.14 7.49 A9.8 9.8 0 0 0 10.20 8.10 Z" fill="#F97AAE"/><path d="M9.84 5.47 A12.2 12.2 0 0 1 11.10 4.83 L12.06 7.03 A9.8 9.8 0 0 0 11.06 7.54 Z" fill="#FD79A3"/><path d="M10.98 4.88 A12.2 12.2 0 0 1 12.29 4.38 L13.02 6.66 A9.8 9.8 0 0 0 11.97 7.07 Z" fill="#FC7C98"/><path d="M12.17 4.42 A12.2 12.2 0 0 1 13.53 4.05 L14.01 6.40 A9.8 9.8 0 0 0 12.92 6.70 Z" fill="#FE7C8C"/><path d="M13.40 4.08 A12.2 12.2 0 0 1 14.79 3.86 L15.03 6.25 A9.8 9.8 0 0 0 13.91 6.42 Z" fill="#FF7D81"/><path d="M14.66 3.87 A12.2 12.2 0 0 1 16.06 3.80 L16.05 6.20 A9.8 9.8 0 0 0 14.92 6.26 Z" fill="#FC8177"/><path d="M8.63 15.85 L8.94 15.82 L9.26 15.79 L9.57 15.76 L9.89 15.72 L10.20 15.68 L10.51 15.64 L10.83 15.60 L11.14 15.56 L11.45 15.51 L11.76 15.46 L12.07 15.41 L12.38 15.35 L12.69 15.29 L13.00 15.24 L13.30 15.17 L13.61 15.11 L13.92 15.04 L14.22 14.98 L14.53 14.90 L14.83 14.83 L15.13 14.75 L15.44 14.68 L15.74 14.60 L16.04 14.51 L16.34 14.43 L16.64 14.34 L16.94 14.25 L17.24 14.16 L17.54 14.06 L17.84 13.96" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.02 12.60 L18.68 16.53 L17.00 11.40 Z" style="fill:var(--new)"/><circle cx="5.00" cy="16.00" r="2.7" style="fill:var(--old)"/><circle cx="25.53" cy="10.50" r="3.1" style="fill:var(--new)"/></svg>
     <h1 data-en="Modulate">調調助手</h1><button type="button" class="ib" data-info="app" aria-label="關於調調助手" data-en-aria-label="About Modulate" aria-expanded="false">i</button>
   </div>
   <nav class="tabs" role="tablist" aria-label="分頁" data-en-aria-label="Sections">
@@ -429,7 +565,7 @@ dialog .row span { margin-right: auto; font-size: 13px; color: var(--ink2); }
     <button role="tab" aria-selected="false" aria-controls="kb" data-tab="kb" data-en="Knowledge">知識庫</button>
     <button role="tab" aria-selected="false" aria-controls="songs" data-tab="songs" data-en="Songs">歌曲範例</button>
   </nav>
-  <div class="modesw"><a class="qmode" id="quickLink" href="index.html" aria-label="切換到極簡版" data-en-aria-label="Switch to quick mode" data-en="⚡ Quick mode">⚡ 極簡版</a></div>
+  <div class="modesw"><a class="qmode" id="quickLink" href="index.html" aria-label="切換到極簡版" data-en-aria-label="Switch to quick mode" data-en="Quick mode">極簡版</a></div>
   <select id="lang" class="langsel" aria-label="語言 Language"><option value="tw">繁中</option><option value="cn">简中</option><option value="en">EN</option></select>
 </header>
 
@@ -2929,6 +3065,73 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
 
 </script>
 <script>
+/* 調調助手 Modulate — chord colours.
+   Same rule as chordcolors.com: a colour wheel laid over the circle of fifths, 30° of hue per fifth, C = red, so
+   neighbouring fifths get neighbouring colours and tritones sit opposite. Shades are generated in OKLCH (equal
+   lightness for every note). A chord takes the colour of its root. Arrays are indexed by pitch class (C = 0). */
+(function (G) {
+  'use strict';
+  const CARD_LIGHT = ["#FFC6BD", "#ADDDFF", "#F4D279", "#DCCCFF", "#9FEBAC", "#FEC3D5", "#6CEBFE", "#FECAA2", "#C5D5FF", "#CDE188", "#FEBCF9", "#76EFD7"], CARD_DARK = ["#682019", "#004061", "#4B3903", "#442C6A", "#02491C", "#641E3B", "#01444D", "#5A2F02", "#263672", "#374101", "#582356", "#01473C"];
+  const WHEEL_LIGHT = ["#FFB5AA", "#94D3FE", "#EEC658", "#D2BEFE", "#88E399", "#FEB1C9", "#36E2FA", "#FEBA84", "#B6C9FE", "#C1D76C", "#FBAAF6", "#4AE7CC"], WHEEL_DARK = ["#833128", "#03567E", "#634D01", "#593E85", "#0D6029", "#7F2F4E", "#045A65", "#783F00", "#364A8E", "#4A5704", "#71356E", "#045D51"], VIVID = ["#FD8170", "#34B6FF", "#D1A404", "#B992FE", "#50C76E", "#FB79A8", "#12C0D5", "#F58D23", "#88A6FF", "#A0B821", "#E281DD", "#10C6AC"];
+  const NAT = [0, 2, 4, 5, 7, 9, 11];
+  const pcOf = ch => ((NAT[ch.root.L] + ch.root.acc) % 12 + 12) % 12;
+  /* each root with its octave: the root at or just below the bass note you hear (so C/E counts as the C below E) */
+  function roots(chords, V) {
+    return chords.map((ch, i) => { const pc = pcOf(ch); if (V && V[i] && V[i].length) { const b = V[i][0]; return b - ((((b % 12) - pc) % 12) + 12) % 12; } return 48 + pc; });
+  }
+  /* every chord gets a point: x = its place in the progression (left → right), y = its root pitch between the lowest
+     root (bottom) and the highest (top). e.g. C3 A2 D3 → C at the left 3/5 up, A at the bottom middle, D top right. */
+  function points(chords, V) {
+    const r = roots(chords, V), lo = Math.min(...r), hi = Math.max(...r), n = chords.length;
+    return chords.map((ch, i) => ({ pc: pcOf(ch), midi: r[i], x: n > 1 ? i / (n - 1) : 0.5, y: hi > lo ? (r[i] - lo) / (hi - lo) : 0.5 }));
+  }
+  const pct = v => (Math.round(v * 1000) / 10) + '%';
+  function field(pts, pal) {
+    const n = pts.length, rx = Math.round(100 / Math.max(1, n - 1) + 28), layers = pts.map(p => { const c = pal[p.pc]; return `radial-gradient(ellipse ${rx}% 88% at ${pct(p.x)} ${pct(1 - p.y)}, ${c} 0%, ${c}00 100%)`; });
+    const base = pts.length > 1 ? `linear-gradient(90deg, ${pts.map(p => pal[p.pc]).join(', ')})` : pal[pts[0].pc];
+    return layers.concat(base).join(', ');
+  }
+  function backgrounds(chords, V) { const pts = points(chords, V); return { light: field(pts, CARD_LIGHT), dark: field(pts, CARD_DARK), pts }; }
+  const style = (chords, V) => { const b = backgrounds(chords, V); return `--g-l:${b.light};--g-d:${b.dark}`; };
+
+  /* a continuous colour wheel: any angle gets the hue the circle of fifths gives it (C = red at the top, +30° hue per
+     fifth), so each key keeps its exact colour at its own position and the colours in between blend smoothly */
+  function oklchHex(L, C, h) {
+    for (let k = 0; k < 60; k++, C *= 0.96) {
+      const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+      const l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+      const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+      const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+      if (rgb.every(v => v >= -1e-4 && v <= 1 + 1e-4) || C < 0.002) {
+        return '#' + rgb.map(v => { v = Math.min(1, Math.max(0, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+      }
+    }
+    return '#808080';
+  }
+  const WHEEL_TONE = { light: [0.84, 0.135], dark: [0.43, 0.115] }, RINGS = new Map();
+  /* hueOffset 0 = major ring; 90 = minor ring (each minor tonic sits three fifths away from its relative major) */
+  function ring(cx, cy, r0, r1, hueOffset, step) {
+    const key = [cx, cy, r0, r1, hueOffset, step].join(','); if (RINGS.has(key)) return RINGS.get(key);
+    const P = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(2) + ' ' + (cy + r * Math.sin(a)).toFixed(2); };
+    let s = '';
+    for (let th = 0; th < 360; th += step) {
+      const d0 = th - 0.35, d1 = th + step + 0.35, h = 29 + hueOffset + th + step / 2;
+      s += `<path class="wslice" d="M${P(r1, d0)} A${r1} ${r1} 0 0 1 ${P(r1, d1)} L${P(r0, d1)} A${r0} ${r0} 0 0 0 ${P(r0, d0)} Z" style="--l:${oklchHex(WHEEL_TONE.light[0], WHEEL_TONE.light[1], h)};--d:${oklchHex(WHEEL_TONE.dark[0], WHEEL_TONE.dark[1], h)}"/>`;
+    }
+    RINGS.set(key, s); return s;
+  }
+  /* wheel colours as CSS variables (--cc0 … --cc11), light and dark */
+  if (typeof document !== 'undefined') {
+    const v = pal => pal.map((c, i) => `--cc${i}:${c}`).join(';');
+    const st = document.createElement('style'); st.id = 'chordcolors';
+    st.textContent = `:root{${v(WHEEL_LIGHT)};${VIVID.map((c, i) => `--cv${i}:${c}`).join(';')}}.wslice{fill:var(--l)}@media (prefers-color-scheme: dark){:root{${v(WHEEL_DARK)}}.wslice{fill:var(--d)}}`;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  G.CC = { ring, oklchHex, pcOf, roots, points, backgrounds, style, CARD_LIGHT, CARD_DARK, WHEEL_LIGHT, WHEEL_DARK, VIVID };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* 調調助手 — UI, playback and export */
 (function () {
 'use strict';
@@ -3182,11 +3385,15 @@ function compute() {
 const COF = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5];
 const COF_MJ = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
 const COF_MN = ['a', 'e', 'b', 'f♯', 'c♯', 'g♯', 'e♭', 'b♭', 'f', 'c', 'g', 'd'];
+const COFDRAG = new Map(); let cofMoved = false, cofRaf = 0;
+function updateBreath() { const bpm = S.bpm || 96; document.documentElement.style.setProperty('--breath', (60 / bpm).toFixed(3) + 's'); }
+function cofPos(k) { const c = 64, rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const ang = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? 47 : 29; return [c + r * Math.cos(ang), c + r * Math.sin(ang), i]; }
 function cofSVG(O, N) {
   const c = 64, r1 = 47, r2 = 29;
-  const pos = (k) => { const rel = M.isMaj(k) ? M.kpc(k) : mod(M.kpc(k) + 3); const i = COF.indexOf(rel); const ang = (i / 12) * Math.PI * 2 - Math.PI / 2; const r = M.isMaj(k) ? r1 : r2; return [c + r * Math.cos(ang), c + r * Math.sin(ang), i]; };
+  const pos = cofPos;
   const [x1, y1, i1] = pos(O), [x2, y2, i2] = pos(N);
   let s = L(`<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="五度圈：原調與目標調的位置"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`, `<svg class="cof" viewBox="0 0 128 128" role="img" aria-label="Circle of fifths: positions of the old and new keys"><defs><linearGradient id="cofg" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>`);
+  if (window.CC) s += window.CC.ring(c, c, 49.8, 63.6, 0, 4) + window.CC.ring(c, c, 13.4, 27.4, 90, 4);
   s += `<circle class="ring" cx="${c}" cy="${c}" r="${r1}"/><circle class="ring" cx="${c}" cy="${c}" r="${r2}"/>`;
   if (!(x1 === x2 && y1 === y2)) {
     const straight = i1 === i2;
@@ -3244,7 +3451,8 @@ function renderMethods() {
   list.innerHTML = vis.map(r => {
     const prev = r.ok ? r.chords.map(M.sym).join(' – ') : L('這兩個調不適用', 'Not applicable to these keys');
     const badge = (r === firstOk ? L('<span class="badge rec">最推薦</span>', '<span class="badge rec">Top pick</span>') : '') + (r.level === 'advanced' ? L('<span class="badge lvl">進階</span>', '<span class="badge lvl">Advanced</span>') : '');
-    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span>${badge}</button></li>`;
+    const grad = r.ok && window.CC ? ` style="${window.CC.style(r.chords, M.voiceLead(r.chords))}"` : '';
+    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"${grad}><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span>${badge}</button></li>`;
   }).join('') + (hidden ? L(`<li class="advnote">另有 ${hidden} 種進階方法</li>`, `<li class="advnote">${hidden} more advanced methods</li>`) : '');
 }
 
@@ -3406,7 +3614,7 @@ function ib(key, label) { return `<button type="button" class="ib" data-info="${
 const GUIDE_LINK = () => (window.__GUIDE ? L('<p><a href="guide.html" target="_blank" rel="noopener">完整使用說明（附截圖）</a></p>', '<p><a href="guide.en.html" target="_blank" rel="noopener">Illustrated user guide</a></p>') : '');
 const CAD_INFO = () => [['V7 → I', L('最基本的正格終止。', 'The most basic authentic cadence.')], ['ii – V7 – I', L('爵士與流行最常用，先放新調的 ii 再到 V7。', 'The most common in jazz and pop: the new ii first, then V7.')], ['ii – ♭II7 – I', L('三全音代理：用 ♭II7 取代 V7，低音半音下行。', 'Tritone substitution: ♭II7 replaces V7 and the bass falls by half step.')], ['I⁶₄ – V7 – I', L('古典的終止六四，收尾感最強。', 'The classical cadential six-four — the strongest sense of closure.')], ['V7sus4 – V7 – I', L('先懸掛再解決，流行歌常用來製造期待。', 'Suspend, then resolve — a favorite way to build anticipation in pop.')], ['iv – V7 – I', L('借用小調 iv，教會司琴與抒情歌常用。', 'Borrowed minor iv, common in worship music and ballads.')]];
 const INFO = {
-  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><p>臨時要升 Key？按右上角的「⚡ 極簡版」，兩三秒就有轉調和弦。</p><ol><li>在上方選原調與目標調（也可以直接點五度圈上的調名），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><p>Need a key change right now? Tap “⚡ Quick mode” at the top right for the chords in seconds.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
+  app: () => L('<h4>調調助手</h4><p>選兩個調，自動產生轉調要用的和弦、四聲部與經過音，可以試聽、看五線譜，並匯出 MIDI、MusicXML 或 SVG。</p><p>臨時要升 Key？按右上角的「⚡ 極簡版」，兩三秒就有轉調和弦。</p><ol><li>在上方選原調與目標調（也可以點五度圈上的調名，或直接拖動藍點、金點），或貼上你的和弦進行。</li><li>從「轉調方法」挑一種，點 i 看說明與評分。</li><li>按「播放」試聽；需要時展開捲簾、SATB 或五線譜。</li><li>用「匯出」帶進編曲軟體。</li></ol><p class="muted">右上角切換「常用／進階」：常用只顯示編曲最常用的三種轉調。</p><p class="muted">網址：<a href="https://joshuachungcs.github.io/modulate/" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>', '<h4>Modulate</h4><p>Pick two keys and Modulate writes the chords, four-part voicing and passing tones you need to change key. Listen, view the staff, and export MIDI, MusicXML or SVG.</p><p>Need a key change right now? Tap “⚡ Quick mode” at the top right for the chords in seconds.</p><ol><li>Choose the old and new keys above (or tap a key on the circle of fifths, or drag its blue and gold dots), or paste your chord progression.</li><li>Pick a method under “Methods”; tap i for its explanation and score.</li><li>Press “Play” to listen; open the piano roll, SATB voices or staff when needed.</li><li>Use “Export” to take it into your arranging software.</li></ol><p class="muted">Basic / Advanced (top right): Basic shows only the three most common key changes.</p><p class="muted">Web: <a href="https://joshuachungcs.github.io/modulate/?lang=en" target="_blank" rel="noopener">joshuachungcs.github.io/modulate</a></p>') + GUIDE_LINK(),
   rel: () => { const O = keyOf(S.from), N = keyOf(S.to); return sameKey(O, N) ? L('<p>兩個調相同，請換一個目標調。</p>', '<p>The two keys are the same — choose another target key.</p>') : relFactsHTML(O, N); },
   prog: () => L('<h4>和弦進行</h4><p>用空白、逗號或 | 分隔，例如 C G Am F、Dm7 G7 Cmaj7、Bm7b5 E7、D/F#。</p><p><b>轉調前</b>：最後一個和弦就是轉調起點；「偵測」會判斷原調。</p><p><b>轉調後</b>：勾選後輸入新調的進行，它會接在轉調段後面；「偵測」會把它設為目標調。第一個和弦若是新調主和弦，就由它當抵達點。</p>', '<h4>Chord progression</h4><p>Separate chords with spaces, commas or |, e.g. C G Am F, Dm7 G7 Cmaj7, Bm7b5 E7, D/F#.</p><p><b>Before</b>: the last chord is where the modulation starts; “Detect” works out the old key.</p><p><b>After</b>: check the box and enter the new-key progression; it follows the bridge, and “Detect” makes its key the target. If it starts on the new tonic, that chord becomes the arrival.</p>'),
   dep: () => L('<h4>出發和弦</h4><p>沒有輸入和弦進行時，用原調的這個和弦當轉調起點；輸入和弦進行後，改用你的最後一個和弦。</p>', '<h4>Departure chord</h4><p>Without a progression, the modulation starts from this chord of the old key; once you enter a progression, its last chord is used instead.</p>'),
@@ -3414,7 +3622,7 @@ const INFO = {
   cad: () => L(`<h4>終止式</h4>${CAD_INFO().map(([a, b]) => `<p><b>${a}</b>：${b}</p>`).join('')}<p class="muted">決定抵達新調時用哪一種終止。</p>`, `<h4>Cadence</h4>${CAD_INFO().map(([a, b]) => `<p><b>${a}</b>: ${b}</p>`).join('')}<p class="muted">Sets which cadence arrives in the new key.</p>`),
   pt: () => L('<h4>經過音</h4><p>在兩個和弦之間用音階填空的音，可以只加在低音、外聲部（低音與最高音），或全部聲部。</p><p class="muted">半音經過音與旋律引句的開關在「更多設定」。</p>', '<h4>Passing tones</h4><p>Scale notes that fill the space between two chords. Add them to the bass only, the outer voices (bass and soprano) or all voices.</p><p class="muted">Chromatic passing tones and melodic lead-ins are switched in “More settings”.</p>'),
   groove: () => { const st = window.GROOVE.BYID[S.groove]; return L(`<h4>伴奏：${esc(st.name)}</h4><p>${esc(st.desc)}</p>${st.bpm ? `<p class="muted">選擇時會把速度設為 ${st.bpm}，可在「更多設定」調整。</p>` : ''}<p class="muted">伴奏只影響播放與 MIDI；五線譜與 MusicXML 仍是四聲部和聲。「鼓」可關閉鼓組。</p>`, `<h4>Groove: ${esc(st.nameEn)}</h4><p>${esc(st.descEn)}</p>${st.bpm ? `<p class="muted">Choosing it sets the tempo to ${st.bpm}; adjust it in “More settings”.</p>` : ''}<p class="muted">The groove affects playback and MIDI only; the staff and MusicXML stay in four-part harmony. Uncheck “Drums” to mute the kit.</p>`); },
-  methods: () => L(`<h4>轉調方法</h4><p>依這兩個調的適用度排序，點一個看細節；標題旁的 i 是方法說明，星星是評分細節。</p><p class="muted">${esc(KB.scoring.stars)}</p>${S.adv ? '' : '<p class="muted">目前是「常用」：只顯示共同和弦、屬和弦導入與直接轉調；切換到「進階」可看全部方法與調式。</p>'}`, `<h4>Methods</h4><p>Sorted by suitability for these two keys; tap one for details. The i next to its title explains the method, and the stars open the score breakdown.</p><p class="muted">${esc(starsEN())}</p>${S.adv ? '' : '<p class="muted">Basic mode shows only Pivot chord, Dominant approach and Direct modulation; switch to Advanced for every method and mode.</p>'}`),
+  methods: () => L(`<h4>轉調方法</h4><p>依這兩個調的適用度排序，點一個看細節；標題旁的 i 是方法說明，星星是評分細節。</p><p>卡片的底色是用到的和弦顏色（依 chordcolors.com 的五度圈配色，取根音的顏色）：每個和弦的顏色放在卡片上的一個位置，左到右依和弦的順序，高低依根音的音高，最低的根音在最下面、最高的在最上面。</p><p class="muted">${esc(KB.scoring.stars)}</p>${S.adv ? '' : '<p class="muted">目前是「常用」：只顯示共同和弦、屬和弦導入與直接轉調；切換到「進階」可看全部方法與調式。</p>'}`, `<h4>Methods</h4><p>Sorted by suitability for these two keys; tap one for details. The i next to its title explains the method, and the stars open the score breakdown.</p><p>Each card’s background places every chord’s root color (the chordcolors.com circle-of-fifths palette) at its own spot: left to right in chord order, and bottom to top by the root’s pitch, from the lowest root to the highest.</p><p class="muted">${esc(starsEN())}</p>${S.adv ? '' : '<p class="muted">Basic mode shows only Pivot chord, Dominant approach and Direct modulation; switch to Advanced for every method and mode.</p>'}`),
   method: () => methodInfoHTML(),
   score: () => scoreInfoHTML(),
   na: () => (SELR ? `<p>${esc(SELR.why)}</p>` : ''),
@@ -3592,6 +3800,7 @@ function setAdv(on) {
 
 /* ---------- main render ---------- */
 function render() {
+  updateBreath();
   try {
     const { O, N, cx, intro } = compute();
     renderRelation(O, N);
@@ -3752,7 +3961,7 @@ function wire() {
   $('#cad').addEventListener('change', e => { S.cad = e.target.value; render(); });
   [['chrom', 'chrom'], ['intro', 'intro'], ['confirm', 'confirm'], ['lead', 'lead'], ['tail', 'tail']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S[k] = e.target.checked; render(); }));
   $('#beats').addEventListener('change', e => { S.beats = Number(e.target.value); render(); });
-  $('#bpm').addEventListener('input', e => { S.bpm = Number(e.target.value); $('#bpmOut').textContent = S.bpm; if (PLAY) stop(); });
+  $('#bpm').addEventListener('input', e => { S.bpm = Number(e.target.value); $('#bpmOut').textContent = S.bpm; updateBreath(); if (PLAY) stop(); });
   $('#timbre').addEventListener('change', e => { S.timbre = e.target.value; });
   const msg = (t, err) => toast(t, err);
   const parse = (sel) => {
@@ -3802,7 +4011,7 @@ function wire() {
   $('#prog2Clear').addEventListener('click', () => { S.prog2 = null; $('#prog2').value = ''; $('#prog2Clear').disabled = true; msg(''); render(); });
   $('#groove').addEventListener('change', e => {
     S.groove = e.target.value; const st = window.GROOVE.BYID[S.groove];
-    if (st.bpm) { S.bpm = st.bpm; $('#bpm').value = st.bpm; $('#bpmOut').textContent = st.bpm; }
+    if (st.bpm) { S.bpm = st.bpm; $('#bpm').value = st.bpm; $('#bpmOut').textContent = st.bpm; } updateBreath();
     if (st.bpm) toast(L(`${st.name}：速度設為 ${st.bpm}`, `${st.nameEn}: tempo set to ${st.bpm}`));
     if (PLAY) stop();
   });
@@ -3833,7 +4042,37 @@ function wire() {
     S.to = fitTonic(nk); syncKeySelects(); render();
     const again = $(`#cofbox .ck[data-k="${g.dataset.k}"]`); if (again && document.activeElement && document.activeElement.closest && document.activeElement.closest('#cofbox')) again.focus();
   };
-  $('#cofbox').addEventListener('click', e => { const g = e.target.closest('.ck'); if (g) cofPick(g); });
+  $('#cofbox').addEventListener('click', e => { if (cofMoved) { cofMoved = false; return; } const g = e.target.closest('.ck'); if (g) cofPick(g); });
+  /* drag the blue (old) and gold (new) dots like quick mode — each finger moves its own dot */
+  const box = $('#cofbox');
+  const geom = () => { const sv = box.querySelector('svg.cof'); if (!sv) return null; const q = sv.getBoundingClientRect(); return { q, k: 128 / (q.width || 128) }; };
+  const ptOf = (e, g) => [(e.clientX - g.q.left) * g.k, (e.clientY - g.q.top) * g.k];
+  const keyAt = (x, y, cur) => {
+    const dx = x - 64, dy = y - 64, rr = Math.hypot(dx, dy); if (rr < 10 || rr > 68) return null;
+    const i = mod(Math.round((Math.atan2(dy, dx) + Math.PI / 2) / (Math.PI / 6))), major = rr > 38;
+    const mode = M.isMaj(keyOf(cur)) === major ? cur[2] : (major ? 'major' : 'minor');
+    const pc = major ? COF[i] : mod(COF[i] - 3);
+    let k; try { k = M.defaultKey(pc, mode); } catch (err) { k = M.defaultKey(pc, major ? 'major' : 'minor'); }
+    return fitTonic([k.tonic.L, k.tonic.acc, mode]);
+  };
+  box.addEventListener('pointerdown', e => {
+    const g = geom(); if (!g) return; const [x, y] = ptOf(e, g), taken = new Set(COFDRAG.values()), cand = [];
+    const po = cofPos(keyOf(S.from)), pn = cofPos(keyOf(S.to)), thr = Math.max(9, 24 * g.k);
+    if (!taken.has('n')) cand.push(['n', Math.hypot(pn[0] - x, pn[1] - y)]);
+    if (!taken.has('o')) cand.push(['o', Math.hypot(po[0] - x, po[1] - y)]);
+    cand.sort((p, q) => p[1] - q[1]); if (!cand.length || cand[0][1] > thr) return;
+    COFDRAG.set(e.pointerId, cand[0][0]); try { box.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ }
+    e.preventDefault(); cofMoved = false; box.classList.add('dragging');
+  });
+  box.addEventListener('pointermove', e => {
+    const h = COFDRAG.get(e.pointerId); if (!h) return; e.preventDefault();
+    const g = geom(); if (!g) return; const [x, y] = ptOf(e, g), cur = h === 'o' ? S.from : S.to, k = keyAt(x, y, cur);
+    if (!k || sameKey(keyOf(k), keyOf(cur))) return;
+    if (h === 'o') S.from = k; else S.to = k; cofMoved = true;
+    if (!cofRaf) cofRaf = requestAnimationFrame(() => { cofRaf = 0; box.innerHTML = cofSVG(keyOf(S.from), keyOf(S.to)); syncKeySelects(); });
+  });
+  const cofEnd = e => { if (!COFDRAG.has(e.pointerId)) return; COFDRAG.delete(e.pointerId); if (!COFDRAG.size) box.classList.remove('dragging'); if (cofMoved) { S.pinned = false; render(); setTimeout(() => { cofMoved = false; }, 0); } };
+  box.addEventListener('pointerup', cofEnd); box.addEventListener('pointercancel', cofEnd);
   $('#cofbox').addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.ck'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); cofPick(g); } });
   $('#copy').addEventListener('click', () => { closePanels(); openChart(); });
   $('#midi').addEventListener('click', () => { closePanels(); downloadMidi(); toast(L('已下載 MIDI', 'MIDI downloaded')); });

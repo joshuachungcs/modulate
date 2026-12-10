@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F1F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151A23" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF8FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131318" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,27 +14,40 @@
 <title>調調助手｜極簡版</title>
 <style>
 :root {
-  --paper: #F1F3EF; --surface: #FBFCFA; --ink: #1D2633; --ink2: #4F5A6B; --ink3: #6E7888;
-  --rule: #D3D9D1; --rule2: #E3E7E1;
-  --old: #3949A8; --old-soft: #E2E6F6; --old-ink: #2F3D93;
-  --new: #C08A1E; --new-soft: #F6ECD4; --new-ink: #835A00;
-  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
-  --latin: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Segoe UI Symbol", "Apple Symbols", "Noto Music", "DejaVu Serif", serif;
-  --sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-primary: #5847E6; --md-on-primary: #FFFFFF; --md-primary-container: #E5DEFF; --md-on-primary-container: #1A0063;
+  --md-secondary-container: #E0E1F9; --md-on-secondary-container: #181A2C;
+  --md-tertiary: #8A4D00; --md-on-tertiary: #FFFFFF; --md-tertiary-container: #FFDCC0; --md-on-tertiary-container: #2E1500;
+  --md-surface: #FBF8FF; --md-surface-lowest: #FFFFFF; --md-surface-low: #F5F2FA; --md-surface-container: #EFEDF4; --md-surface-high: #EAE7EF; --md-surface-highest: #E4E1E9;
+  --md-on-surface: #1B1B21; --md-on-surface-variant: #46464F; --md-outline: #767680; --md-outline-variant: #C7C5D0;
+  --md-inverse-surface: #303036; --md-inverse-on-surface: #F2EFF7; --md-scrim: rgba(0, 0, 0, .32);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 6px 2px rgba(0, 0, 0, .15);
+  --elev-3: 0 1px 3px rgba(0, 0, 0, .3), 0 4px 8px 3px rgba(0, 0, 0, .15);
+  --paper: var(--md-surface); --surface: var(--md-surface-lowest); --ink: var(--md-on-surface); --ink2: var(--md-on-surface-variant); --ink3: var(--md-outline);
+  --rule: var(--md-outline-variant); --rule2: var(--md-surface-high);
+  --old: var(--md-primary); --old-soft: var(--md-primary-container); --old-ink: var(--md-primary);
+  --new: #F59A0B; --new-soft: var(--md-tertiary-container); --new-ink: var(--md-tertiary);
+  --chip: rgba(255, 255, 255, .74);
+  --sans: Roboto, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans);
+  --latin: Roboto, "Noto Sans", "Segoe UI", "Segoe UI Symbol", "Apple Symbols", "Noto Music", "DejaVu Sans", system-ui, sans-serif;
   --gap: 12px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #151A23; --surface: #1C2230; --ink: #E8EBE5; --ink2: #B2BAC6; --ink3: #8F98A6;
-    --rule: #333C4B; --rule2: #262E3C;
-    --old: #8C9DF0; --old-soft: #252C4E; --old-ink: #AAB7F6;
-    --new: #E1B553; --new-soft: #3A311F; --new-ink: #EDC673;
+    --md-primary: #C8BFFF; --md-on-primary: #2B0DA3; --md-primary-container: #4630D6; --md-on-primary-container: #E5DEFF;
+    --md-secondary-container: #43465A; --md-on-secondary-container: #E0E1F9;
+    --md-tertiary: #FFB86B; --md-on-tertiary: #4C2700; --md-tertiary-container: #6B3900; --md-on-tertiary-container: #FFDCC0;
+    --md-surface: #131318; --md-surface-lowest: #0E0E13; --md-surface-low: #1B1B21; --md-surface-container: #1F1F25; --md-surface-high: #2A292F; --md-surface-highest: #35343A;
+    --md-on-surface: #E4E1E9; --md-on-surface-variant: #C7C5D0; --md-outline: #90909A; --md-outline-variant: #46464F;
+    --md-inverse-surface: #E4E1E9; --md-inverse-on-surface: #303036;
+    --new: #FFB547; --chip: rgba(19, 19, 24, .55);
     color-scheme: dark;
   }
 }
-html[lang="zh-Hans-CN"] { --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", serif; --sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
-html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans TC", sans-serif; }
+html[lang="zh-Hans-CN"] { --sans: Roboto, "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+html[lang="en"] { --sans: Roboto, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans TC", sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
@@ -179,11 +192,100 @@ button, select { font: inherit; color: inherit; }
 @media (max-width: 340px) { #qcof .lab { font-size: 17.5px; } #qcof .lab.mn { font-size: 13.5px; } }
 @media (max-width: 300px) { .brand span { display: none; } .qmain { padding-left: 8px; padding-right: 8px; } .carousel { padding: 0 24px; } .nav { width: 26px; height: 26px; font-size: 17px; } .card { padding: 12px 10px 8px; } .play { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .stfbtn::before, .dots button { transition: none; } }
+
+/* ===== Material Design 3 layer ===== */
+body { font-family: var(--sans); font-size: 14px; line-height: 20px; letter-spacing: .25px; background: var(--md-surface); color: var(--md-on-surface); }
+svg { fill: currentColor; }
+.ib { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--md-on-surface-variant); font-size: 0; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; }
+.ib::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ib:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.ib[aria-expanded="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: 0; }
+.qtop { min-height: 64px; gap: 6px; }
+.brand { font-family: var(--sans); font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: 0; gap: 10px; }
+.qtag { height: 28px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 8px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 12px; font-weight: 500; letter-spacing: .5px; }
+#lang { height: 36px; padding: 0 8px; border: 1px solid var(--md-outline); border-radius: 8px; background: transparent; color: var(--md-on-surface); font-size: 14px; font-weight: 500; }
+.sect h2 { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; color: var(--md-on-surface-variant); }
+.sect .count { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; color: var(--md-on-surface-variant); }
+#qcof .band { fill: var(--md-surface-low); stroke: var(--md-outline-variant); }
+#qcof .ring { stroke: var(--md-outline-variant); }
+#qcof .lab { font-family: var(--latin); font-weight: 500; fill: var(--md-on-surface); }
+#qcof .lab.mn { fill: var(--md-on-surface); opacity: .85; }
+#qcof .wedge { stroke: var(--md-surface); stroke-width: 2; }
+#qcof .h .dot { stroke: var(--md-surface); }
+#qcof .ctr { font-family: var(--sans); font-weight: 500; stroke: var(--md-surface); fill: var(--md-on-surface); }
+.krow { gap: 10px; margin-top: 10px; }
+.kbox { position: relative; }
+.kbox .kl { position: absolute; z-index: 1; top: -8px; left: 10px; margin: 0; padding: 0 4px; background: var(--md-surface); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .4px; color: var(--md-on-surface-variant); }
+.kbox.old .kl { color: var(--md-primary); } .kbox.new .kl { color: var(--md-tertiary); }
+.kpick { height: 56px; border-radius: 4px; border-width: 1px; background: transparent; padding-top: 2px; }
+.kbox.old .kpick { border: 2px solid var(--md-primary); } .kbox.new .kpick { border: 2px solid var(--md-tertiary); }
+.kpick:focus-within { outline: 0; box-shadow: 0 0 0 1px currentColor inset; }
+.kbox.old .kpick:focus-within { color: var(--md-primary); } .kbox.new .kpick:focus-within { color: var(--md-tertiary); }
+.kv b { font-family: var(--latin); font-weight: 500; }
+.kbox.old .kv b { color: var(--md-primary); } .kbox.new .kv b { color: var(--md-tertiary); }
+.kv small { font-size: 14px; letter-spacing: .25px; color: var(--md-on-surface-variant); }
+.caret { width: 18px; height: 18px; font-size: 0; background: var(--md-on-surface-variant); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.swap { width: 40px; height: 40px; margin-bottom: 8px; border: 1px solid var(--md-outline); background: transparent; color: var(--md-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: background .15s; }
+.swap svg { width: 24px; height: 24px; }
+.swap:hover { background: color-mix(in srgb, var(--md-on-surface-variant) 8%, transparent); }
+.qbtns { gap: 8px; }
+.qbtns button { min-height: 40px; border-radius: 20px; border: 1px solid var(--md-outline); background: transparent; color: var(--md-primary); font-weight: 500; letter-spacing: .1px; transition: background .15s, box-shadow .15s; }
+.qbtns button.up { border-color: transparent; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+.qbtns button:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+.qbtns button.up:hover { box-shadow: var(--elev-1); background: var(--md-tertiary-container); }
+.nav { border: 0; background: var(--md-secondary-container); color: var(--md-on-secondary-container); box-shadow: none; padding: 0; }
+.nav svg { width: 24px; height: 24px; }
+.nav:hover { box-shadow: var(--elev-1); }
+.dots button { background: var(--md-outline-variant); }
+.dots button.on { background: var(--md-primary); }
+.card { border: 0; border-radius: 12px; background: var(--g-l, var(--md-surface-low)); box-shadow: var(--elev-1); }
+@media (prefers-color-scheme: dark) { .card { background: var(--g-d, var(--md-surface-low)); } }
+.card::before { display: none; }
+.card.top { border: 0; box-shadow: var(--elev-1), 0 0 0 2px var(--md-tertiary) inset; }
+.rank { width: 28px; height: 28px; background: var(--md-primary); color: var(--md-on-primary); font-size: 13px; font-weight: 500; }
+.card.top .rank { background: var(--md-tertiary); color: var(--md-on-tertiary); }
+.mt h3 { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; color: var(--md-on-surface); }
+.stars { color: var(--md-tertiary); font-size: 13px; }
+.stars .e { color: color-mix(in srgb, var(--md-on-surface) 22%, transparent); }
+.stars b { font-family: var(--sans); font-weight: 500; color: var(--md-on-surface); }
+.play { background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--elev-1); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.play svg { width: 26px; height: 26px; }
+.play[aria-pressed="true"] { background: var(--md-tertiary); color: var(--md-on-tertiary); }
+.seq { gap: 8px 4px; }
+.seq .c { font-family: var(--latin); font-weight: 500; background: var(--chip); border-radius: 8px; padding: 3px 10px 2px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.seq .c.z-old { --zc: var(--md-primary); } .seq .c.z-pivot { --zc: var(--md-outline); } .seq .c.z-new { --zc: var(--md-tertiary); }
+.seq .c:hover { background: var(--chip); box-shadow: var(--elev-1); }
+.seq .c.now { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); box-shadow: 0 0 0 2px var(--zc) inset; }
+.seq i { color: var(--md-on-surface-variant); }
+.stfbtn { min-height: 40px; padding: 0 12px 0 8px; border-radius: 20px; color: var(--md-primary); font-size: 14px; font-weight: 500; letter-spacing: .1px; }
+.stfbtn::before { border: 0; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(-90deg); }
+.stfbtn[aria-expanded="true"]::before { transform: rotate(0deg); }
+.stfbtn:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+.stf { border-top: 0; margin-top: 4px; padding: 8px 6px 4px; background: var(--md-surface-lowest); border-radius: 8px; }
+.na { border-radius: 12px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-low); color: var(--md-on-surface-variant); }
+.fullbtn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 16px; background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 16px; font-weight: 500; letter-spacing: .1px; box-shadow: var(--elev-3); }
+.fullbtn svg { width: 24px; height: 24px; flex: none; }
+.fullbtn:hover { box-shadow: var(--elev-3), 0 0 0 100px color-mix(in srgb, var(--md-on-primary-container) 8%, transparent) inset; }
+@media (prefers-color-scheme: dark) { .fullbtn { color: var(--md-on-primary-container); } #qcof .h text { fill: var(--md-on-primary); } #qcof .h-n text { fill: var(--md-on-tertiary); } }
+.pop { background: var(--md-surface-container); color: var(--md-on-surface); border: 0; border-radius: 12px; box-shadow: var(--elev-2); padding: 16px 20px; }
+.pop.sheet { background: var(--md-surface-low); border-radius: 28px 28px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: var(--elev-1); }
+.pop.sheet::before { content: ""; display: block; width: 32px; height: 4px; border-radius: 2px; background: var(--md-on-surface-variant); opacity: .4; margin: -8px auto 14px; }
+#popbg { background: var(--md-scrim); }
+.popx { width: 40px; height: 40px; margin: -8px -10px 4px 8px; background: transparent; color: var(--md-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.popx svg { width: 24px; height: 24px; }
+.popx:hover { background: color-mix(in srgb, var(--md-on-surface-variant) 8%, transparent); }
+.pop h4 { font-size: 22px; line-height: 28px; font-weight: 400; margin: 0 0 12px; }
+.pop p { font-size: 14px; line-height: 20px; letter-spacing: .25px; color: var(--md-on-surface-variant); }
+@media (max-width: 380px) { .nav { width: 32px; height: 32px; } .nav svg { width: 20px; height: 20px; } }
+@media (max-width: 300px) { .nav { width: 28px; height: 28px; } .play svg { width: 22px; height: 22px; } }
+@media (orientation: landscape) and (max-height: 560px) { :root { --cofw: clamp(200px, calc(100vh - 118px), 340px); } .fullbtn { min-height: 40px; padding: 0 10px; border-radius: 12px; font-size: 14px; gap: 6px; } .fullbtn svg { width: 20px; height: 20px; } }
+@media (max-width: 340px) { .brand { font-size: 18px; } .kv small { font-size: 12px; } .kv { gap: 4px; } }
+@media (max-width: 300px) { .kpick { padding: 0 6px 0 8px; } .caret { width: 14px; } }
 </style>
 </head>
 <body>
 <header class="qtop">
-  <a class="brand" id="brandLink" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="8.6" y1="15.8" x2="22.0" y2="12.6"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity=".85"/><path d="M8.63 15.85 L8.94 15.82 L9.26 15.79 L9.57 15.76 L9.89 15.72 L10.20 15.68 L10.51 15.64 L10.83 15.60 L11.14 15.56 L11.45 15.51 L11.76 15.46 L12.07 15.41 L12.38 15.35 L12.69 15.29 L13.00 15.24 L13.30 15.17 L13.61 15.11 L13.92 15.04 L14.22 14.98 L14.53 14.90 L14.83 14.83 L15.13 14.75 L15.44 14.68 L15.74 14.60 L16.04 14.51 L16.34 14.43 L16.64 14.34 L16.94 14.25 L17.24 14.16 L17.54 14.06 L17.84 13.96" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.02 12.60 L18.68 16.53 L17.00 11.40 Z" style="fill:var(--new)"/><circle cx="5.00" cy="16.00" r="2.7" style="fill:var(--old)"/><circle cx="25.53" cy="10.50" r="3.1" style="fill:var(--new)"/></svg><span data-en="Modulate">調調助手</span></a>
+  <a class="brand" id="brandLink" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="8.6" y1="15.8" x2="22.0" y2="12.6"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs><path d="M15.94 3.80 A12.2 12.2 0 0 1 17.34 3.87 L17.08 6.26 A9.8 9.8 0 0 0 15.95 6.20 Z" fill="#FE8069"/><path d="M17.21 3.86 A12.2 12.2 0 0 1 18.60 4.08 L18.09 6.42 A9.8 9.8 0 0 0 16.97 6.25 Z" fill="#FD835D"/><path d="M18.47 4.05 A12.2 12.2 0 0 1 19.83 4.42 L19.08 6.70 A9.8 9.8 0 0 0 17.99 6.40 Z" fill="#FE844B"/><path d="M19.71 4.38 A12.2 12.2 0 0 1 21.02 4.88 L20.03 7.07 A9.8 9.8 0 0 0 18.98 6.66 Z" fill="#FB873D"/><path d="M20.90 4.83 A12.2 12.2 0 0 1 22.16 5.47 L20.94 7.54 A9.8 9.8 0 0 0 19.94 7.03 Z" fill="#F78B2C"/><path d="M22.04 5.40 A12.2 12.2 0 0 1 23.22 6.17 L21.80 8.10 A9.8 9.8 0 0 0 20.86 7.49 Z" fill="#F38F17"/><path d="M23.12 6.09 A12.2 12.2 0 0 1 24.21 6.98 L22.60 8.75 A9.8 9.8 0 0 0 21.72 8.04 Z" fill="#EB9514"/><path d="M24.12 6.89 A12.2 12.2 0 0 1 25.11 7.88 L23.32 9.48 A9.8 9.8 0 0 0 22.52 8.68 Z" fill="#E39A17"/><path d="M25.02 7.79 A12.2 12.2 0 0 1 25.91 8.88 L23.96 10.28 A9.8 9.8 0 0 0 23.25 9.40 Z" fill="#DC9E07"/><path d="M25.83 8.78 A12.2 12.2 0 0 1 26.60 9.96 L24.51 11.14 A9.8 9.8 0 0 0 23.90 10.20 Z" fill="#D4A31A"/><path d="M26.53 9.84 A12.2 12.2 0 0 1 27.17 11.10 L24.97 12.06 A9.8 9.8 0 0 0 24.46 11.06 Z" fill="#CCA71A"/><path d="M27.12 10.98 A12.2 12.2 0 0 1 27.62 12.29 L25.34 13.02 A9.8 9.8 0 0 0 24.93 11.97 Z" fill="#C5AA05"/><path d="M27.58 12.17 A12.2 12.2 0 0 1 27.95 13.53 L25.60 14.01 A9.8 9.8 0 0 0 25.30 12.92 Z" fill="#BBAE16"/><path d="M27.92 13.40 A12.2 12.2 0 0 1 28.14 14.79 L25.75 15.03 A9.8 9.8 0 0 0 25.58 13.91 Z" fill="#B2B211"/><path d="M28.13 14.66 A12.2 12.2 0 0 1 28.20 16.06 L25.80 16.05 A9.8 9.8 0 0 0 25.74 14.92 Z" fill="#A6B614"/><path d="M28.20 15.94 A12.2 12.2 0 0 1 28.13 17.34 L25.74 17.08 A9.8 9.8 0 0 0 25.80 15.95 Z" fill="#9ABA2B"/><path d="M28.14 17.21 A12.2 12.2 0 0 1 27.92 18.60 L25.58 18.09 A9.8 9.8 0 0 0 25.75 16.97 Z" fill="#8CBE3C"/><path d="M27.95 18.47 A12.2 12.2 0 0 1 27.58 19.83 L25.30 19.08 A9.8 9.8 0 0 0 25.60 17.99 Z" fill="#7EC14C"/><path d="M27.62 19.71 A12.2 12.2 0 0 1 27.12 21.02 L24.93 20.03 A9.8 9.8 0 0 0 25.34 18.98 Z" fill="#6DC35A"/><path d="M27.17 20.90 A12.2 12.2 0 0 1 26.53 22.16 L24.46 20.94 A9.8 9.8 0 0 0 24.97 19.94 Z" fill="#5BC667"/><path d="M26.60 22.04 A12.2 12.2 0 0 1 25.83 23.22 L23.90 21.80 A9.8 9.8 0 0 0 24.51 20.86 Z" fill="#44C875"/><path d="M25.91 23.12 A12.2 12.2 0 0 1 25.02 24.21 L23.25 22.60 A9.8 9.8 0 0 0 23.96 21.72 Z" fill="#24C982"/><path d="M25.11 24.12 A12.2 12.2 0 0 1 24.12 25.11 L22.52 23.32 A9.8 9.8 0 0 0 23.32 22.52 Z" fill="#1FC891"/><path d="M24.21 25.02 A12.2 12.2 0 0 1 23.12 25.91 L21.72 23.96 A9.8 9.8 0 0 0 22.60 23.25 Z" fill="#04C89D"/><path d="M23.22 25.83 A12.2 12.2 0 0 1 22.04 26.60 L20.86 24.51 A9.8 9.8 0 0 0 21.80 23.90 Z" fill="#1AC6A8"/><path d="M22.16 26.53 A12.2 12.2 0 0 1 20.90 27.17 L19.94 24.97 A9.8 9.8 0 0 0 20.94 24.46 Z" fill="#19C5B1"/><path d="M21.02 27.12 A12.2 12.2 0 0 1 19.71 27.62 L18.98 25.34 A9.8 9.8 0 0 0 20.03 24.93 Z" fill="#1FC3B9"/><path d="M19.83 27.58 A12.2 12.2 0 0 1 18.47 27.95 L17.99 25.60 A9.8 9.8 0 0 0 19.08 25.30 Z" fill="#15C3C2"/><path d="M18.60 27.92 A12.2 12.2 0 0 1 17.21 28.14 L16.97 25.75 A9.8 9.8 0 0 0 18.09 25.58 Z" fill="#11C2CA"/><path d="M17.34 28.13 A12.2 12.2 0 0 1 15.94 28.20 L15.95 25.80 A9.8 9.8 0 0 0 17.08 25.74 Z" fill="#16C0D1"/><path d="M16.06 28.20 A12.2 12.2 0 0 1 14.66 28.13 L14.92 25.74 A9.8 9.8 0 0 0 16.05 25.80 Z" fill="#20BFD8"/><path d="M14.79 28.14 A12.2 12.2 0 0 1 13.40 27.92 L13.91 25.58 A9.8 9.8 0 0 0 15.03 25.75 Z" fill="#1ABEE1"/><path d="M13.53 27.95 A12.2 12.2 0 0 1 12.17 27.58 L12.92 25.30 A9.8 9.8 0 0 0 14.01 25.60 Z" fill="#1CBCE9"/><path d="M12.29 27.62 A12.2 12.2 0 0 1 10.98 27.12 L11.97 24.93 A9.8 9.8 0 0 0 13.02 25.34 Z" fill="#0CBAF4"/><path d="M11.10 27.17 A12.2 12.2 0 0 1 9.84 26.53 L11.06 24.46 A9.8 9.8 0 0 0 12.06 24.97 Z" fill="#22B8FD"/><path d="M9.96 26.60 A12.2 12.2 0 0 1 8.78 25.83 L10.20 23.90 A9.8 9.8 0 0 0 11.14 24.51 Z" fill="#45B4FE"/><path d="M8.88 25.91 A12.2 12.2 0 0 1 7.79 25.02 L9.40 23.25 A9.8 9.8 0 0 0 10.28 23.96 Z" fill="#5BB1FE"/><path d="M7.88 25.11 A12.2 12.2 0 0 1 6.89 24.12 L8.68 22.52 A9.8 9.8 0 0 0 9.48 23.32 Z" fill="#6CAEFE"/><path d="M6.98 24.21 A12.2 12.2 0 0 1 6.09 23.12 L8.04 21.72 A9.8 9.8 0 0 0 8.75 22.60 Z" fill="#7AABFC"/><path d="M6.17 23.22 A12.2 12.2 0 0 1 5.40 22.04 L7.49 20.86 A9.8 9.8 0 0 0 8.10 21.80 Z" fill="#84A8FC"/><path d="M5.47 22.16 A12.2 12.2 0 0 1 4.83 20.90 L7.03 19.94 A9.8 9.8 0 0 0 7.54 20.94 Z" fill="#8EA5FC"/><path d="M4.88 21.02 A12.2 12.2 0 0 1 4.38 19.71 L6.66 18.98 A9.8 9.8 0 0 0 7.07 20.03 Z" fill="#97A1FE"/><path d="M4.42 19.83 A12.2 12.2 0 0 1 4.05 18.47 L6.40 17.99 A9.8 9.8 0 0 0 6.70 19.08 Z" fill="#A19EFC"/><path d="M4.08 18.60 A12.2 12.2 0 0 1 3.86 17.21 L6.25 16.97 A9.8 9.8 0 0 0 6.42 18.09 Z" fill="#AA9AFD"/><path d="M3.87 17.34 A12.2 12.2 0 0 1 3.80 15.94 L6.20 15.95 A9.8 9.8 0 0 0 6.26 17.08 Z" fill="#B396FC"/><path d="M3.80 16.06 A12.2 12.2 0 0 1 3.87 14.66 L6.26 14.92 A9.8 9.8 0 0 0 6.20 16.05 Z" fill="#BE90FD"/><path d="M3.86 14.79 A12.2 12.2 0 0 1 4.08 13.40 L6.42 13.91 A9.8 9.8 0 0 0 6.25 15.03 Z" fill="#C88BFA"/><path d="M4.05 13.53 A12.2 12.2 0 0 1 4.42 12.17 L6.70 12.92 A9.8 9.8 0 0 0 6.40 14.01 Z" fill="#D088F3"/><path d="M4.38 12.29 A12.2 12.2 0 0 1 4.88 10.98 L7.07 11.97 A9.8 9.8 0 0 0 6.66 13.02 Z" fill="#D885EB"/><path d="M4.83 11.10 A12.2 12.2 0 0 1 5.47 9.84 L7.54 11.06 A9.8 9.8 0 0 0 7.03 12.06 Z" fill="#DF83E2"/><path d="M5.40 9.96 A12.2 12.2 0 0 1 6.17 8.78 L8.10 10.20 A9.8 9.8 0 0 0 7.49 11.14 Z" fill="#E680D9"/><path d="M6.09 8.88 A12.2 12.2 0 0 1 6.98 7.79 L8.75 9.40 A9.8 9.8 0 0 0 8.04 10.28 Z" fill="#EC7ECF"/><path d="M6.89 7.88 A12.2 12.2 0 0 1 7.88 6.89 L9.48 8.68 A9.8 9.8 0 0 0 8.68 9.48 Z" fill="#F17CC4"/><path d="M7.79 6.98 A12.2 12.2 0 0 1 8.88 6.09 L10.28 8.04 A9.8 9.8 0 0 0 9.40 8.75 Z" fill="#F57BB9"/><path d="M8.78 6.17 A12.2 12.2 0 0 1 9.96 5.40 L11.14 7.49 A9.8 9.8 0 0 0 10.20 8.10 Z" fill="#F97AAE"/><path d="M9.84 5.47 A12.2 12.2 0 0 1 11.10 4.83 L12.06 7.03 A9.8 9.8 0 0 0 11.06 7.54 Z" fill="#FD79A3"/><path d="M10.98 4.88 A12.2 12.2 0 0 1 12.29 4.38 L13.02 6.66 A9.8 9.8 0 0 0 11.97 7.07 Z" fill="#FC7C98"/><path d="M12.17 4.42 A12.2 12.2 0 0 1 13.53 4.05 L14.01 6.40 A9.8 9.8 0 0 0 12.92 6.70 Z" fill="#FE7C8C"/><path d="M13.40 4.08 A12.2 12.2 0 0 1 14.79 3.86 L15.03 6.25 A9.8 9.8 0 0 0 13.91 6.42 Z" fill="#FF7D81"/><path d="M14.66 3.87 A12.2 12.2 0 0 1 16.06 3.80 L16.05 6.20 A9.8 9.8 0 0 0 14.92 6.26 Z" fill="#FC8177"/><path d="M8.63 15.85 L8.94 15.82 L9.26 15.79 L9.57 15.76 L9.89 15.72 L10.20 15.68 L10.51 15.64 L10.83 15.60 L11.14 15.56 L11.45 15.51 L11.76 15.46 L12.07 15.41 L12.38 15.35 L12.69 15.29 L13.00 15.24 L13.30 15.17 L13.61 15.11 L13.92 15.04 L14.22 14.98 L14.53 14.90 L14.83 14.83 L15.13 14.75 L15.44 14.68 L15.74 14.60 L16.04 14.51 L16.34 14.43 L16.64 14.34 L16.94 14.25 L17.24 14.16 L17.54 14.06 L17.84 13.96" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.02 12.60 L18.68 16.53 L17.00 11.40 Z" style="fill:var(--new)"/><circle cx="5.00" cy="16.00" r="2.7" style="fill:var(--old)"/><circle cx="25.53" cy="10.50" r="3.1" style="fill:var(--new)"/></svg><span data-en="Modulate">調調助手</span></a>
   <span class="qtag" data-en="Quick">極簡版</span><button type="button" class="ib" data-info="page" aria-label="極簡版說明" data-en-aria-label="About quick mode" aria-expanded="false">i</button>
   <select id="lang" aria-label="語言 Language"><option value="tw">繁中</option><option value="cn">简中</option><option value="en">EN</option></select>
 </header>
@@ -195,7 +297,7 @@ button, select { font: inherit; color: inherit; }
   <section class="a-ctl">
     <div class="krow">
       <div class="kbox old"><label class="kl" for="fT" data-en="Old key">原調</label><div class="kpick"><span class="kv"><b id="fTv">C</b><small id="fTm">大調</small></span><span class="caret" aria-hidden="true">▾</span><select id="fT"></select></div></div>
-      <button type="button" class="swap" id="swap" aria-label="交換兩個調" data-en-aria-label="Swap keys">⇄</button>
+      <button type="button" class="swap" id="swap" aria-label="交換兩個調" data-en-aria-label="Swap keys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg></button>
       <div class="kbox new"><label class="kl" for="tT" data-en="New key">目標調</label><div class="kpick"><span class="kv"><b id="tTv">D</b><small id="tTm">大調</small></span><span class="caret" aria-hidden="true">▾</span><select id="tT"></select></div></div>
     </div>
     <div class="sect"><h2 data-en="Quick buttons">快速鍵</h2><button type="button" class="ib" data-info="quick" aria-label="快速鍵說明" data-en-aria-label="About the quick buttons" aria-expanded="false">i</button></div>
@@ -210,16 +312,16 @@ button, select { font: inherit; color: inherit; }
   <section class="a-met" aria-labelledby="metTitle">
     <div class="sect"><h2 id="metTitle" data-en="Methods">轉調方法</h2><button type="button" class="ib" data-info="methods" aria-label="轉調方法說明" data-en-aria-label="About the methods" aria-expanded="false">i</button><span class="count" id="cnt"></span></div>
     <div class="carousel" id="car">
-      <button type="button" class="nav prev" id="prev" aria-label="上一個方法" data-en-aria-label="Previous method">‹</button>
+      <button type="button" class="nav prev" id="prev" aria-label="上一個方法" data-en-aria-label="Previous method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
       <div class="track" id="track" aria-live="polite"></div>
-      <button type="button" class="nav next" id="next" aria-label="下一個方法" data-en-aria-label="Next method">›</button>
+      <button type="button" class="nav next" id="next" aria-label="下一個方法" data-en-aria-label="Next method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
     </div>
     <div class="dots" id="dots"></div>
   </section>
 </main>
-<a id="full" class="fullbtn" href="index.html" data-en="Open the full version →">進入完整版，調整細節 →</a>
+<a id="full" class="fullbtn" href="full.html"><span data-en="Open the full version">進入完整版，調整細節</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
 <div id="popbg" hidden></div>
-<div id="pop" class="pop" hidden role="dialog" aria-label="說明" data-en-aria-label="Info"><button type="button" class="popx" aria-label="關閉" data-en-aria-label="Close">×</button><div class="popbody"></div></div>
+<div id="pop" class="pop" hidden role="dialog" aria-label="說明" data-en-aria-label="Info"><button type="button" class="popx" aria-label="關閉" data-en-aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><div class="popbody"></div></div>
 <script>
 /* 調調助手 Modulate — language state and Traditional → Simplified conversion */
 (function (G) {
@@ -1742,11 +1844,79 @@ if (typeof module !== 'undefined' && module.exports) module.exports = API; else 
 
 </script>
 <script>
+/* 調調助手 Modulate — chord colours.
+   Same rule as chordcolors.com: a colour wheel laid over the circle of fifths, 30° of hue per fifth, C = red, so
+   neighbouring fifths get neighbouring colours and tritones sit opposite. Shades are generated in OKLCH (equal
+   lightness for every note). A chord takes the colour of its root. Arrays are indexed by pitch class (C = 0). */
+(function (G) {
+  'use strict';
+  const CARD_LIGHT = ["#FFC6BD", "#ADDDFF", "#F4D279", "#DCCCFF", "#9FEBAC", "#FEC3D5", "#6CEBFE", "#FECAA2", "#C5D5FF", "#CDE188", "#FEBCF9", "#76EFD7"], CARD_DARK = ["#682019", "#004061", "#4B3903", "#442C6A", "#02491C", "#641E3B", "#01444D", "#5A2F02", "#263672", "#374101", "#582356", "#01473C"];
+  const WHEEL_LIGHT = ["#FFB5AA", "#94D3FE", "#EEC658", "#D2BEFE", "#88E399", "#FEB1C9", "#36E2FA", "#FEBA84", "#B6C9FE", "#C1D76C", "#FBAAF6", "#4AE7CC"], WHEEL_DARK = ["#833128", "#03567E", "#634D01", "#593E85", "#0D6029", "#7F2F4E", "#045A65", "#783F00", "#364A8E", "#4A5704", "#71356E", "#045D51"], VIVID = ["#FD8170", "#34B6FF", "#D1A404", "#B992FE", "#50C76E", "#FB79A8", "#12C0D5", "#F58D23", "#88A6FF", "#A0B821", "#E281DD", "#10C6AC"];
+  const NAT = [0, 2, 4, 5, 7, 9, 11];
+  const pcOf = ch => ((NAT[ch.root.L] + ch.root.acc) % 12 + 12) % 12;
+  /* each root with its octave: the root at or just below the bass note you hear (so C/E counts as the C below E) */
+  function roots(chords, V) {
+    return chords.map((ch, i) => { const pc = pcOf(ch); if (V && V[i] && V[i].length) { const b = V[i][0]; return b - ((((b % 12) - pc) % 12) + 12) % 12; } return 48 + pc; });
+  }
+  /* every chord gets a point: x = its place in the progression (left → right), y = its root pitch between the lowest
+     root (bottom) and the highest (top). e.g. C3 A2 D3 → C at the left 3/5 up, A at the bottom middle, D top right. */
+  function points(chords, V) {
+    const r = roots(chords, V), lo = Math.min(...r), hi = Math.max(...r), n = chords.length;
+    return chords.map((ch, i) => ({ pc: pcOf(ch), midi: r[i], x: n > 1 ? i / (n - 1) : 0.5, y: hi > lo ? (r[i] - lo) / (hi - lo) : 0.5 }));
+  }
+  const pct = v => (Math.round(v * 1000) / 10) + '%';
+  function field(pts, pal) {
+    const n = pts.length, rx = Math.round(100 / Math.max(1, n - 1) + 28), layers = pts.map(p => { const c = pal[p.pc]; return `radial-gradient(ellipse ${rx}% 88% at ${pct(p.x)} ${pct(1 - p.y)}, ${c} 0%, ${c}00 100%)`; });
+    const base = pts.length > 1 ? `linear-gradient(90deg, ${pts.map(p => pal[p.pc]).join(', ')})` : pal[pts[0].pc];
+    return layers.concat(base).join(', ');
+  }
+  function backgrounds(chords, V) { const pts = points(chords, V); return { light: field(pts, CARD_LIGHT), dark: field(pts, CARD_DARK), pts }; }
+  const style = (chords, V) => { const b = backgrounds(chords, V); return `--g-l:${b.light};--g-d:${b.dark}`; };
+
+  /* a continuous colour wheel: any angle gets the hue the circle of fifths gives it (C = red at the top, +30° hue per
+     fifth), so each key keeps its exact colour at its own position and the colours in between blend smoothly */
+  function oklchHex(L, C, h) {
+    for (let k = 0; k < 60; k++, C *= 0.96) {
+      const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+      const l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+      const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+      const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+      if (rgb.every(v => v >= -1e-4 && v <= 1 + 1e-4) || C < 0.002) {
+        return '#' + rgb.map(v => { v = Math.min(1, Math.max(0, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+      }
+    }
+    return '#808080';
+  }
+  const WHEEL_TONE = { light: [0.84, 0.135], dark: [0.43, 0.115] }, RINGS = new Map();
+  /* hueOffset 0 = major ring; 90 = minor ring (each minor tonic sits three fifths away from its relative major) */
+  function ring(cx, cy, r0, r1, hueOffset, step) {
+    const key = [cx, cy, r0, r1, hueOffset, step].join(','); if (RINGS.has(key)) return RINGS.get(key);
+    const P = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(2) + ' ' + (cy + r * Math.sin(a)).toFixed(2); };
+    let s = '';
+    for (let th = 0; th < 360; th += step) {
+      const d0 = th - 0.35, d1 = th + step + 0.35, h = 29 + hueOffset + th + step / 2;
+      s += `<path class="wslice" d="M${P(r1, d0)} A${r1} ${r1} 0 0 1 ${P(r1, d1)} L${P(r0, d1)} A${r0} ${r0} 0 0 0 ${P(r0, d0)} Z" style="--l:${oklchHex(WHEEL_TONE.light[0], WHEEL_TONE.light[1], h)};--d:${oklchHex(WHEEL_TONE.dark[0], WHEEL_TONE.dark[1], h)}"/>`;
+    }
+    RINGS.set(key, s); return s;
+  }
+  /* wheel colours as CSS variables (--cc0 … --cc11), light and dark */
+  if (typeof document !== 'undefined') {
+    const v = pal => pal.map((c, i) => `--cc${i}:${c}`).join(';');
+    const st = document.createElement('style'); st.id = 'chordcolors';
+    st.textContent = `:root{${v(WHEEL_LIGHT)};${VIVID.map((c, i) => `--cv${i}:${c}`).join(';')}}.wslice{fill:var(--l)}@media (prefers-color-scheme: dark){:root{${v(WHEEL_DARK)}}.wslice{fill:var(--d)}}`;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  G.CC = { ring, oklchHex, pcOf, roots, points, backgrounds, style, CARD_LIGHT, CARD_DARK, WHEEL_LIGHT, WHEEL_DARK, VIVID };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* 調調助手 Modulate — quick mode (極簡版) */
 (function () {
 'use strict';
 try { if (new URLSearchParams(location.search).get('m')) { location.replace('full.html' + location.search + location.hash); return; } } catch (err) { /* no URL */ }
-const M = window.ME, I = window.I18N, ST = window.STAFF;
+const M = window.ME, I = window.I18N, ST = window.STAFF, CC = window.CC;
+const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>' };
 const L = (tw, en) => I.tr(tw, en);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1776,7 +1946,9 @@ const posOf = a => xy(idxOf(a), a[2] === 'major' ? RMAJ : RMIN);
 const svg = $('#qcof');
 function drawStatic() {
   let h = '<defs><linearGradient id="qg" gradientUnits="userSpaceOnUse"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>';
-  h += `<circle class="band" cx="${C}" cy="${C}" r="${RMAJ + 20}"/><circle class="ring" cx="${C}" cy="${C}" r="${RMAJ}"/><circle class="ring" cx="${C}" cy="${C}" r="${RMIN}"/>`;
+  h += `<circle class="band" cx="${C}" cy="${C}" r="${RMAJ + 20}"/>`;
+  /* chordcolors.com colours: every key wears the colour of its tonic (outer ring major, inner ring minor) */
+  h += CC.ring(C, C, 120, 157, 0, 1.5) + CC.ring(C, C, 80, 116, 90, 1.5);
   for (let i = 0; i < 12; i++) {
     for (const [mode, r] of [['major', RMAJ], ['minor', RMIN]]) {
       const [x, y] = xy(i, r);
@@ -1880,10 +2052,10 @@ function computeCards() {
   catch (err) { return []; }
 }
 function cardHTML(it, k) {
-  const r = it.r;
-  return `<article class="card${k === 0 ? ' top' : ''}" data-k="${k}">
+  const r = it.r, V = it.V || (it.V = M.voiceLead(r.chords)), g = CC.backgrounds(r.chords, V);
+  return `<article class="card${k === 0 ? ' top' : ''}" data-k="${k}" data-pts="${g.pts.map(p => `${p.pc}@${(+p.x.toFixed(3))},${(+p.y.toFixed(3))}`).join(' ')}" style="--g-l:${g.light};--g-d:${g.dark}">
     <div class="ch"><span class="rank">${k + 1}</span><div class="mt"><h3>${esc(r.name)}</h3><button type="button" class="ib" data-info="m:${k}" aria-label="${esc(L('這個方法的說明', 'About this method'))}" aria-expanded="false">i</button></div>
-    <button type="button" class="play" data-k="${k}" aria-pressed="false" aria-label="${esc(L('播放', 'Play'))}">▶</button></div>
+    <button type="button" class="play" data-k="${k}" aria-pressed="false" aria-label="${esc(L('播放', 'Play'))}">${ICON.play}</button></div>
     <div class="stars" aria-label="${esc(L(`適用度 ${r.score} 分`, `Suitability ${r.score}`))}">${'★'.repeat(r.stars)}<span class="e">${'★'.repeat(5 - r.stars)}</span><b>${r.score}</b></div>
     <div class="seq">${r.chords.map((c, i) => `<span class="c z-${c.zone || 'old'}" data-ci="${i}" role="button" tabindex="0" aria-label="${esc(L('播放和弦 ', 'Play chord ') + M.sym(c))}">${esc(M.sym(c))}</span>`).join('<i aria-hidden="true">→</i>')}</div>
     <button type="button" class="stfbtn" data-k="${k}" aria-expanded="false">${esc(L('五線譜', 'Staff'))}</button><div class="stf" hidden></div></article>`;
@@ -1998,7 +2170,7 @@ function playChordAt(k, i) {
   clearChordHi(); copies(k).forEach(card => card.querySelectorAll('.seq .c').forEach(x => x.classList.toggle('now', +x.dataset.ci === i)));
   clearTimeout(chordTimer); chordTimer = setTimeout(() => { if (!PLAY) clearChordHi(); }, 1600);
 }
-function setPlayUI(k, on) { copies(k).forEach(card => { const b = card.querySelector('.play'); b.textContent = on ? '■' : '▶'; b.setAttribute('aria-pressed', String(on)); if (!on) card.querySelectorAll('.seq .c.now').forEach(x => x.classList.remove('now')); }); }
+function setPlayUI(k, on) { copies(k).forEach(card => { const b = card.querySelector('.play'); b.innerHTML = on ? ICON.stop : ICON.play; b.setAttribute('aria-pressed', String(on)); if (!on) card.querySelectorAll('.seq .c.now').forEach(x => x.classList.remove('now')); }); }
 function play(k) {
   stop(); const it = CARDS[k]; if (!it) return;
   clearTimeout(chordTimer); clearChordHi();
@@ -2031,8 +2203,8 @@ const INFO = key => {
     '<h4>Choose keys</h4><p>Drag the blue dot for the old key and the gold dot for the new key — two fingers can drag both at once. Outer ring = major, inner ring = minor; tap a key name to make it the target.</p><p>You can also use the menus below; ⇄ swaps the two keys.</p>');
   if (key === 'quick') return L('<h4>快速鍵</h4><p>以原調為準，一鍵設定目標調。唱到一半要升 Key，最常用的是「升全音」或「升半音」。</p>',
     '<h4>Quick buttons</h4><p>Each button sets the target relative to the old key. For a mid-song lift, “+1 step” and “+½ step” are the usual choices.</p>');
-  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，所有卡片會一起展開或合起來；卡片標題旁的 i 說明這個方法怎麼運作。</p>',
-    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation on every card at once (and closes it on all of them); the i next to each title explains the method.</p>');
+  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，所有卡片會一起展開或合起來；卡片標題旁的 i 說明這個方法怎麼運作。</p><p>卡片的底色是用到的和弦顏色（依 chordcolors.com 的五度圈配色，取根音的顏色）：每個和弦的顏色放在卡片上的一個位置，左到右依和弦的順序，高低依根音的音高，最低的根音在最下面、最高的在最上面。</p>',
+    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation on every card at once (and closes it on all of them); the i next to each title explains the method.</p><p>Each card’s background places every chord’s root color (the chordcolors.com circle-of-fifths palette) at its own spot: left to right in chord order, and bottom to top by the root’s pitch, from the lowest root to the highest.</p>');
   if (key.indexOf('m:') === 0) { const it = CARDS[+key.slice(2)]; if (!it) return ''; return `<h4>${esc(it.r.name)}</h4><p>${esc(it.r.why)}</p><p>${esc(L(`適用度 ${it.r.score} 分`, `Suitability: ${it.r.score}`))}</p>`; }
   return '';
 };

@@ -21,7 +21,7 @@ This guide covers the basics. Advanced features (enharmonic and modal modulation
 | # | Area | What it does |
 |---|---|---|
 | ① | Keys | Choose the old and new keys; ⇄ swaps them |
-| ② | Circle of fifths | Blue = old key, gold = new key; tap any key to make it the target |
+| ② | Circle of fifths | Blue = old key, gold = new key; tap any key to make it the target; drag the blue or gold dot to change the old or new key |
 | ③ | Quick | Common targets: up a half or whole step, dominant, relative, parallel… |
 | ④ | Chord progression | Optional: paste your own chords; the change starts from the last one |
 | ⑤ | Settings | Departure chord, style, cadence, passing tones, groove and “More settings” |
@@ -90,6 +90,8 @@ When the leader calls a key change mid-song, quick mode gets you the chords in t
 3. **Quick buttons** (③): +½ step, +1 step, +m3, −½ step and −1 step set the target relative to the old key.
 4. **Methods** (④): the top 4–5 methods by score in a row of cards, showing only the transition — from the old tonic to the new tonic. Swipe or use the side arrows; after the last card it loops back to the first. Phones show one card at a time, tablets and computers two. Tap ▶ to hear the whole transition, tap any chord on a card to hear it alone, and tap “Staff” (⑤) to open the notation — it opens (and closes) on every card at once, so the next card you swipe to shows it too.
 5. **Open the full version** (⑥): pinned to the bottom of the screen, it opens the full app with the same keys and method, ready for style, groove or your own progression.
+
+**Card colors**: Each card’s background places every chord’s root color (the chordcolors.com circle-of-fifths palette) at its own spot: left to right in chord order, and bottom to top by the root’s pitch, from the lowest root to the highest. For C → A7 → D the roots are C3, A2 and D3: A sits at the bottom middle, D at the top right, and C on the left about 3/5 of the way up. Each key on the circle of fifths wears the same colors, blending smoothly into its neighbors. The method list in the full version uses the same colors.
 
 Every section title (“Choose keys”, “Quick buttons”, “Methods”) and every card title has an i — tap it for an explanation. After adding the site to your home screen, Android users can long-press the app icon and pick “Quick mode” directly.
 

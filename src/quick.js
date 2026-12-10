@@ -2,7 +2,8 @@
 (function () {
 'use strict';
 try { if (new URLSearchParams(location.search).get('m')) { location.replace('full.html' + location.search + location.hash); return; } } catch (err) { /* no URL */ }
-const M = window.ME, I = window.I18N, ST = window.STAFF;
+const M = window.ME, I = window.I18N, ST = window.STAFF, CC = window.CC;
+const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>' };
 const L = (tw, en) => I.tr(tw, en);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,7 +33,9 @@ const posOf = a => xy(idxOf(a), a[2] === 'major' ? RMAJ : RMIN);
 const svg = $('#qcof');
 function drawStatic() {
   let h = '<defs><linearGradient id="qg" gradientUnits="userSpaceOnUse"><stop offset="0" class="s-old"/><stop offset="1" class="s-new"/></linearGradient></defs>';
-  h += `<circle class="band" cx="${C}" cy="${C}" r="${RMAJ + 20}"/><circle class="ring" cx="${C}" cy="${C}" r="${RMAJ}"/><circle class="ring" cx="${C}" cy="${C}" r="${RMIN}"/>`;
+  h += `<circle class="band" cx="${C}" cy="${C}" r="${RMAJ + 20}"/>`;
+  /* chordcolors.com colours: every key wears the colour of its tonic (outer ring major, inner ring minor) */
+  h += CC.ring(C, C, 120, 157, 0, 1.5) + CC.ring(C, C, 80, 116, 90, 1.5);
   for (let i = 0; i < 12; i++) {
     for (const [mode, r] of [['major', RMAJ], ['minor', RMIN]]) {
       const [x, y] = xy(i, r);
@@ -136,10 +139,10 @@ function computeCards() {
   catch (err) { return []; }
 }
 function cardHTML(it, k) {
-  const r = it.r;
-  return `<article class="card${k === 0 ? ' top' : ''}" data-k="${k}">
+  const r = it.r, V = it.V || (it.V = M.voiceLead(r.chords)), g = CC.backgrounds(r.chords, V);
+  return `<article class="card${k === 0 ? ' top' : ''}" data-k="${k}" data-pts="${g.pts.map(p => `${p.pc}@${(+p.x.toFixed(3))},${(+p.y.toFixed(3))}`).join(' ')}" style="--g-l:${g.light};--g-d:${g.dark}">
     <div class="ch"><span class="rank">${k + 1}</span><div class="mt"><h3>${esc(r.name)}</h3><button type="button" class="ib" data-info="m:${k}" aria-label="${esc(L('這個方法的說明', 'About this method'))}" aria-expanded="false">i</button></div>
-    <button type="button" class="play" data-k="${k}" aria-pressed="false" aria-label="${esc(L('播放', 'Play'))}">▶</button></div>
+    <button type="button" class="play" data-k="${k}" aria-pressed="false" aria-label="${esc(L('播放', 'Play'))}">${ICON.play}</button></div>
     <div class="stars" aria-label="${esc(L(`適用度 ${r.score} 分`, `Suitability ${r.score}`))}">${'★'.repeat(r.stars)}<span class="e">${'★'.repeat(5 - r.stars)}</span><b>${r.score}</b></div>
     <div class="seq">${r.chords.map((c, i) => `<span class="c z-${c.zone || 'old'}" data-ci="${i}" role="button" tabindex="0" aria-label="${esc(L('播放和弦 ', 'Play chord ') + M.sym(c))}">${esc(M.sym(c))}</span>`).join('<i aria-hidden="true">→</i>')}</div>
     <button type="button" class="stfbtn" data-k="${k}" aria-expanded="false">${esc(L('五線譜', 'Staff'))}</button><div class="stf" hidden></div></article>`;
@@ -254,7 +257,7 @@ function playChordAt(k, i) {
   clearChordHi(); copies(k).forEach(card => card.querySelectorAll('.seq .c').forEach(x => x.classList.toggle('now', +x.dataset.ci === i)));
   clearTimeout(chordTimer); chordTimer = setTimeout(() => { if (!PLAY) clearChordHi(); }, 1600);
 }
-function setPlayUI(k, on) { copies(k).forEach(card => { const b = card.querySelector('.play'); b.textContent = on ? '■' : '▶'; b.setAttribute('aria-pressed', String(on)); if (!on) card.querySelectorAll('.seq .c.now').forEach(x => x.classList.remove('now')); }); }
+function setPlayUI(k, on) { copies(k).forEach(card => { const b = card.querySelector('.play'); b.innerHTML = on ? ICON.stop : ICON.play; b.setAttribute('aria-pressed', String(on)); if (!on) card.querySelectorAll('.seq .c.now').forEach(x => x.classList.remove('now')); }); }
 function play(k) {
   stop(); const it = CARDS[k]; if (!it) return;
   clearTimeout(chordTimer); clearChordHi();
@@ -287,8 +290,8 @@ const INFO = key => {
     '<h4>Choose keys</h4><p>Drag the blue dot for the old key and the gold dot for the new key — two fingers can drag both at once. Outer ring = major, inner ring = minor; tap a key name to make it the target.</p><p>You can also use the menus below; ⇄ swaps the two keys.</p>');
   if (key === 'quick') return L('<h4>快速鍵</h4><p>以原調為準，一鍵設定目標調。唱到一半要升 Key，最常用的是「升全音」或「升半音」。</p>',
     '<h4>Quick buttons</h4><p>Each button sets the target relative to the old key. For a mid-song lift, “+1 step” and “+½ step” are the usual choices.</p>');
-  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，所有卡片會一起展開或合起來；卡片標題旁的 i 說明這個方法怎麼運作。</p>',
-    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation on every card at once (and closes it on all of them); the i next to each title explains the method.</p>');
+  if (key === 'methods') return L('<h4>轉調方法</h4><p>依評分排序的幾種方法，只顯示轉調段：從原調主和弦到新調主和弦，沒有前導句和確認新調的和弦。</p><p>左右滑動或按兩側的箭頭切換，最後一張會接回第一張。按 ▶ 試聽整段，點一下卡片上的和弦可以單獨聽；按「五線譜」展開樂譜，所有卡片會一起展開或合起來；卡片標題旁的 i 說明這個方法怎麼運作。</p><p>卡片的底色是用到的和弦顏色（依 chordcolors.com 的五度圈配色，取根音的顏色）：每個和弦的顏色放在卡片上的一個位置，左到右依和弦的順序，高低依根音的音高，最低的根音在最下面、最高的在最上面。</p>',
+    '<h4>Methods</h4><p>The best methods for these keys, ranked by score, showing only the transition — from the old tonic to the new tonic, without the intro or the confirming chords.</p><p>Swipe or use the side arrows; after the last card it loops back to the first. Tap ▶ to hear the whole transition or tap any chord to hear it alone; “Staff” opens the notation on every card at once (and closes it on all of them); the i next to each title explains the method.</p><p>Each card’s background places every chord’s root color (the chordcolors.com circle-of-fifths palette) at its own spot: left to right in chord order, and bottom to top by the root’s pitch, from the lowest root to the highest.</p>');
   if (key.indexOf('m:') === 0) { const it = CARDS[+key.slice(2)]; if (!it) return ''; return `<h4>${esc(it.r.name)}</h4><p>${esc(it.r.why)}</p><p>${esc(L(`適用度 ${it.r.score} 分`, `Suitability: ${it.r.score}`))}</p>`; }
   return '';
 };

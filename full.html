@@ -486,7 +486,7 @@ input[type=checkbox], input[type=range] { accent-color: var(--md-primary); }
 @media (prefers-color-scheme: dark) { .m { background: var(--g-d, var(--md-surface-low)); } }
 .m:hover { box-shadow: var(--elev-2); border: 0; }
 .m.on { border: 0; box-shadow: var(--elev-2), 0 0 0 2px var(--md-primary) inset; }
-.m.off { background: var(--md-surface-low); box-shadow: none; border: 1px solid var(--md-outline-variant); }
+.m.off { background: var(--md-surface-low); border: 0; box-shadow: 0 0 0 1px var(--md-outline-variant) inset; }
 .mname { font-family: var(--sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; color: var(--md-on-surface); }
 .men { color: var(--md-on-surface-variant); }
 .mprev { font-family: var(--latin); font-weight: 500; color: var(--md-on-surface); }
@@ -552,6 +552,23 @@ footer { color: var(--md-on-surface-variant); border-top-color: var(--md-outline
 .m.off:hover { background: var(--md-surface-low); animation: none; }
 #methodList { padding: 8px 6px 10px; }
 @media (prefers-reduced-motion: reduce) { .m:hover, .m.on { animation: none; box-shadow: var(--elev-2), 0 0 0 2px var(--md-primary) inset, 0 0 10px 2px color-mix(in srgb, var(--md-primary) 45%, transparent); } }
+
+/* method cards: equal size, one-line rows, all chords on one line */
+#methodList > li { display: flex; min-width: 0; }
+#methodList .m { height: 100%; align-content: start; grid-template-rows: auto auto auto 1fr; }
+.mname, .men { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mprev { line-height: 20px; height: 20px; margin-top: 2px; }
+#methodList .m .mname { line-height: 20px; height: 20px; align-self: center; }
+#methodList .m .stars { display: flex; align-items: center; gap: 1px; height: 20px; line-height: 20px; white-space: nowrap; align-self: center; }
+#methodList .m .men { line-height: 16px; height: 16px; }
+.mbadges { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; gap: 6px; align-items: flex-start; }
+.mbadges:empty { display: none; }
+@media (max-width: 1000px) {
+  #methodList { grid-auto-columns: min(46vw, 320px); gap: 10px; scroll-snap-type: x proximity; scroll-padding-left: 6px; }
+  #methodList > li { scroll-snap-align: start; }
+  .mprev { font-size: 14px; }
+}
+@media (max-width: 700px) { #methodList { grid-auto-columns: min(74vw, 300px); } }
 </style>
 </head>
 <body>
@@ -3443,6 +3460,21 @@ function renderDep(O) {
 }
 
 /* ---------- method list ---------- */
+/* keep every chord of a method preview on one line: shrink the font only when a long progression needs it */
+function fitPreviews() {
+  document.querySelectorAll('#methodList .mprev').forEach(el => {
+    el.style.fontSize = '';
+    if (!el.clientWidth) return;
+    let size = parseFloat(getComputedStyle(el).fontSize) || 13;
+    for (let k = 0; k < 5 && el.scrollWidth > el.clientWidth + 0.5 && size > 10; k++) {
+      size = Math.max(10, Math.floor(size * (el.clientWidth / el.scrollWidth) * 10) / 10 - 0.1);
+      el.style.fontSize = size + 'px';
+    }
+  });
+}
+let fitT = 0;
+window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitPreviews, 120); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tabs button')) setTimeout(fitPreviews, 0); });
 function renderMethods() {
   const list = $('#methodList');
   if (!R.length) { list.innerHTML = ''; return; }
@@ -3452,8 +3484,9 @@ function renderMethods() {
     const prev = r.ok ? r.chords.map(M.sym).join(' – ') : L('這兩個調不適用', 'Not applicable to these keys');
     const badge = (r === firstOk ? L('<span class="badge rec">最推薦</span>', '<span class="badge rec">Top pick</span>') : '') + (r.level === 'advanced' ? L('<span class="badge lvl">進階</span>', '<span class="badge lvl">Advanced</span>') : '');
     const grad = r.ok && window.CC ? ` style="${window.CC.style(r.chords, M.voiceLead(r.chords))}"` : '';
-    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"${grad}><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span>${badge}</button></li>`;
+    return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"${grad}><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span><span class="mbadges">${badge}</span></button></li>`;
   }).join('') + (hidden ? L(`<li class="advnote">另有 ${hidden} 種進階方法</li>`, `<li class="advnote">${hidden} more advanced methods</li>`) : '');
+  fitPreviews();
 }
 
 /* ---------- score ---------- */

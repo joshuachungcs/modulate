@@ -568,7 +568,16 @@ footer { color: var(--md-on-surface-variant); border-top-color: var(--md-outline
   #methodList > li { scroll-snap-align: start; }
   .mprev { font-size: 14px; }
 }
-@media (max-width: 700px) { #methodList { grid-auto-columns: min(74vw, 300px); } }
+@media (max-width: 700px) {
+  #methodList { grid-auto-columns: var(--mcw, min(58vw, 236px)); }
+  #methodList.measure { grid-auto-columns: max-content; }
+  #methodList .m { padding-right: 14px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; grid-template-areas: "name" "stars" "en" "prev" "badges"; }
+  #methodList .m .mname { grid-area: name; }
+  #methodList .m .stars { grid-area: stars; justify-self: start; height: 18px; line-height: 18px; margin: 1px 0; }
+  #methodList .m .men { grid-area: en; }
+  #methodList .m .mprev { grid-area: prev; }
+  #methodList .m .mbadges { grid-area: badges; }
+}
 </style>
 </head>
 <body>

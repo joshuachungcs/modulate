@@ -310,6 +310,20 @@ function renderDep(O) {
 
 /* ---------- method list ---------- */
 /* keep every chord of a method preview on one line: shrink the font only when a long progression needs it */
+/* phones: every method card as wide as the widest one (normally the one with the most chords), capped so the next card still peeks in */
+const PHONE = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
+function sizeCards() {
+  const list = $('#methodList'); if (!list) return;
+  if (!PHONE.matches) { list.style.removeProperty('--mcw'); return; }
+  if (!list.clientWidth) return;
+  list.querySelectorAll('.mprev').forEach(el => { el.style.fontSize = ''; });
+  list.classList.add('measure');
+  const widths = [...list.querySelectorAll('.m')].map(m => m.getBoundingClientRect().width);
+  list.classList.remove('measure');
+  if (!widths.length) return;
+  const cap = Math.max(180, list.clientWidth - 28);
+  list.style.setProperty('--mcw', Math.ceil(Math.min(Math.max(...widths), cap)) + 'px');
+}
 function fitPreviews() {
   document.querySelectorAll('#methodList .mprev').forEach(el => {
     el.style.fontSize = '';
@@ -322,8 +336,8 @@ function fitPreviews() {
   });
 }
 let fitT = 0;
-window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitPreviews, 120); });
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tabs button')) setTimeout(fitPreviews, 0); });
+window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { sizeCards(); fitPreviews(); }, 120); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tabs button')) setTimeout(() => { sizeCards(); fitPreviews(); }, 0); });
 function renderMethods() {
   const list = $('#methodList');
   if (!R.length) { list.innerHTML = ''; return; }
@@ -335,7 +349,7 @@ function renderMethods() {
     const grad = r.ok && window.CC ? ` style="${window.CC.style(r.chords, M.voiceLead(r.chords))}"` : '';
     return `<li><button type="button" class="m${r.ok ? '' : ' off'}${r.id === S.sel ? ' on' : ''}" data-id="${r.id}" aria-pressed="${r.id === S.sel}"${grad}><span class="mname">${esc(r.name)}</span><span class="stars" aria-label="${r.ok ? L(`適用度 ${r.score} 分，${r.stars} 顆星`, `Suitability ${r.score}, ${r.stars} stars`) : L('不適用', 'not applicable')}">${r.ok ? starHTML(r.stars) + `<b class="pts">${r.score}</b>` : L('<span class="nat">不適用</span>', '<span class="nat">n/a</span>')}</span><span class="men">${esc(r.en)}</span><span class="mprev">${esc(prev)}</span><span class="mbadges">${badge}</span></button></li>`;
   }).join('') + (hidden ? L(`<li class="advnote">另有 ${hidden} 種進階方法</li>`, `<li class="advnote">${hidden} more advanced methods</li>`) : '');
-  fitPreviews();
+  sizeCards(); fitPreviews();
 }
 
 /* ---------- score ---------- */
